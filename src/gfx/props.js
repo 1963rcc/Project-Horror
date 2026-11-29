@@ -1,4 +1,4 @@
-import { makeOutlineTexture } from './textures.js?v=20261129094150';
+import { makeOutlineTexture } from './textures.js?v=20261129094719';
 
 // Furniture and story objects as small shaded pixel art.
 //
@@ -824,6 +824,30 @@ export const PROPS = {
     'XxxxxXXxxxxX',
     'XXXXXXXXXXXX',
     'XX........XX',
+  ],
+  // ---- Episode 9: inside the walls ----
+  arrow: [
+    '...w....',
+    '..www...',
+    '.w.w.w..',
+    '...w....',
+    '...w....',
+  ],
+  toys: [
+    '..X.....w.',
+    '.XXX...www',
+    '..X.....w.',
+    '.X.X..w...',
+    'XXXXX.....',
+    '.w..w..w..',
+  ],
+  crack: [
+    'X.......',
+    '.X......',
+    '..XX....',
+    '....X...',
+    '....X.X.',
+    '.....X..',
   ],
   // Eli's phone, screen faintly lit.
   eliPhone: [

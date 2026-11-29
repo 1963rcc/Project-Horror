@@ -1,5 +1,5 @@
-import { TILE } from '../config.js?v=20261129094150';
-import { Sound } from '../audio/Sound.js?v=20261129094150';
+import { TILE } from '../config.js?v=20261129094719';
+import { Sound } from '../audio/Sound.js?v=20261129094719';
 
 // The Listener. It can't see. It wanders between patrol points, and when
 // it hears a noise loud enough to reach it, it walks to where the noise
@@ -53,9 +53,24 @@ export class Listener {
     const m = this.map;
     const sx = Math.floor(this.x / TILE);
     const sy = Math.floor(this.y / TILE);
-    const gx = Math.floor(tx / TILE);
-    const gy = Math.floor(ty / TILE);
-    if (m.isSolidTile(gx, gy)) return [];
+    let gx = Math.floor(tx / TILE);
+    let gy = Math.floor(ty / TILE);
+    // A sound made on a wall (a knock): head for the open tile beside it.
+    if (m.isSolidTile(gx, gy)) {
+      let best = null;
+      for (let r = 1; r <= 2 && !best; r++) {
+        for (let dy = -r; dy <= r; dy++) {
+          for (let dx = -r; dx <= r; dx++) {
+            if (best || m.isSolidTile(gx + dx, gy + dy)) continue;
+            best = [gx + dx, gy + dy];
+          }
+        }
+      }
+      if (!best) return [];
+      [gx, gy] = best;
+      tx = (gx + 0.5) * TILE;
+      ty = (gy + 0.5) * TILE;
+    }
     const W = m.width;
     const prev = new Int32Array(W * m.height).fill(-1);
     const start = sy * W + sx;
