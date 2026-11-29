@@ -1,4 +1,4 @@
-import { COLORS } from '../config.js?v=20261129183549';
+import { COLORS } from '../config.js?v=20261129190513';
 
 // The player as filled 16x16 silhouettes; only the outline is drawn
 // (see makeOutlineTexture). Front/back frames alternate legs and arms;

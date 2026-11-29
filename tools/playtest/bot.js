@@ -42,7 +42,7 @@ const PLANS = {
   10: ['Thomas', 'LURE'],
 };
 
-const MAX_MS = 11 * 60 * 1000;
+const MAX_MS = 9.5 * 60 * 1000;
 const log = [];
 const t0 = Date.now();
 const now = () => Date.now() - t0;
@@ -115,6 +115,7 @@ async function shot(page, label) {
   let lastTextShot = '';
   async function readText(label) {
     for (let i = 0; i < 200; i++) {
+      if (now() > MAX_MS + 30000) return 'timeout';
       const st = await ev(`return { busy: s.textBox.busy, full: s.textBox.full, typing: s.textBox.typing,
         letter: s.uiLayer.list.some(o => o.depth === 4500), card: s.uiLayer.list.some(o => o.depth === 4700),
         bigMap: !!s.minimap.big, ending: !!s.ending };`);
@@ -133,7 +134,7 @@ async function shot(page, label) {
         lastTextShot = st.full;
         await shot(page, label || 'text');
       }
-      await page.waitForTimeout(Math.min(4000, 700 + st.full.length * 22));
+      await page.waitForTimeout(Math.min(2600, 500 + st.full.length * 13));
       await tap(VIEW.width / 2, VIEW.height * 0.35);
       await page.waitForTimeout(200);
     }
@@ -150,7 +151,7 @@ async function shot(page, label) {
       const free = (gx, gy) => !s.player.hitsWall(gx * G + 4, gy * G + 4);
       const sx = Math.floor(s.player.x / G), sy = Math.floor(s.player.y / G);
       const range = (p.range || 26) - 6;
-      const goal = (gx, gy) => Math.hypot(gx * G + 4 - p.x, gy * G + 4 - p.y) <= range && s.map.hasLineOfSight(gx * G + 4, gy * G + 4, p.x, p.y);
+      const goal = (gx, gy) => Math.hypot(gx * G + 4 - p.x, gy * G + 4 - p.y) <= range && s.map.hasLineOfSight(gx * G + 4, gy * G + 4, p.x, p.y, 12);
       const prev = new Map(); const q = [[sx, sy]]; prev.set(sx + ',' + sy, null); let end = null;
       while (q.length) { const [x, y] = q.shift(); if (goal(x, y)) { end = [x, y]; break; }
         for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) { const nx = x + dx, ny = y + dy, k = nx + ',' + ny;
@@ -248,6 +249,32 @@ async function shot(page, label) {
     return r2;
   }
 
+  async function saveLogs() {
+    const pageLog = await page.evaluate(() => window.__botLog);
+    const summary = await ev('return { completed: !!s.ending, catches: 0, objective: s.objective.text };');
+    const all = [...pageLog.map((e) => ({ ...e, src: 'game' })), ...log.map((e) => ({ ...e, src: 'bot' }))].sort((a, b) => a.t - b.t);
+    summary.catches = pageLog.filter((e) => e.type === 'caught').length;
+    summary.stuck = log.filter((e) => e.type === 'stuck').length;
+    summary.teleported = log.filter((e) => e.type === 'teleported').length;
+    summary.tapMissed = log.filter((e) => e.type === 'tap-missed').length;
+    summary.missing = log.filter((e) => e.type === 'missing' || e.type === 'unreachable').map((e) => e.name);
+    summary.errors = log.filter((e) => e.type === 'error').map((e) => e.message);
+    summary.minutes = +(now() / 60000).toFixed(1);
+    fs.writeFileSync(path.join(OUT, 'log.json'), JSON.stringify({ episode: EP, summary, events: all }, null, 1));
+    // A readable transcript for critics.
+    const lines = [`EPISODE ${EP} PLAYTHROUGH`, `Summary: ${JSON.stringify(summary)}`, ''];
+    all.forEach((e) => {
+      const ts = `[${(e.t / 1000).toFixed(1)}s]`;
+      if (e.type === 'text') lines.push(`${ts} TEXT${e.byBot ? ' (after inspecting)' : ' (event)'}:`, ...e.lines.map((l) => `    ${l}`));
+      else if (e.type === 'sound') lines.push(`${ts} sound: ${e.name}`);
+      else if (e.type === 'objective') lines.push(`${ts} GOAL: ${e.text}`);
+      else if (e.type === 'screenshot') lines.push(`${ts} [screenshot ${e.file}: ${e.label}]`);
+      else lines.push(`${ts} ${e.type.toUpperCase()} ${JSON.stringify(Object.fromEntries(Object.entries(e).filter(([k]) => !['t', 'type', 'src'].includes(k))))}`);
+    });
+    fs.writeFileSync(path.join(OUT, 'transcript.txt'), lines.join('\n'));
+    return summary;
+  }
+
   // ---- play ----
   await readText('intro');
   await page.waitForTimeout(500);
@@ -280,6 +307,7 @@ async function shot(page, label) {
       continue;
     }
     const r = await inspect(step);
+    await saveLogs();
     if (r === 'ending') { ending = true; break; }
   }
   // Scripted endings pause in silence between lines; keep reading until
@@ -292,28 +320,7 @@ async function shot(page, label) {
   await page.waitForTimeout(6500);
   await shot(page, 'final');
 
-  const pageLog = await page.evaluate(() => window.__botLog);
-  const summary = await ev('return { completed: !!s.ending, catches: 0, objective: s.objective.text };');
-  const all = [...pageLog.map((e) => ({ ...e, src: 'game' })), ...log.map((e) => ({ ...e, src: 'bot' }))].sort((a, b) => a.t - b.t);
-  summary.catches = pageLog.filter((e) => e.type === 'caught').length;
-  summary.stuck = log.filter((e) => e.type === 'stuck').length;
-  summary.teleported = log.filter((e) => e.type === 'teleported').length;
-  summary.tapMissed = log.filter((e) => e.type === 'tap-missed').length;
-  summary.missing = log.filter((e) => e.type === 'missing' || e.type === 'unreachable').map((e) => e.name);
-  summary.errors = log.filter((e) => e.type === 'error').map((e) => e.message);
-  summary.minutes = +(now() / 60000).toFixed(1);
-  fs.writeFileSync(path.join(OUT, 'log.json'), JSON.stringify({ episode: EP, summary, events: all }, null, 1));
-  // A readable transcript for critics.
-  const lines = [`EPISODE ${EP} PLAYTHROUGH`, `Summary: ${JSON.stringify(summary)}`, ''];
-  all.forEach((e) => {
-    const ts = `[${(e.t / 1000).toFixed(1)}s]`;
-    if (e.type === 'text') lines.push(`${ts} TEXT${e.byBot ? ' (after inspecting)' : ' (event)'}:`, ...e.lines.map((l) => `    ${l}`));
-    else if (e.type === 'sound') lines.push(`${ts} sound: ${e.name}`);
-    else if (e.type === 'objective') lines.push(`${ts} GOAL: ${e.text}`);
-    else if (e.type === 'screenshot') lines.push(`${ts} [screenshot ${e.file}: ${e.label}]`);
-    else lines.push(`${ts} ${e.type.toUpperCase()} ${JSON.stringify(Object.fromEntries(Object.entries(e).filter(([k]) => !['t', 'type', 'src'].includes(k))))}`);
-  });
-  fs.writeFileSync(path.join(OUT, 'transcript.txt'), lines.join('\n'));
+  const summary = await saveLogs();
   console.log(`episode ${EP}: ${JSON.stringify(summary)}`);
   await browser.close();
 })().catch((e) => { console.error('BOT CRASH', e); process.exit(1); });

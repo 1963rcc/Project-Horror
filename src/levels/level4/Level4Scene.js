@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129183549';
-import { LEVEL4_MAP } from './map.js?v=20261129183549';
-import { Sound } from '../../audio/Sound.js?v=20261129183549';
-import { TILE } from '../../config.js?v=20261129183549';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129190513';
+import { LEVEL4_MAP } from './map.js?v=20261129190513';
+import { Sound } from '../../audio/Sound.js?v=20261129190513';
+import { TILE } from '../../config.js?v=20261129190513';
 
 // Episode 4: "The Switchboard"
 //
@@ -102,7 +102,7 @@ export class Level4Scene extends LevelScene {
       },
     }));
     this.addProp({
-      ...this.px(17, 31, 8, -4), range: 30, name: 'Exchange doors',
+      ...this.px(17, 32, 8, -2), range: 30, name: 'Exchange doors',
       onInspect: () => this.tryExchange(),
     });
     this.doors = this.add.graphics().setDepth(DEPTH.props);
