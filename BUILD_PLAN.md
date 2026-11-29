@@ -1,6 +1,7 @@
 # Keep Quiet: Build Plan (resume here)
 
-Status: Level 1 + menus + Dev mode + cache-busting are live.
+Status: ALL DONE. Steps 1-5 complete: movement, shared mechanics, 10-episode level select,
+Episodes 2-10, docs (STORY.md, CREATIVE_NOTES.md). Next: playtesting feedback.
 Story bible for all 10 episodes: see the season outline in the chat
 (Episodes 1-10: Hale House, Cellar, Grounds, Switchboard, Margaret's Radio,
 School, Church, Home, Inside the Walls, The Song).

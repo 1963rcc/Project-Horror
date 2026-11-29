@@ -131,3 +131,63 @@ head: two pale eyes. A heartbeat, a sting, the light dies, fade to black: **To b
 - **Length:** a first-time player should take about 4 to 6 minutes if they read everything.
 - **Flashlight size:** about a third of the screen. Smaller is scarier but makes exploring slower.
 - **The letter's P.S.** might be too on-the-nose. It could be cut to keep the twist subtler.
+
+---
+
+# Episodes 2-10: creative choices
+
+The full season outline is in `STORY.md`. Below: the specific choices in each episode, and what I
+was unsure about. Every episode has its own map, objects with names, a goal line, and a cliffhanger.
+
+## Shared mechanics (from Episode 2)
+
+- **The Listener:** a tall, thin outline figure with long arms and no face. It's blind: it walks
+  between patrol points, and when it hears a noise that reaches it, it walks to that spot. If it
+  touches you, the screen goes black ("It heard you.") and you restart at your last checkpoint
+  with your items and progress kept.
+- **Noise:** walking fast is loud (a red **LOUD** on the meter at the bottom left); a light drag
+  creeps almost silently. You can hear its heavy steps get louder as it gets closer.
+- **Hiding spots:** barrels, coal heaps, bushes, lockers, confessionals, wardrobes. Tap to hide, tap
+  again to come out.
+- **Throwing** stones or chalk: tap the floor away from you; the clatter draws it there.
+- **Knocking** (Episodes 9-10): tap a wall near you.
+- **Sleepwalkers:** people whose voices it took. They scream (a very loud noise) if you rush past.
+- **Eli** follows a few steps behind you from Episode 2 on. He can't speak, so he writes on your palm.
+- **Dev mode** turns the Listener off and skips intros, so you can roam any episode.
+
+## Per episode
+
+- **2, The Cellar:** stone floor. A bottle shatters near you in the wine cellar (it makes real
+  noise). Prying the chute is deliberately loud, to teach hiding. *Unsure:* the hunt speed (37)
+  might feel too slow or too fast on a real phone.
+- **3, The Grounds:** grass floor; hedges are the walls. Margaret's grave has no death date; a new
+  blank stone waits; the stone angel turns to face you after the well.
+- **4, The Switchboard:** two voices, one real (Mr. Okafor the janitor, in a dryer) and one a trap
+  (your mother's voice from a dangling receiver, with the Listener moved right behind you). The
+  ringing switchboard is a constant noise it keeps drifting back to.
+- **5, Margaret's Radio:** the shack is a quiet zone (your noise carries a quarter as far inside). The
+  generator runs out after a couple of minutes; if it dies, the Listener heads for the shack.
+  *Unsure:* whether the fuel timer feels stressful in a good way or just fiddly.
+- **6, The School:** ten sleepwalkers, chalk to throw, the principal still standing at her desk. The
+  PA laughs; a basketball bounces by itself.
+- **7, The Church:** three shifts (the entrance seals at the altar, a pillar gap moves in the sacristy,
+  the tower stairs swap sides once you have the knife). I checked that every goal stays reachable
+  after each shift.
+- **8, Home:** the "Mom" in the kitchen has an ear where her mouth should be (the episode's main
+  jump scare). Your closet is the one place you *mustn't* hide (it knows). The real Mom follows your
+  flashlight like a moth.
+- **9, Inside the Walls:** a maze generated once from a fixed seed, then frozen, with one way into the
+  heart and 7 chalk arrows along an 84-tile route. Something knocks back from inside the wall.
+- **10, The Song:** the whole Hale house again. The Listener waits in the foyer; you lead it up the
+  hall by being loud. Its hunt speed (36) is below your running speed (48), so running away works,
+  but only just.
+
+## Things I was unsure about
+
+- **Difficulty** is untested by real players. The key numbers (hunt speeds, hearing distances, fuel
+  time) are easy to change in each episode file and in `src/levels/mechanics.js`.
+- **Your character's lost voice (from Episode 7):** I show your lines as narration ("Nothing comes
+  out") rather than dialogue.
+- **Mom and Margaret** are generic outline figures in warmer colours; they could use their own art.
+- **Episode 10's ending** closes the season but sets up Season Two with the letter. Tell me if you'd
+  rather it end cleanly.

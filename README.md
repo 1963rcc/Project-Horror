@@ -9,7 +9,10 @@ the branch, root folder)
 
 ## Flow
 
-Splash (studio logo) → Home → Level select → Level 1 → "To be continued..." → Level select
+Splash (studio logo) → Home → Level select → Episode N → "To be continued..." → Level select
+
+Ten episodes; each unlocks when the previous one is finished (Settings → Dev mode unlocks all and
+skips the story). The story is in `STORY.md`; design choices in `CREATIVE_NOTES.md`.
 
 ## Controls
 
@@ -54,13 +57,15 @@ cached copy) and updates `version.json`. On launch the page checks
 | `src/scenes/` | Splash, Background (parallax night), Home, LevelSelect |
 | `src/gfx/` | Generated art: night scene, props, player, panel |
 | `src/levels/LevelScene.js` | Shared level machinery: flashlight, props, triggers, pause, ending |
-| `src/levels/level1/` | Level 1 map and story |
+| `src/levels/mechanics.js` | The Listener, noise, hiding, throwing, knocking, battery, followers |
+| `src/levels/index.js` | The list of episodes |
+| `src/levels/levelN/` | Each episode's map and story (1-10) |
 | `src/entities/`, `src/input/`, `src/world/`, `src/util/` | Movement, touch controls, droplet indicator, camera, maze |
 
-## Adding a level
+## Adding an episode
 
-1. Copy `src/levels/level1/` to `level2/`; draw a new map and write `buildLevel()`.
-2. Add the scene to `scenes` in `src/main.js`.
-3. Add it to `LEVELS` in `src/scenes/LevelSelectScene.js`.
+1. Copy an existing `src/levels/levelN/` folder; draw a new map and write `buildLevel()`.
+2. Add it to `src/levels/index.js` (and raise `LEVEL_COUNT` if needed).
+3. Run `python3 tools/release.py` before pushing.
 
 See `CREATIVE_NOTES.md` for Level 1's story and design choices.
