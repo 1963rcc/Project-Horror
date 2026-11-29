@@ -1,9 +1,10 @@
-import { measureDisplay, fitContainer, requestRelayout } from './core/display.js?v=20261129095300';
-import { SplashScene } from './scenes/SplashScene.js?v=20261129095300';
-import { BackgroundScene } from './scenes/BackgroundScene.js?v=20261129095300';
-import { HomeScene } from './scenes/HomeScene.js?v=20261129095300';
-import { LevelSelectScene } from './scenes/LevelSelectScene.js?v=20261129095300';
-import { LEVEL_SCENES } from './levels/index.js?v=20261129095300';
+import { measureDisplay, fitContainer, requestRelayout } from './core/display.js?v=20261129182856';
+import { SplashScene } from './scenes/SplashScene.js?v=20261129182856';
+import { BackgroundScene } from './scenes/BackgroundScene.js?v=20261129182856';
+import { HomeScene } from './scenes/HomeScene.js?v=20261129182856';
+import { LevelSelectScene } from './scenes/LevelSelectScene.js?v=20261129182856';
+import { Sound } from './audio/Sound.js?v=20261129182856';
+import { LEVEL_SCENES } from './levels/index.js?v=20261129182856';
 
 // Flow: Splash -> Home <-> Level select -> Level N -> Level select.
 // To add a level: make a LevelScene subclass and list it in
@@ -43,6 +44,7 @@ async function start() {
     scene: scenes,
   });
   window.__game = game; // handy for debugging in the console
+  window.__kq = { Sound }; // lets automated playtests log sounds
 
   // Keep the game pinned to the visible area as Safari's toolbars
   // collapse/expand or the phone rotates.
