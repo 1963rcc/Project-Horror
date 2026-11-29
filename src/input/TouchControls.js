@@ -1,20 +1,24 @@
 import { CONTROLS, COLORS } from '../config.js';
 
-// Drag-anywhere control in the bottom part of the screen.
-// Touch down sets an anchor; dragging away from it picks one of four
-// directions (whichever axis is dragged further). Lift to stop.
+// Analog drag control in the bottom part of the screen.
+//
+// Finger down sets an origin. The vector from the origin to the finger
+// gives the walking direction (any angle) and how hard he walks.
+// Read `direction` (unit vector, or 0,0) and `strength` (0..1) each frame.
 export class TouchControls {
   constructor(scene, view) {
     this.scene = scene;
     this.zoneTop = view.height - view.zoneHeight;
     this.pointerId = null;
-    this.anchor = { x: 0, y: 0 };
+    this.origin = { x: 0, y: 0 };
+    this.finger = { x: 0, y: 0 };
     this.direction = { x: 0, y: 0 };
+    this.strength = 0;
 
-    // Faint circle showing where the finger started. Fixed to the screen.
-    this.marker = scene.add.graphics().setScrollFactor(0).setDepth(1001).setVisible(false);
+    // Teardrop indicator, fixed to the screen above the panel.
+    this.indicator = scene.add.graphics().setScrollFactor(0).setDepth(1001).setAlpha(0);
+    this.fadeTween = null;
 
-    scene.input.addPointer(1); // allow a second finger without breaking things
     scene.input.on('pointerdown', this.onDown, this);
     scene.input.on('pointermove', this.onMove, this);
     scene.input.on('pointerup', this.onUp, this);
@@ -22,43 +26,105 @@ export class TouchControls {
     scene.game.events.on('blur', () => this.release());
   }
 
+  // Screen pixels -> game pixels (the game is scaled up to fit the screen).
+  toGame(screenPx) {
+    return screenPx * this.scene.scale.displayScale.x;
+  }
+
   onDown(pointer) {
     if (this.pointerId !== null) return;
     if (pointer.y < this.zoneTop) return;
     this.pointerId = pointer.id;
-    this.anchor.x = Math.round(pointer.x);
-    this.anchor.y = Math.round(pointer.y);
-    this.direction = { x: 0, y: 0 };
-    this.drawMarker();
+    this.origin.x = this.finger.x = pointer.x;
+    this.origin.y = this.finger.y = pointer.y;
+    if (this.fadeTween) this.fadeTween.stop();
+    this.indicator.setAlpha(1);
+    this.refresh();
   }
 
   onMove(pointer) {
     if (pointer.id !== this.pointerId) return;
-    const dx = pointer.x - this.anchor.x;
-    const dy = pointer.y - this.anchor.y;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < CONTROLS.deadZone) {
-      this.direction = { x: 0, y: 0 };
-    } else if (Math.abs(dx) > Math.abs(dy)) {
-      this.direction = { x: Math.sign(dx), y: 0 };
-    } else {
-      this.direction = { x: 0, y: Math.sign(dy) };
-    }
+    this.finger.x = pointer.x;
+    this.finger.y = pointer.y;
+    this.refresh();
   }
 
   onUp(pointer) {
     if (pointer.id === this.pointerId) this.release();
   }
 
+  // Recompute direction/strength and redraw the teardrop.
+  refresh() {
+    const radius = this.toGame(CONTROLS.indicatorRadius);
+    const maxReach = radius * CONTROLS.headTravel;
+    const deadZone = this.toGame(CONTROLS.deadZone);
+
+    const dx = this.finger.x - this.origin.x;
+    const dy = this.finger.y - this.origin.y;
+    const dist = Math.hypot(dx, dy);
+    const reach = Math.min(dist, maxReach); // how far the head is pulled
+
+    if (dist < deadZone) {
+      this.direction = { x: 0, y: 0 };
+      this.strength = 0;
+    } else {
+      // Unit vector: diagonals are never faster than straight lines.
+      this.direction = { x: dx / dist, y: dy / dist };
+      const t = (reach - deadZone) / (maxReach - deadZone);
+      this.strength = CONTROLS.minSpeedFraction + (1 - CONTROLS.minSpeedFraction) * t;
+    }
+
+    const angle = Math.atan2(dy, dx);
+    this.drawTeardrop(this.origin.x, this.origin.y, angle, reach / maxReach, radius, maxReach);
+  }
+
   release() {
     this.pointerId = null;
     this.direction = { x: 0, y: 0 };
-    this.marker.setVisible(false);
+    this.strength = 0;
+    // Snap back to a circle, then fade out.
+    this.drawTeardrop(this.origin.x, this.origin.y, 0, 0, this.toGame(CONTROLS.indicatorRadius), 0);
+    if (this.fadeTween) this.fadeTween.stop();
+    this.fadeTween = this.scene.tweens.add({
+      targets: this.indicator,
+      alpha: 0,
+      duration: CONTROLS.fadeOutMs,
+    });
   }
 
-  drawMarker() {
-    this.marker.clear();
-    this.marker.lineStyle(1, COLORS.faint, CONTROLS.markerAlpha);
-    this.marker.strokeCircle(this.anchor.x, this.anchor.y, CONTROLS.markerRadius);
-    this.marker.setVisible(true);
+  // Teardrop = outline around two circles: a tail circle at the origin
+  // that shrinks as you pull, and a head circle that moves toward the
+  // finger. t = 0 is a plain circle; t = 1 is fully stretched.
+  drawTeardrop(ox, oy, angle, t, radius, maxReach) {
+    const g = this.indicator;
+    g.clear();
+    g.lineStyle(1, COLORS.faint, CONTROLS.indicatorAlpha);
+
+    const d = maxReach * t;              // head distance from origin
+    const headR = radius * (1 - 0.4 * t);
+    const tailR = radius * (1 - 0.9 * t);
+
+    if (d < 0.5) {
+      g.strokeCircle(ox, oy, radius);
+      return;
+    }
+
+    // Where the outline leaves one circle for the other (outer tangents).
+    const phi = Math.acos(Phaser.Math.Clamp((tailR - headR) / d, -1, 1));
+    const hx = ox + Math.cos(angle) * d;
+    const hy = oy + Math.sin(angle) * d;
+    const points = [];
+    const steps = 24;
+    // Head: front arc, from -phi to +phi around the drag direction.
+    for (let i = 0; i <= steps; i++) {
+      const a = angle - phi + (2 * phi * i) / steps;
+      points.push({ x: hx + Math.cos(a) * headR, y: hy + Math.sin(a) * headR });
+    }
+    // Tail: back arc, from +phi to 2*pi - phi.
+    for (let i = 0; i <= steps; i++) {
+      const a = angle + phi + ((2 * Math.PI - 2 * phi) * i) / steps;
+      points.push({ x: ox + Math.cos(a) * tailR, y: oy + Math.sin(a) * tailR });
+    }
+    g.strokePoints(points, true);
   }
 }

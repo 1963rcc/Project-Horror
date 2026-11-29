@@ -48,14 +48,14 @@ export class GameScene extends Phaser.Scene {
   update(time, delta) {
     // Cap the step so a hitch doesn't teleport him through anything.
     const dt = Math.min(delta, 50) / 1000;
-    this.player.update(this.controls.direction, dt);
+    this.player.update(this.controls.direction, this.controls.strength, dt);
     this.updateCamera();
   }
 
   // Keep the player centred in the visible play area (above the panel).
   updateCamera() {
     const cam = this.cameras.main;
-    cam.scrollX = Math.round(this.player.x - this.view.width / 2);
-    cam.scrollY = Math.round(this.player.y - this.view.playHeight / 2);
+    cam.scrollX = Math.round(this.player.x) - Math.floor(this.view.width / 2);
+    cam.scrollY = Math.round(this.player.y) - Math.floor(this.view.playHeight / 2);
   }
 }

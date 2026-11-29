@@ -8,9 +8,9 @@ Play: https://1963rcc.github.io/Project-Horror/
 
 ## Controls
 
-The bottom third of the screen is the control zone. Put a finger down
-anywhere in it, then drag up / down / left / right from that spot to walk.
-Lift your finger to stop. A faint circle marks where you touched.
+The bottom quarter of the screen is the control zone. Put a finger down
+anywhere in it and drag in any direction to walk that way. The further you
+drag (up to the teardrop's limit), the faster he walks. Lift to stop.
 
 ## Run locally
 

@@ -11,7 +11,7 @@ export const COLORS = {
   black: 0x000000,      // floor, background, control panel
   wall: 0x4a4a4a,       // wall outlines
   character: 0xbdbdbd,  // the player
-  faint: 0xbdbdbd,      // touch marker (drawn at low alpha)
+  faint: 0xbdbdbd,      // touch indicator (drawn at low alpha)
 };
 
 export const PLAYER = {
@@ -21,9 +21,16 @@ export const PLAYER = {
 };
 
 export const CONTROLS = {
-  zoneFraction: 0.33, // bottom part of the screen used for touch control
-  deadZone: 6,        // game pixels the finger must drag before he moves
-  markerRadius: 10,   // faint circle where the finger first touched
-  markerAlpha: 0.18,
-  fadeHeight: 28,     // height of the transparent-to-black edge on the panel
+  zoneFraction: 0.25,     // bottom part of the screen used for touch control
+  fadeHeight: 28,         // game pixels: transparent-to-black edge on the panel
+
+  // Sizes below are in SCREEN pixels (what your finger feels), converted
+  // to game pixels at runtime so they feel the same on any phone.
+  deadZone: 6,            // drag less than this and he doesn't move
+  indicatorRadius: 48,    // teardrop's resting circle
+  headTravel: 2 / 3,      // head can move this fraction of the radius
+  minSpeedFraction: 0.2,  // speed just past the dead zone (1 = full speed)
+
+  indicatorAlpha: 0.22,   // how faint the teardrop is
+  fadeOutMs: 180,         // fade after the finger lifts
 };

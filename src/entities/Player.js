@@ -9,9 +9,11 @@ export class Player {
     this.sprite = scene.add.image(x, y, 'player');
   }
 
-  // dir is {x, y} with each value -1, 0 or 1.
-  update(dir, dtSeconds) {
-    const step = PLAYER.speed * dtSeconds;
+  // dir is a unit vector (any angle) or {0, 0}; strength is 0..1.
+  // X and Y move separately, so walking diagonally into a wall slides
+  // him along it instead of stopping him.
+  update(dir, strength, dtSeconds) {
+    const step = PLAYER.speed * strength * dtSeconds;
     if (dir.x) this.moveAxis(dir.x * step, 0);
     if (dir.y) this.moveAxis(0, dir.y * step);
     // Draw on whole pixels so he stays crisp.
