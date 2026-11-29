@@ -1,5 +1,5 @@
-import { PLAYER } from '../config.js?v=20261129091347';
-import { easeToward } from '../util/smooth.js?v=20261129091347';
+import { PLAYER } from '../config.js?v=20261129091850';
+import { easeToward } from '../util/smooth.js?v=20261129091850';
 
 // The player. Position and velocity are kept as fractional (sub-pixel)
 // numbers; they're only rounded when drawn (see draw()).
@@ -47,9 +47,7 @@ export class Player {
 
   // Which frame to show right now.
   frame() {
-    if (!this.walking) {
-      return this.facing === 'left' || this.facing === 'right' ? 'player-side1' : 'player-idle';
-    }
+    if (!this.walking) return 'player-idle';
     const step = Math.floor(this.stride / PLAYER.stepLength) % 2;
     if (this.facing === 'left' || this.facing === 'right') return `player-side${step}`;
     return `player-walk${step}`;
@@ -83,7 +81,7 @@ export class Player {
   // world never jitter against each other.
   draw(camX, camY, scrollX, scrollY) {
     this.sprite.setTexture(this.frame());
-    this.sprite.setFlipX(this.facing === 'left');
+    this.sprite.setFlipX(this.walking && this.facing === 'left');
     this.sprite.setPosition(
       scrollX + Math.round(this.x - camX),
       scrollY + Math.round(this.y - camY)

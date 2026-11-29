@@ -52,7 +52,7 @@ export class Follower {
 
   frame() {
     const side = this.facing === 'left' || this.facing === 'right';
-    if (!this.walking) return side ? 'eli-side1' : 'eli-idle';
+    if (!this.walking) return 'eli-idle';
     const step = Math.floor(this.stride / 6) % 2;
     return side ? `eli-side${step}` : `eli-walk${step}`;
   }
@@ -61,7 +61,7 @@ export class Follower {
     this.sprite.setVisible(this.active);
     if (!this.active) return;
     this.sprite.setTexture(this.frame());
-    this.sprite.setFlipX(this.facing === 'left');
+    this.sprite.setFlipX(this.walking && this.facing === 'left');
     this.sprite.setPosition(scrollX + Math.round(this.x - camX), scrollY + Math.round(this.y - camY));
   }
 }
