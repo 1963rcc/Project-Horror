@@ -1,8 +1,8 @@
-import { getDisplay, useDesignUnits, DESIGN_WIDTH } from '../core/display.js?v=20261129090107';
-import { makeButton, makeText, icons, wiggle, addCanvasImage } from '../ui/widgets.js?v=20261129090107';
-import { isLevelComplete } from '../core/storage.js?v=20261129090107';
-import { haptic } from '../core/haptics.js?v=20261129090107';
-import { Sound } from '../audio/Sound.js?v=20261129090107';
+import { getDisplay, useDesignUnits, DESIGN_WIDTH } from '../core/display.js?v=20261129091008';
+import { makeButton, makeText, icons, wiggle, addCanvasImage } from '../ui/widgets.js?v=20261129091008';
+import { isLevelComplete } from '../core/storage.js?v=20261129091008';
+import { haptic } from '../core/haptics.js?v=20261129091008';
+import { Sound } from '../audio/Sound.js?v=20261129091008';
 
 // Which levels exist. Add a scene key here to open up a level.
 export const LEVELS = { 1: 'Level1' };

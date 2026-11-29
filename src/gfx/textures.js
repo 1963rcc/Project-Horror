@@ -1,8 +1,9 @@
-import { COLORS } from '../config.js?v=20261129090107';
+import { COLORS } from '../config.js?v=20261129091008';
 
-// The player's shape as a filled 16x16 silhouette. Only its outline is
-// drawn (see makeOutlineTexture), so edit this to change his shape.
-const PLAYER_SILHOUETTE = [
+// The player as filled 16x16 silhouettes; only the outline is drawn
+// (see makeOutlineTexture). Front/back frames alternate legs and arms;
+// side frames are a profile with a stride (flipped for walking left).
+const HEAD_BODY = [
   '................',
   '......####......',
   '.....######.....',
@@ -12,14 +13,68 @@ const PLAYER_SILHOUETTE = [
   '....########....',
   '...##########...',
   '...##########...',
-  '...##.####.##...',
-  '...##.####.##...',
-  '...##.####.##...',
-  '.....##..##.....',
-  '.....##..##.....',
-  '.....##..##.....',
-  '................',
 ];
+export const PLAYER_FRAMES = {
+  'player-idle': [...HEAD_BODY,
+    '...##.####.##...',
+    '...##.####.##...',
+    '...##.####.##...',
+    '.....##..##.....',
+    '.....##..##.....',
+    '.....##..##.....',
+    '................'],
+  'player-walk0': [...HEAD_BODY,
+    '...##.####.##...',
+    '...##.####.##...',
+    '.....#####.##...',
+    '.....##..##.....',
+    '.....##..##.....',
+    '.....##.........',
+    '................'],
+  'player-walk1': [...HEAD_BODY,
+    '...##.####.##...',
+    '...##.####.##...',
+    '...##.#####.....',
+    '.....##..##.....',
+    '.....##..##.....',
+    '.........##.....',
+    '................'],
+  'player-side0': [
+    '................',
+    '......####......',
+    '.....######.....',
+    '.....######.....',
+    '......######....',
+    '......####......',
+    '.....######.....',
+    '....########....',
+    '....########....',
+    '...##.#####.#...',
+    '...#..#####.##..',
+    '......#####.....',
+    '.....##..##.....',
+    '....##....##....',
+    '...##......##...',
+    '................'],
+  'player-side1': [
+    '................',
+    '......####......',
+    '.....######.....',
+    '.....######.....',
+    '......######....',
+    '......####......',
+    '.....######.....',
+    '.....######.....',
+    '.....######.....',
+    '.....######.....',
+    '.....######.....',
+    '......####......',
+    '......####......',
+    '......####......',
+    '......####......',
+    '................'],
+};
+const PLAYER_SILHOUETTE = PLAYER_FRAMES['player-idle'];
 
 // Turns a silhouette into an outline-only texture: a pixel is kept if it
 // is filled and touches an empty pixel (or the edge).
@@ -57,8 +112,12 @@ function makePanelTexture(scene, key, width, fadeHeight, solidHeight) {
 }
 
 export function createTextures(scene, view) {
-  ['player', 'panel'].forEach((k) => scene.textures.exists(k) && scene.textures.remove(k));
+  ['player', 'panel', ...Object.keys(PLAYER_FRAMES)].forEach((k) => scene.textures.exists(k) && scene.textures.remove(k));
   makeOutlineTexture(scene, 'player', PLAYER_SILHOUETTE, COLORS.character);
+  Object.entries(PLAYER_FRAMES).forEach(([k, rows]) => {
+    makeOutlineTexture(scene, k, rows, COLORS.character);
+    scene.textures.get(k).setFilter(Phaser.Textures.FilterMode.NEAREST);
+  });
   makePanelTexture(scene, 'panel', view.width, view.fadeHeight, view.zoneHeight);
   // Pixel art stays crisp; the panel's gradient stays smooth.
   scene.textures.get('player').setFilter(Phaser.Textures.FilterMode.NEAREST);

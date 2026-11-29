@@ -18,11 +18,9 @@ export const PLAYER = {
   speed: 48,          // top speed, game pixels per second
   hitboxWidth: 8,     // collision box, centred on the sprite
   hitboxHeight: 12,
-  accelTime: 0.3,     // seconds to (nearly) reach the target speed
-  stopTime: 0.5,      // seconds to glide to a stop after letting go
-  bobHeight: 1,       // floating bob, game pixels up and down
-  bobPeriod: 2,       // seconds per bob cycle
-  maxLeanDeg: 6,      // tilt toward the direction of travel at full speed
+  accelTime: 0.12,    // seconds to (nearly) reach the target speed
+  stopTime: 0.14,     // seconds to come to a stop after letting go
+  stepLength: 6,      // world px walked per animation frame
 };
 
 export const CAMERA = {

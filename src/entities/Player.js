@@ -1,5 +1,5 @@
-import { PLAYER } from '../config.js?v=20261129090107';
-import { easeToward } from '../util/smooth.js?v=20261129090107';
+import { PLAYER } from '../config.js?v=20261129091008';
+import { easeToward } from '../util/smooth.js?v=20261129091008';
 
 // The player. Position and velocity are kept as fractional (sub-pixel)
 // numbers; they're only rounded when drawn (see draw()).
@@ -10,9 +10,9 @@ export class Player {
     this.y = y;
     this.vx = 0;
     this.vy = 0;
-    this.lean = 0;     // radians
-    this.bobTime = 0;  // seconds, drives the floating bob
-    this.sprite = scene.add.image(x, y, 'player');
+    this.stride = 0;   // distance walked, drives the walk cycle
+    this.facing = 'down';
+    this.sprite = scene.add.image(x, y, 'player-idle');
   }
 
   // target: desired velocity as a fraction of top speed, {x, y}, length 0..1.
@@ -29,12 +29,30 @@ export class Player {
 
     // X and Y move separately, so a diagonal push into a wall slides along
     // it. Hitting a wall cancels velocity on that axis.
+    const x0 = this.x;
+    const y0 = this.y;
     if (!this.moveAxis(this.vx * dt, 0)) this.vx = 0;
     if (!this.moveAxis(0, this.vy * dt)) this.vy = 0;
 
-    this.bobTime += dt;
-    const leanTarget = (this.vx / PLAYER.speed) * Phaser.Math.DegToRad(PLAYER.maxLeanDeg);
-    this.lean = easeToward(this.lean, leanTarget, PLAYER.accelTime, dt);
+    // Walk cycle follows the distance actually covered.
+    const moved = Math.hypot(this.x - x0, this.y - y0);
+    this.stride += moved;
+    this.walking = moved / Math.max(dt, 0.001) > 2;
+    if (this.walking) {
+      this.facing = Math.abs(this.vx) > Math.abs(this.vy) * 1.2
+        ? (this.vx < 0 ? 'left' : 'right')
+        : (this.vy < 0 ? 'up' : 'down');
+    }
+  }
+
+  // Which frame to show right now.
+  frame() {
+    if (!this.walking) {
+      return this.facing === 'left' || this.facing === 'right' ? 'player-side1' : 'player-idle';
+    }
+    const step = Math.floor(this.stride / PLAYER.stepLength) % 2;
+    if (this.facing === 'left' || this.facing === 'right') return `player-side${step}`;
+    return `player-walk${step}`;
   }
 
   // Returns false if a wall stopped the move.
@@ -64,11 +82,11 @@ export class Player {
   // and his on-screen offset from it is rounded once, so he and the
   // world never jitter against each other.
   draw(camX, camY, scrollX, scrollY) {
-    const bob = Math.sin((this.bobTime / PLAYER.bobPeriod) * Math.PI * 2) * PLAYER.bobHeight;
+    this.sprite.setTexture(this.frame());
+    this.sprite.setFlipX(this.facing === 'left');
     this.sprite.setPosition(
       scrollX + Math.round(this.x - camX),
-      scrollY + Math.round(this.y + bob - camY)
+      scrollY + Math.round(this.y - camY)
     );
-    this.sprite.setRotation(this.lean);
   }
 }
