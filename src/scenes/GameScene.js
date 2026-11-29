@@ -2,6 +2,7 @@ import { CONTROLS } from '../config.js';
 import { TileMap } from '../world/TileMap.js';
 import { Player } from '../entities/Player.js';
 import { TouchControls } from '../input/TouchControls.js';
+import { FloatCamera } from '../world/FloatCamera.js';
 import { createTextures } from '../gfx/textures.js';
 import { level1 } from '../maps/level1.js';
 
@@ -42,20 +43,23 @@ export class GameScene extends Phaser.Scene {
 
     this.controls = new TouchControls(this, this.view);
 
-    this.updateCamera();
+    this.cam = new FloatCamera(this.cameras.main, this.view);
+    this.cam.snapTo(this.player);
+    this.drawPlayer();
   }
 
   update(time, delta) {
-    // Cap the step so a hitch doesn't teleport him through anything.
+    // Everything uses real elapsed time, so it plays the same at any frame
+    // rate. Capped so a hitch can't push him through a wall.
     const dt = Math.min(delta, 50) / 1000;
-    this.player.update(this.controls.direction, this.controls.strength, dt);
-    this.updateCamera();
+    this.controls.update(dt);
+    this.player.update(this.controls.target, dt);
+    this.cam.update(this.player, dt);
+    this.drawPlayer();
   }
 
-  // Keep the player centred in the visible play area (above the panel).
-  updateCamera() {
-    const cam = this.cameras.main;
-    cam.scrollX = Math.round(this.player.x) - Math.floor(this.view.width / 2);
-    cam.scrollY = Math.round(this.player.y) - Math.floor(this.view.playHeight / 2);
+  drawPlayer() {
+    const c = this.cameras.main;
+    this.player.draw(this.cam.x, this.cam.y, c.scrollX, c.scrollY);
   }
 }

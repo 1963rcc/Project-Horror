@@ -33,8 +33,10 @@ then open http://localhost:8000.
 | `src/scenes/GameScene.js` | Puts everything together; camera; draw order |
 | `src/maps/level1.js` | The maze, drawn as text (`#` wall, `.` floor, `S` start) |
 | `src/world/TileMap.js` | Wall collision checks and wall-outline drawing |
-| `src/entities/Player.js` | Player movement and collision |
-| `src/input/TouchControls.js` | Drag-to-walk control zone |
+| `src/entities/Player.js` | Player movement (acceleration, glide, bob, lean) and collision |
+| `src/input/TouchControls.js` | Drag-to-walk control zone and teardrop indicator |
+| `src/world/FloatCamera.js` | Smoothly follows the player |
+| `src/util/smooth.js` | Frame-rate-independent easing helpers |
 | `src/gfx/textures.js` | Builds the player sprite and control panel at startup |
 
 ## Adding things later

@@ -18,5 +18,7 @@ new Phaser.Game({
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
   input: { activePointers: 2 },
+  // Run at the display's refresh rate (60, 90, 120 Hz...). No frame cap.
+  fps: { limit: 0, smoothStep: true },
   scene: [GameScene],
 });
