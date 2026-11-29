@@ -13,7 +13,7 @@ const BUTTON = {
   border: '#000000',
   ledge: '#6b6b6b',      // the darker "side" under the face
   ledgeHeight: 4,
-  borderWidth: 1.5,
+  borderWidth: 2.6,
   pressScale: 1.08,
 };
 
@@ -60,6 +60,24 @@ function roundRectPath(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
+// Draw text so its actual ink is centred on (cx, cy). IM Fell English
+// has old-style numerals (some sit high, some drop low), so centring by
+// the font's line box would look off; measuring the glyphs fixes that.
+function drawCentredLabel(ctx, str, size, cx, cy) {
+  ctx.font = `${size}px ${FONT}`;
+  ctx.fillStyle = '#000000';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  const m = ctx.measureText(str);
+  const left = m.actualBoundingBoxLeft;
+  const right = m.actualBoundingBoxRight;
+  const ascent = m.actualBoundingBoxAscent;
+  const descent = m.actualBoundingBoxDescent;
+  const x = cx - (right - left) / 2 + left;
+  const y = cy + (ascent - descent) / 2;
+  ctx.fillText(str, x, y);
+}
+
 // Face + ledge, for a pill (radius = h/2) or circle (w = h, radius = h/2).
 function drawButtonBody(ctx, w, h, pad) {
   const r = h / 2;
@@ -91,14 +109,11 @@ export function makeButton(scene, x, y, opts) {
   const body = addCanvasImage(scene, 0, BUTTON.ledgeHeight / 2, texW, texH, (ctx) => {
     drawButtonBody(ctx, w, h, pad);
     if (opts.icon) opts.icon(ctx, pad + w / 2, pad + h / 2);
+    if (opts.label !== undefined) {
+      drawCentredLabel(ctx, String(opts.label), opts.fontSize || 26, pad + w / 2, pad + h / 2);
+    }
   });
   container.add(body);
-
-  if (opts.label !== undefined) {
-    const t = makeText(scene, 0, 0, String(opts.label), opts.fontSize || 26).setOrigin(0.5, 0.52);
-    container.add(t);
-    container.label = t;
-  }
 
   container.setSize(w + 8, h + 8);
   container.setInteractive({ useHandCursor: true });

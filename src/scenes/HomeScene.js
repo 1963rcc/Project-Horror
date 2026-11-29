@@ -21,7 +21,7 @@ export class HomeScene extends Phaser.Scene {
     // Title: 60% of the width, near the top, with a faint slow flicker.
     const title = makeText(this, W / 2, 0, 'Keep Quiet', 100, { color: '#ededed' }).setOrigin(0.5, 0);
     title.setFontSize(Math.floor(100 * (W * 0.6) / title.width));
-    title.y = safe.top + H * 0.1;
+    title.y = safe.top + H * 0.2;
     this.ui.add(title);
     this.flicker(title);
 

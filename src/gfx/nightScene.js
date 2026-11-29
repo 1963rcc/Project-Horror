@@ -192,7 +192,7 @@ export function paintSky(h) {
   }
   // Moon, upper right.
   const mx = 118;
-  const my = Math.round(h * 0.3);
+  const my = Math.round(h * 0.37);
   const R = 13;
   for (let y = -R - 8; y <= R + 8; y++) {
     for (let x = -R - 8; x <= R + 8; x++) {
