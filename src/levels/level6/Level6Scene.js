@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129094148';
-import { LEVEL6_MAP } from './map.js?v=20261129094148';
-import { Sound } from '../../audio/Sound.js?v=20261129094148';
-import { TILE } from '../../config.js?v=20261129094148';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129094150';
+import { LEVEL6_MAP } from './map.js?v=20261129094150';
+import { Sound } from '../../audio/Sound.js?v=20261129094150';
+import { TILE } from '../../config.js?v=20261129094150';
 
 // Episode 6: "The School"
 //
