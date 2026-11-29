@@ -45,6 +45,44 @@ export class TileMap {
     return this.isSolidTile(Math.floor(px / TILE), Math.floor(py / TILE));
   }
 
+  // Walls and closed doors block sight; furniture doesn't.
+  blocksSight(tx, ty) {
+    const c = this.tileAt(tx, ty);
+    return c === '#' || c === 'D' || c === 'F';
+  }
+
+  blocksSightAt(px, py) {
+    return this.blocksSight(Math.floor(px / TILE), Math.floor(py / TILE));
+  }
+
+  // March a ray out from (x, y). It stops just inside the first wall it
+  // hits (so the near face of that wall is lit, but never the far side).
+  castRay(x, y, angle, maxDist, step = 1.5) {
+    const dx = Math.cos(angle);
+    const dy = Math.sin(angle);
+    for (let d = step; d <= maxDist; d += step) {
+      const px = x + dx * d;
+      const py = y + dy * d;
+      if (this.blocksSightAt(px, py)) {
+        const e = d + 2;
+        return { x: x + dx * e, y: y + dy * e };
+      }
+    }
+    return { x: x + dx * maxDist, y: y + dy * maxDist };
+  }
+
+  // Can you see from a to b? The last few pixels are ignored so things
+  // hung on a wall (pictures, the phone) still count as visible.
+  hasLineOfSight(x0, y0, x1, y1, slack = 6) {
+    const dist = Math.hypot(x1 - x0, y1 - y0);
+    const steps = Math.ceil((dist - slack) / 2);
+    for (let i = 1; i <= steps; i++) {
+      const t = (i * 2) / dist;
+      if (this.blocksSightAt(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t)) return false;
+    }
+    return true;
+  }
+
   openDoor(tx, ty) {
     if (this.tileAt(tx, ty) === 'D') this.rows[ty][tx] = '.';
   }
@@ -64,6 +102,28 @@ export class TileMap {
       this.isSolidAt(right, bottom)
     ) return true;
     return this.blockers.some((b) => left < b.x + b.w && right > b.x && top < b.y + b.h && bottom > b.y);
+  }
+
+  // Faint floorboards, so rooms have shape inside the flashlight.
+  drawFloor(scene) {
+    const g = scene.add.graphics();
+    for (let ty = 0; ty < this.height; ty++) {
+      for (let tx = 0; tx < this.width; tx++) {
+        if (this.isWallTile(tx, ty)) continue;
+        const x = tx * TILE;
+        const y = ty * TILE;
+        g.fillStyle(0x0e0e0e, 1);
+        g.fillRect(x, y, TILE, TILE);
+        g.fillStyle(0x191919, 1);
+        for (let j = 0; j < TILE; j += 4) {
+          g.fillRect(x, y + j, TILE, 1);
+          // Staggered board ends.
+          const off = ((ty * 4 + j / 4 + tx * 3) % 4) * 4;
+          g.fillRect(x + off, y + j, 1, 4);
+        }
+      }
+    }
+    return g;
   }
 
   // Walls are drawn as thin 1px outlines: only the edges of wall tiles

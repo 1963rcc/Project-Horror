@@ -9,7 +9,7 @@ export const VIEW_WIDTH = 180;
 // Palette: keep it to a handful of shades.
 export const COLORS = {
   black: 0x000000,      // floor, background, control panel
-  wall: 0x4a4a4a,       // wall outlines
+  wall: 0x6e6e6e,       // wall outlines
   character: 0xbdbdbd,  // the player
   faint: 0xbdbdbd,      // touch indicator (drawn at low alpha)
 };

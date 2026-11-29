@@ -7,6 +7,7 @@ import { FloatCamera } from '../world/FloatCamera.js';
 import { createTextures } from '../gfx/textures.js';
 import { buildPropTextures } from '../gfx/props.js';
 import { TextBox } from '../ui/TextBox.js';
+import { Minimap } from '../ui/Minimap.js';
 import { makeButton, makeText, icons } from '../ui/widgets.js';
 import { Sound } from '../audio/Sound.js';
 import { haptic } from '../core/haptics.js';
@@ -16,7 +17,7 @@ import { markLevelComplete } from '../core/storage.js';
 export const DEPTH = { walls: 0, props: 100, player: 200, figures: 210, light: 500, flicker: 510, panel: 1000 };
 
 // Flashlight: radii in world pixels (stepped 8-bit falloff).
-const LIGHT = { clear: 34, mid: 44, dim: 54, edge: 64 };
+const LIGHT = { clear: 46, mid: 58, dim: 70, edge: 84 };
 const INSPECT_RANGE = 26;   // how close you must be to inspect something
 const STEP_DISTANCE = 13;   // world px walked per footstep sound
 
@@ -66,6 +67,7 @@ export class LevelScene extends Phaser.Scene {
 
     // ---- the level itself ----
     this.map = new TileMap(this.mapRows());
+    this.world.add(this.map.drawFloor(this).setDepth(DEPTH.walls - 1));
     this.world.add(this.map.draw(this).setDepth(DEPTH.walls));
     this.player = new Player(this, this.map, this.map.start.x, this.map.start.y);
     this.player.sprite.setDepth(DEPTH.player);
@@ -183,10 +185,10 @@ export class LevelScene extends Phaser.Scene {
         const checker = (x + y) % 2 === 0;
         let a;
         if (d < LIGHT.clear) a = 0;
-        else if (d < LIGHT.mid) a = checker ? 0.25 : 0.4;
-        else if (d < LIGHT.dim) a = checker ? 0.62 : 0.75;
-        else if (d < LIGHT.edge) a = checker ? 0.86 : 0.94;
-        else a = 1;
+        else if (d < LIGHT.mid) a = checker ? 0.15 : 0.28;
+        else if (d < LIGHT.dim) a = checker ? 0.45 : 0.58;
+        else if (d < LIGHT.edge) a = checker ? 0.72 : 0.82;
+        else a = 0.93; // not quite black: nearby walls stay faintly visible
         img.data[(y * w + x) * 4 + 3] = Math.round(a * 255);
       }
     }
@@ -195,6 +197,14 @@ export class LevelScene extends Phaser.Scene {
     this.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);
     this.light = this.add.image(0, 0, key).setDepth(DEPTH.light);
     this.world.add(this.light);
+
+    // Line of sight: everything a wall hides from you is fully dark, even
+    // inside the flashlight circle. Redrawn every frame.
+    this.fog = this.add.renderTexture(0, 0, Math.ceil(this.view.width) + 2, Math.ceil(this.view.height) + 2)
+      .setOrigin(0).setScrollFactor(0).setDepth(DEPTH.light + 1);
+    this.fog.texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
+    this.world.add(this.fog);
+    this.fogShape = this.make.graphics({ add: false });
 
     this.dimmer = this.add.rectangle(0, 0, this.view.width + 4, this.view.height + 4, 0x000000)
       .setOrigin(0).setScrollFactor(0).setDepth(DEPTH.flicker).setAlpha(0);
@@ -258,7 +268,20 @@ export class LevelScene extends Phaser.Scene {
     });
     this.inventoryLabels = new Map();
 
+    this.minimap = new Minimap(this, this.uiLayer, this.map, this.levelRooms());
+
     this.textBox = new TextBox(this, this.uiLayer, safe.top + 74);
+
+    // Name of the nearest thing you can inspect, shown above it.
+    this.nameLabel = add(makeText(this, 0, 0, '', 17, {
+      color: '#e6e6e6', stroke: '#000000', strokeThickness: 4,
+    }).setOrigin(0.5, 1).setVisible(false));
+
+    // Room name caption, just above the controls.
+    this.roomCaption = add(makeText(this, W / 2, d.designH * 0.75 - 30, '', 22, {
+      color: '#cfcfcf', stroke: '#000000', strokeThickness: 4,
+    }).setOrigin(0.5).setAlpha(0));
+    this.currentRoom = null;
 
     // First-time hint in the control zone.
     this.moveHint = add(makeText(this, W / 2, d.designH * 0.875 - safe.bottom / 2, 'drag here to move', 18, {
@@ -266,7 +289,15 @@ export class LevelScene extends Phaser.Scene {
     }).setOrigin(0.5));
   }
 
-  setObjective(text) {
+  // Rooms for the map and captions: [{ name, x, y, w, h }] in tiles.
+  levelRooms() {
+    return [];
+  }
+
+  // text: the goal line. target: optional {tx, ty} tile, marked on the
+  // map once you've seen that spot.
+  setObjective(text, target = null) {
+    this.minimap.setGoal(target);
     if (this.objective.text === text) return;
     this.tweens.add({
       targets: this.objective,
@@ -395,7 +426,7 @@ export class LevelScene extends Phaser.Scene {
   // Nearby props, nearest first.
   nearbyProps() {
     return this.props
-      .filter((p) => !p.hidden)
+      .filter((p) => !p.hidden && this.map.hasLineOfSight(this.player.x, this.player.y, p.x, p.y))
       .map((p) => ({ p, d: Phaser.Math.Distance.Between(this.player.x, this.player.y, p.x, p.y) }))
       .filter((o) => o.d <= (o.p.range || INSPECT_RANGE))
       .sort((a, b) => a.d - b.d)
@@ -461,7 +492,7 @@ export class LevelScene extends Phaser.Scene {
     const near = !this.locked && !this.textBox.busy ? this.nearbyProps()[0] : null;
     if (near) {
       if (!this.hint) {
-        this.hint = this.add.image(0, 0, 'hint').setDepth(DEPTH.light + 1);
+        this.hint = this.add.image(0, 0, 'hint').setDepth(DEPTH.light + 2);
         this.world.add(this.hint);
       }
       const top = near.img ? near.img.y - near.img.height / 2 : near.y - 8;
@@ -470,14 +501,74 @@ export class LevelScene extends Phaser.Scene {
     } else if (this.hint) {
       this.hint.setVisible(false);
     }
+    this.updateNameLabel(near);
+    this.updateRoom();
+    this.minimap.update(dt, this.player);
+    this.minimap.setVisible(!this.textBox.busy);
 
     if (this.onUpdate) this.onUpdate(dt);
+  }
+
+  updateNameLabel(near) {
+    if (!near || !near.name) {
+      this.nameLabel.setVisible(false);
+      return;
+    }
+    const d = getDisplay();
+    const c = this.cameras.main;
+    const k = this.view.scale / d.ui; // world px -> design units
+    const top = near.img ? near.img.y - near.img.height / 2 : near.y - 8;
+    this.nameLabel.setText(near.name);
+    this.nameLabel.setPosition((near.x - c.scrollX) * k, (top - 7 - c.scrollY) * k);
+    this.nameLabel.setVisible(true);
+  }
+
+  updateRoom() {
+    const tx = Math.floor(this.player.x / TILE);
+    const ty = Math.floor(this.player.y / TILE);
+    const room = this.minimap.rooms.find((r) => tx >= r.x && tx < r.x + r.w && ty >= r.y && ty < r.y + r.h);
+    if (!room || room === this.currentRoom) return;
+    this.currentRoom = room;
+    this.roomCaption.setText(room.name);
+    this.tweens.killTweensOf(this.roomCaption);
+    this.roomCaption.setAlpha(0);
+    this.tweens.chain({
+      targets: this.roomCaption,
+      tweens: [
+        { alpha: 1, duration: 500, ease: 'Sine.easeOut' },
+        { alpha: 1, duration: 1400 },
+        { alpha: 0, duration: 900, ease: 'Sine.easeIn' },
+      ],
+    });
   }
 
   drawPlayer() {
     const c = this.cameras.main;
     this.player.draw(this.cam.x, this.cam.y, c.scrollX, c.scrollY);
     this.light.setPosition(this.player.sprite.x, this.player.sprite.y);
+    this.updateFog();
+  }
+
+  // Cut the visible area (what rays from the player reach) out of a
+  // black sheet covering the screen.
+  updateFog() {
+    const c = this.cameras.main;
+    const ox = this.player.x;
+    const oy = this.player.y;
+    const rays = 200;
+    const reach = 96;
+    const pts = [];
+    for (let i = 0; i < rays; i++) {
+      const hit = this.map.castRay(ox, oy, (i / rays) * Math.PI * 2, reach);
+      pts.push({ x: Math.round(hit.x - c.scrollX), y: Math.round(hit.y - c.scrollY) });
+    }
+    const g = this.fogShape;
+    g.clear();
+    g.fillStyle(0xffffff, 1);
+    g.fillPoints(pts, true);
+    this.fog.clear();
+    this.fog.fill(0x000000, 1);
+    this.fog.erase(g);
   }
 
   // ---------------------------------------------------------------

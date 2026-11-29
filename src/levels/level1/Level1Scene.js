@@ -26,6 +26,36 @@ export class Level1Scene extends LevelScene {
     return LEVEL1_MAP;
   }
 
+  levelRooms() {
+    return [
+      { name: 'Foyer', x: 13, y: 33, w: 10, h: 7 },
+      { name: 'Main hall', x: 16, y: 8, w: 4, h: 25 },
+      { name: 'Parlor', x: 3, y: 23, w: 10, h: 8 },
+      { name: 'Dining room', x: 24, y: 23, w: 9, h: 8 },
+      { name: 'Kitchen', x: 24, y: 12, w: 9, h: 7 },
+      { name: 'Study', x: 3, y: 11, w: 10, h: 7 },
+      { name: 'Bathroom', x: 5, y: 34, w: 5, h: 4 },
+      { name: 'Linen closet', x: 20, y: 9, w: 6, h: 2 },
+      { name: 'Nursery', x: 11, y: 1, w: 13, h: 6 },
+    ];
+  }
+
+  // Little notes drift up from the music box until it has been played.
+  musicNotes(burst = false) {
+    const mb = this.musicBox;
+    const n = this.add.image(mb.x + (Math.random() * 10 - 5), mb.y - 8, 'note').setDepth(DEPTH.props + 1).setAlpha(0);
+    this.world.add(n);
+    this.tweens.add({
+      targets: n,
+      y: n.y - 16 - Math.random() * 6,
+      x: n.x + (Math.random() * 8 - 4),
+      alpha: { from: burst ? 1 : 0.85, to: 0 },
+      duration: burst ? 1400 : 2200,
+      ease: 'Sine.easeOut',
+      onComplete: () => n.destroy(),
+    });
+  }
+
   buildLevel() {
     this.placeFoyer();
     this.placeHall();
@@ -37,6 +67,11 @@ export class Level1Scene extends LevelScene {
     this.placeCloset();
     this.placeNursery();
     this.placeScares();
+    this.time.addEvent({
+      delay: 1700,
+      loop: true,
+      callback: () => !this.flags.musicBoxDone && this.musicNotes(),
+    });
 
     // The letter that brought you here. It sets the goal and, read
     // again after the ending, it may not have been written by Eli at all.
@@ -58,7 +93,7 @@ export class Level1Scene extends LevelScene {
     this.wait(1000, () => {
       this.showLetter(() => {
         this.giveItem('letter', 'Eli\'s letter');
-        this.setObjective('Find the nursery at the end of the long hall.');
+        this.setObjective('Find the nursery at the end of the long hall.', { tx: 17, ty: 7 });
         this.lock(true);
         this.say('The Hale house. Eli\'s bike is still lying in the weeds by the gate.', () => {
           Sound.play('door');
@@ -93,7 +128,7 @@ export class Level1Scene extends LevelScene {
     door.fillRect(17 * TILE + 15, 40 * TILE + 1, 2, 4);
     this.world.add(door);
     this.addProp({
-      x: 18 * TILE, y: 40 * TILE + 2, range: 30,
+      x: 18 * TILE, y: 40 * TILE + 2, range: 30, name: 'Front door',
       onInspect: (p) => {
         Sound.play('locked');
         this.say(p.used === 1
@@ -102,11 +137,13 @@ export class Level1Scene extends LevelScene {
       },
     });
 
-    this.prop(14, 34, 0, -4, 'coatRack', {
-      solid: [8, 8],
+    this.prop(14, 34, 0, -2, 'coatRack', {
+      name: 'Coat rack',
+      solid: [10, 10],
       text: ['Four coats on the hooks. One is small enough for a child.', 'All of the pockets are stuffed with cotton wool.'],
     });
     this.prop(21, 33, 0, -3, 'sampler', {
+      name: 'Sampler',
       text: [
         'A stitched sampler, framed by the door:',
         'A QUIET HOUSE IS A SAFE HOUSE.',
@@ -116,8 +153,9 @@ export class Level1Scene extends LevelScene {
   }
 
   placeHall() {
-    this.prop(19, 21, 2, 0, 'clock', {
-      solid: [8, 12],
+    this.prop(19, 21, 2, -2, 'clock', {
+      name: 'Grandfather clock',
+      solid: [10, 14],
       text: [
         'A grandfather clock. Its pendulum has been pulled out and laid at its feet.',
         'Someone wanted the ticking to stop.',
@@ -131,6 +169,7 @@ export class Level1Scene extends LevelScene {
     this.world.add(marks);
     this.addProp({
       ...this.px(16, 12, -4, 0),
+      name: 'Pencil marks',
       text: [
         'Pencil lines on the wallpaper, at a child\'s height.',
         'THOMAS, age 5. THOMAS, age 6. THOMAS, age 7.',
@@ -149,30 +188,33 @@ export class Level1Scene extends LevelScene {
     g.fillRect(18 * TILE - 1, 7 * TILE + 6, 2, 3); // keyhole
     this.world.add(g);
     this.doorProp = this.addProp({
-      x: 18 * TILE, y: 7 * TILE + 10, range: 30,
+      x: 18 * TILE, y: 7 * TILE + 10, range: 30, name: 'Nursery door',
       onInspect: () => this.tryNurseryDoor(),
     });
   }
 
   placeParlor() {
-    this.prop(5, 24, 0, 4, 'smallTable', { solid: [10, 5] });
-    this.musicBox = this.prop(5, 24, 0, -2, 'musicBox', { onInspect: () => this.useMusicBox() });
+    this.prop(5, 24, 0, 5, 'smallTable', { solid: [14, 5] });
+    this.musicBox = this.prop(5, 24, 0, -5, 'musicBox', { name: 'Music box', onInspect: () => this.useMusicBox() });
 
     this.prop(8, 23, 0, -3, 'fireplace', {
-      solid: [16, 8],
+      name: 'Fireplace',
+      solid: [20, 8],
       text: [
         'Cold ashes and half-burnt paper.',
         'One scrap survived the fire: "...it only comes when it hears you..."',
       ],
     });
     this.prop(11, 23, 0, -4, 'portrait', {
+      name: 'Family portrait',
       text: [
         'A family portrait. A mother, a father, a girl, and a little boy.',
         'The boy\'s face has been scratched out. Carefully. Nothing else is damaged.',
       ],
     });
     this.prop(6, 29, 0, 0, 'sofa', {
-      solid: [16, 8],
+      name: 'Sheeted armchair',
+      solid: [16, 9],
       onInspect: (p) => this.say(p.used === 1
         ? ['Dust sheets over the furniture.', 'Under this one, the shape of someone sitting very, very still.']
         : ['You don\'t lift the sheet.']),
@@ -181,15 +223,17 @@ export class Level1Scene extends LevelScene {
 
   placeDining() {
     this.prop(28, 27, 0, 0, 'table', {
-      solid: [16, 7],
+      name: 'Dining table',
+      solid: [24, 6],
       text: [
         'The table is set for four.',
         'Every fork and knife is wrapped in a napkin, so nothing can clink.',
       ],
     });
     [[26, 27, -2, 0], [30, 27, 2, 0]].forEach(([tx, ty, dx, dy]) => this.prop(tx, ty, dx, dy, 'chair'));
-    this.prop(31, 23, 0, 4, 'sideboard', {
-      solid: [14, 6],
+    this.prop(31, 23, 0, 5, 'sideboard', {
+      name: 'Sideboard',
+      solid: [18, 7],
       onInspect: () => {
         if (!this.flags.gotWindingKey) {
           this.flags.gotWindingKey = true;
@@ -198,7 +242,7 @@ export class Level1Scene extends LevelScene {
             'Underneath it all: a tiny brass winding key. The kind for a toy, or a music box.',
           ], () => {
             this.giveItem('windingKey', 'winding key');
-            if (this.flags.readDiary) this.setObjective('Wind Thomas\'s music box.');
+            if (this.flags.readDiary) this.setObjective('Wind Thomas\'s music box.', { tx: 5, ty: 24 });
           });
         } else {
           this.say('Felt and silverware. Nothing else.');
@@ -208,18 +252,21 @@ export class Level1Scene extends LevelScene {
   }
 
   placeKitchen() {
-    this.prop(25, 12, 0, -2, 'phone', {
+    this.prop(25, 12, 0, -1, 'phone', {
+      name: 'Telephone',
       text: [
         'A telephone on the wall. The cord has been cut.',
         'Beside it, pencilled on the plaster: DON\'T CALL FOR HELP. IT ANSWERS.',
       ],
     });
     this.prop(29, 12, 0, -2, 'sink', {
-      solid: [12, 6],
+      name: 'Sink',
+      solid: [14, 7],
       text: 'Every cup and plate in the sink is wrapped in a dish towel. Even the spoons.',
     });
     this.prop(32, 13, 2, 0, 'icebox', {
-      solid: [8, 11],
+      name: 'Icebox',
+      solid: [10, 12],
       text: [
         'A shopping list is pinned to the icebox.',
         '"cotton wool. felt. nails. more cotton wool."',
@@ -230,7 +277,8 @@ export class Level1Scene extends LevelScene {
 
   placeStudy() {
     this.prop(6, 11, 0, 5, 'desk', {
-      solid: [14, 6],
+      name: 'Diary',
+      solid: [18, 7],
       text: [
         'A diary lies open on the desk. Mrs. Hale\'s handwriting.',
         '"Day 40. Thomas laughed at supper. Only once. That night the knocking started inside the walls."',
@@ -242,16 +290,18 @@ export class Level1Scene extends LevelScene {
         this.flags.readDiary = true;
         this.say(p.text, () => {
           if (!this.hasItem('nurseryKey') && !this.flags.nurseryOpen) {
-            this.setObjective(this.hasItem('windingKey') ? 'Wind Thomas\'s music box.' : 'Find Thomas\'s music box.');
+            this.setObjective(this.hasItem('windingKey') ? 'Wind Thomas\'s music box.' : 'Find Thomas\'s music box.', { tx: 5, ty: 24 });
           }
         });
       },
     });
     this.prop(10, 11, 0, 2, 'bookshelf', {
-      solid: [14, 8],
+      name: 'Bookshelf',
+      solid: [18, 8],
       text: 'Cotton wool is stuffed between the pages of every book. Even the books have been made quiet.',
     });
     this.prop(4, 17, 4, 5, 'window', {
+      name: 'Boarded window',
       text: [
         'The window is boarded up from the inside.',
         'Through a gap you can see the gate, and Eli\'s bike lying in the weeds.',
@@ -260,7 +310,8 @@ export class Level1Scene extends LevelScene {
   }
 
   placeBathroom() {
-    this.prop(7, 34, 0, -3, 'mirror', {
+    this.prop(7, 34, 0, -2, 'mirror', {
+      name: 'Mirror',
       onInspect: (p) => {
         if (p.used === 1) {
           Sound.play('whisper', { volume: 0.6 });
@@ -271,13 +322,15 @@ export class Level1Scene extends LevelScene {
       },
     });
     this.prop(6, 37, 4, 3, 'bathtub', {
-      solid: [16, 6],
+      name: 'Bathtub',
+      solid: [18, 6],
       text: 'The bathtub is full of folded towels. The drain is plugged with cotton.',
     });
   }
 
   placeCloset() {
     this.prop(25, 10, 2, 2, 'eliPhone', {
+      name: 'Eli\'s phone',
       onInspect: (p) => {
         if (p.used === 1) {
           this.say([
@@ -296,18 +349,21 @@ export class Level1Scene extends LevelScene {
 
   placeNursery() {
     this.prop(13, 2, 0, 0, 'crib', {
-      solid: [14, 9],
+      name: 'Crib',
+      solid: [16, 9],
       text: [
         'A crib, packed tight with cotton wool.',
         'There\'s a dent in the middle, as if someone was lying in it a moment ago.',
       ],
     });
     this.horse = this.prop(21, 3, 0, 0, 'rockingHorse', {
-      solid: [12, 6],
+      name: 'Rocking horse',
+      solid: [16, 7],
       text: ['A rocking horse.', 'It\'s still rocking. Just slightly. As if someone just climbed off.'],
     });
     this.addProp({
       ...this.px(17, 1, 0, -6),
+      name: 'Quilted walls',
       text: [
         'Quilts are nailed over every wall, layer on layer.',
         'The room swallows the sound of your breathing.',
@@ -318,7 +374,7 @@ export class Level1Scene extends LevelScene {
     const pos = this.px(11, 1, 2, 2);
     this.eli = this.add.image(pos.x, pos.y, 'sitting').setDepth(DEPTH.figures);
     this.world.add(this.eli);
-    this.addProp({ ...pos, range: 28, onInspect: () => this.finale() });
+    this.addProp({ ...pos, range: 28, name: 'Eli?', onInspect: () => this.finale() });
   }
 
   // ---------------- puzzle ----------------
@@ -334,7 +390,7 @@ export class Level1Scene extends LevelScene {
             'DON\'T LET HIM OUT.',
           ]
         : ['Locked. THOMAS. DON\'T LET HIM OUT.']);
-      if (!this.flags.readDiary) this.setObjective('Find Mrs. Hale\'s diary. It says where the key is.');
+      if (!this.flags.readDiary) this.setObjective('Find Mrs. Hale\'s diary. It says where the key is.', { tx: 6, ty: 11 });
       return;
     }
     this.flags.nurseryOpen = true;
@@ -352,7 +408,7 @@ export class Level1Scene extends LevelScene {
       this.map.openDoor(17, 7);
       this.map.openDoor(18, 7);
       this.removeProp(this.doorProp);
-      this.setObjective('Find Eli.');
+      this.setObjective('Find Eli.', { tx: 11, ty: 1 });
       this.wait(900, () => this.lock(false));
     });
   }
@@ -367,7 +423,7 @@ export class Level1Scene extends LevelScene {
         'A little music box, shaped like a house. THOMAS is painted over the door.',
         'There\'s a hole in the side for a winding key, but the key is missing.',
       ]);
-      if (this.flags.readDiary) this.setObjective('Find the music box\'s winding key.');
+      if (this.flags.readDiary) this.setObjective('Find the music box\'s winding key.', { tx: 31, ty: 23 });
       return;
     }
     // The big scare. The song is the loudest thing anyone has done in
@@ -377,6 +433,8 @@ export class Level1Scene extends LevelScene {
     this.takeItem('windingKey');
     this.say('You fit the tiny key into the music box and wind it. Click. Click. Click.', () => {
       Sound.play('musicBox');
+      const burst = this.time.addEvent({ delay: 350, repeat: 22, callback: () => this.musicNotes(true) });
+      this.wait(8600, () => burst.remove());
       this.wait(2600, () => this.flicker(0.4, 1));
       this.wait(5200, () => this.flicker(0.5, 1));
       this.wait(8600, () => {
@@ -397,7 +455,7 @@ export class Level1Scene extends LevelScene {
                 'In the drawer: a small brass key, tied to a child\'s hair ribbon. It\'s warm.',
               ], () => {
                 this.giveItem('nurseryKey', 'brass key');
-                this.setObjective('Open the nursery.');
+                this.setObjective('Open the nursery.', { tx: 17, ty: 7 });
                 this.lock(false);
               });
             });

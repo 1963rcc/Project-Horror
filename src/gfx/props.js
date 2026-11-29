@@ -1,129 +1,327 @@
 import { makeOutlineTexture } from './textures.js';
 
-// Furniture and story objects. Each is a filled silhouette; only its
-// outline is drawn (same look as the walls and the player), so editing
-// the shapes here is all it takes to restyle an object.
-export const PROP_COLOR = 0x6a6a6a;   // a step brighter than the walls
+// Furniture and story objects as small shaded pixel art.
+//
+// Each sprite is a grid of characters:
+//   X  light edge     x  mid tone     d  dark detail
+//   w  highlight      .  transparent
+// Interactive objects are drawn a step brighter than walls so they read
+// as "things" inside the flashlight.
+const SHADES = { X: '#b9b9b9', x: '#7d7d7d', d: '#3e3e3e', w: '#e2e2e2' };
+
 export const FIGURE_COLOR = 0x8a8a8a;
 
 export const PROPS = {
-  coatRack: [
-    '....##....',
-    '.########.',
-    '.#.####.#.',
-    '...####...',
-    '...####...',
-    '...####...',
-    '....##....',
-    '....##....',
-    '....##....',
-    '....##....',
-    '..######..',
-  ],
-  sampler: [
-    '##########',
-    '##########',
-    '##########',
-    '##########',
-    '##########',
-    '##########',
-  ],
-  clock: [
-    '..####..',
-    '.######.',
-    '########',
-    '########',
-    '########',
-    '.######.',
-    '.######.',
-    '.######.',
-    '.######.',
-    '.######.',
-    '.######.',
-    '.######.',
-    '########',
-    '########',
-  ],
+  // Open music box: mirror in the lid, a tiny dancer, winding key on the side.
   musicBox: [
-    '....##....',
-    '...####...',
-    '..######..',
-    '.########.',
-    '##########',
-    '##########',
-    '##########',
-    '##########',
-  ],
-  table: [
-    '################',
-    '################',
-    '################',
-    '################',
-    '################',
-    '.##..........##.',
-    '.##..........##.',
+    '...XXXXXXXXXX...',
+    '...XddddddddX...',
+    '...XdwwwwwwdX...',
+    '...XddddddddX...',
+    '...XXXXXXXXXX...',
+    '.......w........',
+    '......XwX.......',
+    '.......X........',
+    '......xXx.......',
+    '.XXXXXXXXXXXXX..',
+    '.XxxxxxxxxxxxXXX',
+    '.XxXXXXXXXXXxX.X',
+    '.XxXdwdwdwdXxXXX',
+    '.XxXXXXXXXXXxX..',
+    '.XxxxxxxxxxxxX..',
+    '.XXXXXXXXXXXXX..',
   ],
   smallTable: [
-    '##########',
-    '##########',
-    '##########',
-    '.#......#.',
-    '.#......#.',
+    'XXXXXXXXXXXXXX',
+    'XxxxxxxxxxxxxX',
+    'XXXXXXXXXXXXXX',
+    '.Xd........dX.',
+    '.Xd........dX.',
+    '.XX........XX.',
   ],
+  // Tall clock: face, empty pendulum window, pendulum lying at its feet.
+  clock: [
+    '..XXXXXX..',
+    '.XxxxxxxX.',
+    'XXXXXXXXXX',
+    'XdXwwwwXdX',
+    'XdwXddXwdX',
+    'XdwdXddwdX',
+    'XdXwwwwXdX',
+    'XXXXXXXXXX',
+    '.XddddddX.',
+    '.XdXXXXdX.',
+    '.XdX..XdX.',
+    '.XdX..XdX.',
+    '.XdX..XdX.',
+    '.XdXXXXdX.',
+    '.XddddddX.',
+    'XXXXXXXXXX',
+    'XxxxxxxxxX',
+    'XXXXXXXXXX',
+    '..........',
+    'Xxxxxxxw..',
+  ],
+  coatRack: [
+    '..X......X..',
+    '..XX....XX..',
+    '...XXXXXX...',
+    '....xXXx....',
+    '...xxXXxx...',
+    '..xxxXXxxx..',
+    '..xxxXXxxx..',
+    '..xdxXXxdx..',
+    '..xxxXXxxx..',
+    '...xxXXxx...',
+    '.....XX.....',
+    '.....XX.....',
+    '.....XX.....',
+    '...XXXXXX...',
+    '..XX....XX..',
+  ],
+  // Framed embroidery with rows of stitched letters.
+  sampler: [
+    'XXXXXXXXXXXXXXXX',
+    'XxxxxxxxxxxxxxxX',
+    'XxwwwwwwwwwwwwxX',
+    'Xxwd.dd.d.dd.wxX',
+    'XxwwwwwwwwwwwwxX',
+    'Xxw.dd.ddd.d.wxX',
+    'XxwwwwwwwwwwwwxX',
+    'XxxxxxxxxxxxxxxX',
+    'XXXXXXXXXXXXXXXX',
+  ],
+  // Dining table seen from the front: plates and a candle.
+  table: [
+    '..........w.............',
+    '..........X.............',
+    'XXXXXXXXXXXXXXXXXXXXXXXX',
+    'XxwwxxxxxwwxxxxxwwxxxwwX',
+    'XxxxxxxxxxxxxxxxxxxxxxxX',
+    'XXXXXXXXXXXXXXXXXXXXXXXX',
+    '.Xd..................dX.',
+    '.Xd..................dX.',
+    '.XX..................XX.',
+  ],
+  chair: [
+    '.XXXXXX.',
+    '.XdxxdX.',
+    '.XdxxdX.',
+    '.XXXXXX.',
+    'XXXXXXXX',
+    'XxxxxxxX',
+    'XXXXXXXX',
+    'Xd....dX',
+    'XX....XX',
+  ],
+  // Fireplace with grate and grey ash.
   fireplace: [
-    '################',
-    '################',
-    '.##############.',
-    '.###.......###..',
-    '.###.......###..',
-    '.###.......###..',
-    '.###.......###..',
-    '################',
+    'XXXXXXXXXXXXXXXXXXXX',
+    'XxxxxxxxxxxxxxxxxxxX',
+    'XXXXXXXXXXXXXXXXXXXX',
+    '.XxxXddddddddddXxxX.',
+    '.XxxXd........dXxxX.',
+    '.XxxXd........dXxxX.',
+    '.XxxXd.x.wx.x.dXxxX.',
+    '.XxxXdxxxxxxxxdXxxX.',
+    '.XxxXdXdXdXdXddXxxX.',
+    '.XXXXXXXXXXXXXXXXXX.',
   ],
+  // Family portrait: four people, the last face scratched out.
   portrait: [
-    '##########',
-    '##########',
-    '##########',
-    '##########',
-    '##########',
-    '##########',
-    '##########',
-    '##########',
+    'XXXXXXXXXXXXXXXX',
+    'XxxxxxxxxxxxxxxX',
+    'Xxd..........dxX',
+    'Xxd.ww.ww.w.wdxX',
+    'Xxd.ww.ww.w.dwxX',
+    'Xxd.XX.XX.X.XdxX',
+    'Xxd.XX.XX.XXXdxX',
+    'Xxd.XX.XX.XXXdxX',
+    'XxxxxxxxxxxxxxxX',
+    'XXXXXXXXXXXXXXXX',
   ],
+  // A dust sheet over an armchair... with the shape of someone under it.
   sofa: [
-    '.....######.....',
-    '....########....',
-    '....########....',
-    '################',
-    '################',
-    '################',
-    '################',
-    '##............##',
+    '.......XXX......',
+    '......XwwwX.....',
+    '......XwwwX.....',
+    '...XXXXwwwXXXX..',
+    '..XwwwwwwwwwwwX.',
+    '.XwwwwwwwwwwwwwX',
+    '.XwwxwwwwwwxwwwX',
+    '.XwwxwwwwwwxwwwX',
+    '.XwxwwxwwxwwxwwX',
+    'XwxwwxwwwwxwwxwX',
+    'XXXXXXXXXXXXXXXX',
   ],
+  // Sideboard with two drawers and handles.
   sideboard: [
-    '##############',
-    '##############',
-    '##############',
-    '##############',
-    '##############',
-    '##..........##',
+    'XXXXXXXXXXXXXXXXXX',
+    'XxxxxxxxxxxxxxxxxX',
+    'XXXXXXXXXXXXXXXXXX',
+    'XxxxxxxxXxxxxxxxxX',
+    'XxxxwwxxXxxxwwxxxX',
+    'XxxxxxxxXxxxxxxxxX',
+    'XXXXXXXXXXXXXXXXXX',
+    'XddddddddddddddddX',
+    'XXXXXXXXXXXXXXXXXX',
+    '.XX............XX.',
   ],
-  chair: ['######', '#....#', '######', '######', '#....#', '#....#'],
-  phone: ['.####.', '######', '##..##', '##..##', '######', '.####.', '..##..', '..##..'],
-  sink: ['############', '############', '############', '##........##', '##........##', '############'],
-  icebox: ['########', '########', '########', '########', '########', '########', '########', '########', '########', '########', '########'],
-  desk: ['##############', '##############', '##############', '##....##....##', '##....##....##', '##..........##'],
-  bookshelf: ['##############', '##############', '##############', '##############', '##############', '##############', '##############', '##############'],
-  window: ['############', '############', '############', '############'],
-  mirror: ['.######.', '########', '########', '########', '########', '########', '########', '.######.', '...##...', '..####..'],
-  bathtub: ['################', '################', '################', '################', '################', '.##..........##.'],
-  crib: ['##############', '##############', '##############', '##############', '##############', '##############', '##############', '##.########.##', '##..........##'],
-  rockingHorse: ['........##..', '.......####.', '.......###..', '#########...', '.########...', '.#......#...', '############'],
-  eliPhone: ['####', '####', '####', '####', '####', '####'],
-  chest: ['############', '############', '############', '############', '############', '############'],
+  // Wall telephone with bells and a dial; the cord hangs cut.
+  phone: [
+    '.XXXXXXXX.',
+    'XwXxxxxXwX',
+    'XXxxxxxxXX',
+    '.XxXXXXxX.',
+    '.XxXwwXxX.',
+    '.XxXwwXxX.',
+    '.XxXXXXxX.',
+    '.XxxxxxxX.',
+    '.XXXXXXXX.',
+    '....x.....',
+    '....x.....',
+    '.....x....',
+    '....x.....',
+  ],
+  // Sink full of towel-wrapped dishes.
+  sink: [
+    '.....XXX......',
+    '.....X.X......',
+    'XXXXXXXXXXXXXX',
+    'XxwwxwwxwwxwxX',
+    'XxwwxwwxwwxwxX',
+    'XXXXXXXXXXXXXX',
+    'XxxxxxxxxxxxxX',
+    'XxxxxwwxxxxxxX',
+    'XxxxxxxxxxxxxX',
+    'XXXXXXXXXXXXXX',
+  ],
+  // Icebox with a note pinned to it.
+  icebox: [
+    'XXXXXXXXXX',
+    'XxxxxxxxxX',
+    'XxwwwwxxxX',
+    'XxwddwxxwX',
+    'XxwwwwxxwX',
+    'XxxxxxxxxX',
+    'XXXXXXXXXX',
+    'XxxxxxxxxX',
+    'XxxxxxxxwX',
+    'XxxxxxxxwX',
+    'XxxxxxxxxX',
+    'XxxxxxxxxX',
+    'XXXXXXXXXX',
+    '.X......X.',
+  ],
+  // Desk with an open diary on it.
+  desk: [
+    '.....wwwwwwww.....',
+    '.....wddwwddw.....',
+    '.....wwwwXwww.....',
+    'XXXXXXXXXXXXXXXXXX',
+    'XxxxxxxxxxxxxxxxxX',
+    'XXXXXXXXXXXXXXXXXX',
+    'XxxxxX......XxxxxX',
+    'XxwxxX......XxwxxX',
+    'XxxxxX......XxxxxX',
+    'XXXXXX......XXXXXX',
+  ],
+  // Bookshelf full of books.
+  bookshelf: [
+    'XXXXXXXXXXXXXXXXXX',
+    'XxXdXwXxXdXxXwXdxX',
+    'XxXdXwXxXdXxXwXdxX',
+    'XXXXXXXXXXXXXXXXXX',
+    'XdXxXdXwXxXdXxXwxX',
+    'XdXxXdXwXxXdXxXwxX',
+    'XXXXXXXXXXXXXXXXXX',
+    'XxXwXdXxXdXwXxXdxX',
+    'XxXwXdXxXdXwXxXdxX',
+    'XXXXXXXXXXXXXXXXXX',
+  ],
+  // Boarded window.
+  window: [
+    'XXXXXXXXXXXXXXXX',
+    'XxxxxxxxxxxxxxxX',
+    'XdwwwwwwwwwwwwdX',
+    'XxxxxxxxxxxxxxxX',
+    'XdwwwwwwwwwwwwdX',
+    'XxxxxxxxxxxxxxxX',
+    'XXXXXXXXXXXXXXXX',
+  ],
+  // Oval mirror over a basin.
+  mirror: [
+    '...XXXX...',
+    '..XwwwwX..',
+    '.XwdddxwX.',
+    '.XwddxxwX.',
+    '.XwdxxxwX.',
+    '.XwxxxdwX.',
+    '..XwwwwX..',
+    '...XXXX...',
+    '....XX....',
+    'XXXXXXXXXX',
+    'XxxwwwwxxX',
+    '.XXXXXXXX.',
+  ],
+  // Claw-foot bathtub full of folded towels.
+  bathtub: [
+    'XXXXXXXXXXXXXXXXXX',
+    'XwwxwwxwwxwwxwwxwX',
+    'XwwxwwxwwxwwxwwxwX',
+    'XxxxxxxxxxxxxxxxxX',
+    '.XxxxxxxxxxxxxxxX.',
+    '..XXXXXXXXXXXXXX..',
+    '..X.X........X.X..',
+  ],
+  // Crib with bars, packed with cotton.
+  crib: [
+    'XXXXXXXXXXXXXXXX',
+    'XwwwwwwwwwwwwwwX',
+    'XXdXdXdXdXdXdXdX',
+    'XwXwXwXwXwXwXwXX',
+    'XwXwXwXwXwXwXwXX',
+    'XwXwXwXwXwXwXwXX',
+    'XXXXXXXXXXXXXXXX',
+    'Xx............xX',
+    'XX............XX',
+  ],
+  rockingHorse: [
+    '..........XXX...',
+    '.........XwXXX..',
+    '.........XXXX...',
+    '..XXXXXXXXXX....',
+    '.XxxxxxxxxxX....',
+    'X.XxxxxxxxX.....',
+    '..XX.....XX.....',
+    '..XX.....XX.....',
+    'XXXXXXXXXXXXXXXX',
+    '.XX..........XX.',
+  ],
+  // Eli's phone, screen faintly lit.
+  eliPhone: [
+    'XXXXXX',
+    'XwwwwX',
+    'XwdwwX',
+    'XwwdwX',
+    'XwwwwX',
+    'XwwwwX',
+    'XXXXXX',
+    'XXdXXX',
+  ],
 };
 
-// A person seen from behind (for the hallway glimpse and the nursery).
+// Musical note (for the music box).
+const NOTE = [
+  '..XX',
+  '..XX',
+  '..X.',
+  '..X.',
+  'XXX.',
+  'XXX.',
+];
+
+// A person seen from behind (for the hallway glimpse).
 export const FIGURE = [
   '................',
   '......####......',
@@ -163,16 +361,36 @@ export const SITTING = [
   '................',
 ];
 
+function shadedTexture(scene, key, rows) {
+  if (scene.textures.exists(key)) scene.textures.remove(key);
+  const w = Math.max(...rows.map((r) => r.length));
+  const h = rows.length;
+  const tex = scene.textures.createCanvas(key, w, h);
+  const ctx = tex.getContext();
+  rows.forEach((row, y) => {
+    [...row].forEach((c, x) => {
+      if (SHADES[c]) {
+        ctx.fillStyle = SHADES[c];
+        ctx.fillRect(x, y, 1, 1);
+      }
+    });
+  });
+  tex.refresh();
+  tex.setFilter(Phaser.Textures.FilterMode.NEAREST);
+}
+
 export function buildPropTextures(scene) {
   const nearest = (k) => scene.textures.get(k).setFilter(Phaser.Textures.FilterMode.NEAREST);
-  const make = (key, rows, color) => {
+  Object.entries(PROPS).forEach(([k, rows]) => shadedTexture(scene, `prop-${k}`, rows));
+  shadedTexture(scene, 'note', NOTE);
+
+  const outline = (key, rows, color) => {
     if (scene.textures.exists(key)) scene.textures.remove(key);
     makeOutlineTexture(scene, key, rows, color);
     nearest(key);
   };
-  Object.entries(PROPS).forEach(([k, rows]) => make(`prop-${k}`, rows, PROP_COLOR));
-  make('figure', FIGURE, FIGURE_COLOR);
-  make('sitting', SITTING, FIGURE_COLOR);
+  outline('figure', FIGURE, FIGURE_COLOR);
+  outline('sitting', SITTING, FIGURE_COLOR);
 
   // The sitting figure, head turned: two pale eyes in the dark.
   if (scene.textures.exists('sitting-turned')) scene.textures.remove('sitting-turned');
@@ -191,14 +409,13 @@ export function buildPropTextures(scene) {
   nearest('sitting-turned');
 
   // Small dots that hover over something you can inspect.
-  if (!scene.textures.exists('hint')) {
-    const h = scene.make.graphics({ add: false });
-    h.fillStyle(0xbdbdbd, 1);
-    h.fillRect(0, 0, 1, 1);
-    h.fillRect(2, 0, 1, 1);
-    h.fillRect(4, 0, 1, 1);
-    h.generateTexture('hint', 5, 1);
-    h.destroy();
-    nearest('hint');
-  }
+  if (scene.textures.exists('hint')) scene.textures.remove('hint');
+  const h = scene.make.graphics({ add: false });
+  h.fillStyle(0xd0d0d0, 1);
+  h.fillRect(0, 0, 1, 1);
+  h.fillRect(2, 0, 1, 1);
+  h.fillRect(4, 0, 1, 1);
+  h.generateTexture('hint', 5, 1);
+  h.destroy();
+  nearest('hint');
 }
