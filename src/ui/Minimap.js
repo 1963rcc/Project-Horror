@@ -1,6 +1,6 @@
-import { TILE } from '../config.js?v=20261129092249';
-import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261129092249';
-import { makeText, makeButton, icons } from './widgets.js?v=20261129092249';
+import { TILE } from '../config.js?v=20261129092726';
+import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261129092726';
+import { makeText, makeButton, icons } from './widgets.js?v=20261129092726';
 
 const REVEAL_RADIUS = 5;   // tiles around the player that get mapped
 const CELL = 2.6;          // design units per tile on the small map
