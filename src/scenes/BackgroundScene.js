@@ -1,8 +1,8 @@
-import { getDisplay } from '../core/display.js?v=20261129091850';
+import { getDisplay } from '../core/display.js?v=20261129092249';
 import {
   BG_WIDTH, LOOP_SECONDS, LAYERS, BAT_FRAMES, PALETTE,
   paintSky, paintHills, paintMid, paintNear,
-} from '../gfx/nightScene.js?v=20261129091850';
+} from '../gfx/nightScene.js?v=20261129092249';
 
 // The scrolling night scene behind Home and Level select. It runs as its
 // own scene so it keeps scrolling while the menus change on top of it.

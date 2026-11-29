@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129091850';
-import { LEVEL2_MAP } from './map.js?v=20261129091850';
-import { Sound } from '../../audio/Sound.js?v=20261129091850';
-import { TILE } from '../../config.js?v=20261129091850';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129092249';
+import { LEVEL2_MAP } from './map.js?v=20261129092249';
+import { Sound } from '../../audio/Sound.js?v=20261129092249';
+import { TILE } from '../../config.js?v=20261129092249';
 
 // Episode 2: "The Cellar"
 //
@@ -14,6 +14,7 @@ export class Level2Scene extends LevelScene {
   constructor() {
     super('Level2');
     this.levelNumber = 2;
+    this.floorStyle = 'stone';
   }
 
   mapRows() {

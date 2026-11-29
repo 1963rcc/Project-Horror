@@ -1,10 +1,10 @@
-import { TILE, PLAYER } from '../config.js?v=20261129091850';
-import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261129091850';
-import { Listener } from '../entities/Listener.js?v=20261129091850';
-import { Follower } from '../entities/Follower.js?v=20261129091850';
-import { makeText } from '../ui/widgets.js?v=20261129091850';
-import { Sound } from '../audio/Sound.js?v=20261129091850';
-import { haptic } from '../core/haptics.js?v=20261129091850';
+import { TILE, PLAYER } from '../config.js?v=20261129092249';
+import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261129092249';
+import { Listener } from '../entities/Listener.js?v=20261129092249';
+import { Follower } from '../entities/Follower.js?v=20261129092249';
+import { makeText } from '../ui/widgets.js?v=20261129092249';
+import { Sound } from '../audio/Sound.js?v=20261129092249';
+import { haptic } from '../core/haptics.js?v=20261129092249';
 
 // Optional mechanics for levels (Episode 2 onwards). Each is switched on
 // by the level calling the matching add*/enable* method in buildLevel().
@@ -112,7 +112,7 @@ const mechanics = {
     });
     this.floorGfx.destroy();
     this.wallGfx.destroy();
-    this.floorGfx = this.map.drawFloor(this).setDepth(-1);
+    this.floorGfx = this.map.drawFloor(this, this.floorStyle).setDepth(-1);
     this.wallGfx = this.map.draw(this).setDepth(0);
     this.world.add([this.floorGfx, this.wallGfx]);
     this.minimap.redraw();

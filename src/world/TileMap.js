@@ -1,4 +1,4 @@
-import { TILE, COLORS } from '../config.js?v=20261129091850';
+import { TILE, COLORS } from '../config.js?v=20261129092249';
 
 // Holds the maze grid: answers "is this solid?" and draws the walls.
 //
@@ -104,22 +104,46 @@ export class TileMap {
     return this.blockers.some((b) => left < b.x + b.w && right > b.x && top < b.y + b.h && bottom > b.y);
   }
 
-  // Faint floorboards, so rooms have shape inside the flashlight.
-  drawFloor(scene) {
+  // Faint floor texture, so rooms have shape inside the flashlight.
+  // style: 'boards' (houses), 'stone' (cellars, churches), 'grass' (outside)
+  drawFloor(scene, style = 'boards') {
     const g = scene.add.graphics();
+    let seed = 1;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
     for (let ty = 0; ty < this.height; ty++) {
       for (let tx = 0; tx < this.width; tx++) {
         if (this.isWallTile(tx, ty)) continue;
         const x = tx * TILE;
         const y = ty * TILE;
-        g.fillStyle(0x0e0e0e, 1);
-        g.fillRect(x, y, TILE, TILE);
-        g.fillStyle(0x191919, 1);
-        for (let j = 0; j < TILE; j += 4) {
-          g.fillRect(x, y + j, TILE, 1);
-          // Staggered board ends.
-          const off = ((ty * 4 + j / 4 + tx * 3) % 4) * 4;
-          g.fillRect(x + off, y + j, 1, 4);
+        if (style === 'grass') {
+          g.fillStyle(0x0b0c0b, 1);
+          g.fillRect(x, y, TILE, TILE);
+          g.fillStyle(0x1b1d1b, 1);
+          for (let i = 0; i < 6; i++) {
+            const gx = x + Math.floor(rnd() * 15);
+            const gy = y + Math.floor(rnd() * 14);
+            g.fillRect(gx, gy, 1, 2);
+            if (rnd() < 0.5) g.fillRect(gx + 1, gy + 1, 1, 1);
+          }
+        } else if (style === 'stone') {
+          g.fillStyle(0x0f0f0f, 1);
+          g.fillRect(x, y, TILE, TILE);
+          g.fillStyle(0x1a1a1a, 1);
+          const off = (ty % 2) * 4;
+          g.fillRect(x, y, TILE, 1);
+          g.fillRect(x, y + 8, TILE, 1);
+          g.fillRect(x + off, y, 1, 8);
+          g.fillRect(x + ((off + 8) % 16), y + 8, 1, 8);
+        } else {
+          g.fillStyle(0x0e0e0e, 1);
+          g.fillRect(x, y, TILE, TILE);
+          g.fillStyle(0x191919, 1);
+          for (let j = 0; j < TILE; j += 4) {
+            g.fillRect(x, y + j, TILE, 1);
+            // Staggered board ends.
+            const off = ((ty * 4 + j / 4 + tx * 3) % 4) * 4;
+            g.fillRect(x + off, y + j, 1, 4);
+          }
         }
       }
     }
