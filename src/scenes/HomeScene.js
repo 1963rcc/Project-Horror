@@ -1,7 +1,7 @@
-import { getDisplay, useDesignUnits, DESIGN_WIDTH } from '../core/display.js?v=20261129183406';
-import { makeButton, makeText, makePanel, icons, FONT } from '../ui/widgets.js?v=20261129183406';
-import { Sound } from '../audio/Sound.js?v=20261129183406';
-import { load, save } from '../core/storage.js?v=20261129183406';
+import { getDisplay, useDesignUnits, DESIGN_WIDTH } from '../core/display.js?v=20261129183549';
+import { makeButton, makeText, makePanel, icons, FONT } from '../ui/widgets.js?v=20261129183549';
+import { Sound } from '../audio/Sound.js?v=20261129183549';
+import { load, save } from '../core/storage.js?v=20261129183549';
 
 export class HomeScene extends Phaser.Scene {
   constructor() {
@@ -67,34 +67,38 @@ export class HomeScene extends Phaser.Scene {
     this.tweens.add({ targets: this.ui, alpha: 1, duration: 450, ease: 'Sine.easeOut' });
   }
 
-  // Settings: for now just Dev mode (skips the story in levels so you
-  // can roam the map for testing). Saved between visits.
+  // Settings, saved between visits:
+  //   Test mode: every episode unlocked, played exactly as a player would.
+  //   Dev mode:  skips the story and the Listener, to roam maps freely.
   openSettings() {
     makePanel(this, {
       title: 'Settings',
+      height: 300,
       build: (layer, cx, cy) => {
-        layer.add(makeText(this, cx - 130, cy - 22, 'Dev mode', 24).setOrigin(0, 0.5));
-        layer.add(makeText(this, cx - 130, cy + 8, 'Skip the story and roam\nthe map freely.', 15, {
-          color: '#666666',
-        }).setOrigin(0, 0));
-        let toggle;
-        const makeToggle = () => {
-          if (toggle) toggle.destroy();
-          const on = load('devMode', false);
-          toggle = makeButton(this, cx + 92, cy - 18, {
-            width: 76,
-            height: 40,
-            label: on ? 'On' : 'Off',
-            fontSize: 20,
-            onClick: () => {
-              save('devMode', !load('devMode', false));
-              makeToggle();
-            },
-          });
-          if (!on) toggle.setAlpha(0.7);
-          layer.add(toggle);
+        const row = (y, key, title, sub) => {
+          layer.add(makeText(this, cx - 130, y - 14, title, 24).setOrigin(0, 0.5));
+          layer.add(makeText(this, cx - 130, y + 12, sub, 15, { color: '#666666' }).setOrigin(0, 0));
+          let toggle;
+          const makeToggle = () => {
+            if (toggle) toggle.destroy();
+            const on = load(key, false);
+            toggle = makeButton(this, cx + 92, y - 10, {
+              width: 76,
+              height: 40,
+              label: on ? 'On' : 'Off',
+              fontSize: 20,
+              onClick: () => {
+                save(key, !load(key, false));
+                makeToggle();
+              },
+            });
+            if (!on) toggle.setAlpha(0.7);
+            layer.add(toggle);
+          };
+          makeToggle();
         };
-        makeToggle();
+        row(cy - 42, 'testMode', 'Test mode', 'Unlock every episode.\nPlay them with the full story.');
+        row(cy + 52, 'devMode', 'Dev mode', 'Skip the story and the\nmonster. Roam freely.');
       },
     });
   }

@@ -1,17 +1,17 @@
-import { getDisplay, useDesignUnits, DESIGN_WIDTH } from '../core/display.js?v=20261129183406';
-import { makeButton, makeText, icons, wiggle, addCanvasImage } from '../ui/widgets.js?v=20261129183406';
-import { isLevelComplete, load } from '../core/storage.js?v=20261129183406';
-import { LEVEL_SCENES, LEVEL_COUNT } from '../levels/index.js?v=20261129183406';
-import { haptic } from '../core/haptics.js?v=20261129183406';
-import { Sound } from '../audio/Sound.js?v=20261129183406';
+import { getDisplay, useDesignUnits, DESIGN_WIDTH } from '../core/display.js?v=20261129183549';
+import { makeButton, makeText, icons, wiggle, addCanvasImage } from '../ui/widgets.js?v=20261129183549';
+import { isLevelComplete, load } from '../core/storage.js?v=20261129183549';
+import { LEVEL_SCENES, LEVEL_COUNT } from '../levels/index.js?v=20261129183549';
+import { haptic } from '../core/haptics.js?v=20261129183549';
+import { Sound } from '../audio/Sound.js?v=20261129183549';
 
 const COUNT = LEVEL_COUNT;
 
-// A level is playable if it exists and the one before it is complete
-// (Dev mode unlocks everything that exists).
+// A level is playable if it exists and the one before it is complete.
+// Test mode and Dev mode unlock everything that exists.
 function isOpen(n) {
   if (!LEVEL_SCENES[n]) return false;
-  return n === 1 || isLevelComplete(n - 1) || load('devMode', false);
+  return n === 1 || isLevelComplete(n - 1) || load('testMode', false) || load('devMode', false);
 }
 
 export class LevelSelectScene extends Phaser.Scene {
@@ -133,6 +133,8 @@ export class LevelSelectScene extends Phaser.Scene {
     });
 
     this.title = makeText(this, W / 2, safe.top + 46, 'Choose a night', 26, { color: '#bdbdbd' }).setOrigin(0.5);
+    const mode = load('devMode', false) ? 'DEV MODE' : load('testMode', false) ? 'TEST MODE' : '';
+    if (mode) this.title.setText(`Choose a night  ·  ${mode}`).setFontSize(20);
 
     this.all = [this.content, this.header, this.back, this.title];
     this.all.forEach((o) => o.setAlpha(0));

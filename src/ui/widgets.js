@@ -1,6 +1,6 @@
-import { getDisplay } from '../core/display.js?v=20261129183406';
-import { haptic } from '../core/haptics.js?v=20261129183406';
-import { Sound } from '../audio/Sound.js?v=20261129183406';
+import { getDisplay } from '../core/display.js?v=20261129183549';
+import { haptic } from '../core/haptics.js?v=20261129183549';
+import { Sound } from '../audio/Sound.js?v=20261129183549';
 
 // Menu UI building blocks. Sizes are in DESIGN units (440 wide); shapes
 // are drawn to canvas textures at full device resolution so edges are
@@ -262,7 +262,7 @@ export const icons = {
 
 // A dark modal panel with a title and a close button (settings placeholder).
 // build(layer, cx, cy): optional, adds custom content centred on (cx, cy).
-export function makePanel(scene, { title, body, build, onClose }) {
+export function makePanel(scene, { title, body, build, onClose, height = 240 }) {
   const d = getDisplay();
   const W = 440;
   const H = d.designH;
@@ -270,7 +270,7 @@ export function makePanel(scene, { title, body, build, onClose }) {
   const shade = scene.add.rectangle(0, 0, W, H, 0x000000, 0.6).setOrigin(0).setInteractive();
   layer.add(shade);
   const pw = 320;
-  const ph = 240;
+  const ph = height;
   const panel = addCanvasImage(scene, W / 2, H / 2, pw + 6, ph + 10, (ctx) => {
     roundRectPath(ctx, 3, 7, pw, ph, 18);
     ctx.fillStyle = '#6b6b6b';
