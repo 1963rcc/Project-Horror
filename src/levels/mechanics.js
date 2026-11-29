@@ -1,0 +1,334 @@
+import { TILE, PLAYER } from '../config.js?v=20261129091347';
+import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261129091347';
+import { Listener } from '../entities/Listener.js?v=20261129091347';
+import { Follower } from '../entities/Follower.js?v=20261129091347';
+import { makeText } from '../ui/widgets.js?v=20261129091347';
+import { Sound } from '../audio/Sound.js?v=20261129091347';
+import { haptic } from '../core/haptics.js?v=20261129091347';
+
+// Optional mechanics for levels (Episode 2 onwards). Each is switched on
+// by the level calling the matching add*/enable* method in buildLevel().
+//
+//   addListener(tx, ty, patrolTiles, opts)  the monster that hunts by sound
+//   addFollower()                            Eli, walking behind you
+//   addSleeper(tx, ty)                       screams if you rush past
+//   addStones(n)                             tap the floor to throw one
+//   enableBattery(drainPerSecond)            flashlight runs down
+//   enableKnock()                            tap a wall to knock on it
+//   hideSpot: true on a prop                 inspect it to hide
+//   setCheckpoint(), setTiles(), makeNoise()
+//
+// Noise: walking fast is loud, creeping (a light drag) is almost silent.
+
+const NOISE = { creep: 0.42, walk: 0.78 };   // speed fractions
+const RADIUS = { creep: 14, walk: 58, run: 135 };
+const DEPTH_FIG = 210;
+
+export function installMechanics(Scene) {
+  Object.assign(Scene.prototype, mechanics);
+}
+
+const mechanics = {
+  initMechanics() {
+    this.listeners = [];
+    this.followers = [];
+    this.sleepers = [];
+    this.stones = 0;
+    this.battery = null;
+    this.canKnock = false;
+    this.hiddenIn = null;
+    this.noiseTimer = 0;
+    this.noiseLevel = 0;
+    this.checkpoint = { x: this.map.start.x, y: this.map.start.y };
+  },
+
+  // ---------- setup helpers ----------
+
+  addListener(tx, ty, patrol = [], opts = {}) {
+    const at = (t) => ({ x: (t[0] + 0.5) * TILE, y: (t[1] + 0.5) * TILE });
+    const start = at([tx, ty]);
+    const l = new Listener(this, this.map, start.x, start.y, {
+      ...opts,
+      patrol: (patrol.length ? patrol : [[tx, ty]]).map(at),
+    });
+    l.sprite.setDepth(DEPTH_FIG);
+    this.world.add(l.sprite);
+    this.listeners.push(l);
+    if (!this.noiseMeter) this.buildNoiseMeter();
+    return l;
+  },
+
+  addFollower() {
+    const f = new Follower(this, this.player.x, this.player.y + 10);
+    f.sprite.setDepth(199);
+    this.world.add(f.sprite);
+    this.followers.push(f);
+    return f;
+  },
+
+  addSleeper(tx, ty) {
+    const x = (tx + 0.5) * TILE;
+    const y = (ty + 0.5) * TILE;
+    const img = this.add.image(x, y, 'sleeper').setDepth(DEPTH_FIG - 1);
+    this.world.add(img);
+    this.map.addBlocker(x - 3, y - 2, 6, 6);
+    const s = { x, y, img, cooldown: 0 };
+    this.sleepers.push(s);
+    return s;
+  },
+
+  addStones(n) {
+    this.stones += n;
+    this.refreshInventory('stones', this.stones ? `stones ×${this.stones}` : null, this.stones > 0);
+  },
+
+  enableBattery(drainPerSecond = 0.006) {
+    this.battery = { level: 1, drain: drainPerSecond };
+    const d = getDisplay();
+    this.batteryText = makeText(this, DESIGN_WIDTH - d.safe.right - 18, d.safe.top + 186, '', 15, {
+      color: '#9a9a9a',
+    }).setOrigin(1, 0);
+    this.uiLayer.add(this.batteryText);
+  },
+
+  addBattery(amount = 0.5) {
+    if (!this.battery) return;
+    this.battery.level = Math.min(1, this.battery.level + amount);
+    Sound.play('pickup');
+  },
+
+  enableKnock() {
+    this.canKnock = true;
+  },
+
+  setCheckpoint(x = this.player.x, y = this.player.y) {
+    this.checkpoint = { x, y };
+  },
+
+  // Change map tiles at runtime: list of [tx, ty, char].
+  setTiles(list) {
+    list.forEach(([tx, ty, ch]) => {
+      this.map.rows[ty][tx] = ch;
+    });
+    this.floorGfx.destroy();
+    this.wallGfx.destroy();
+    this.floorGfx = this.map.drawFloor(this).setDepth(-1);
+    this.wallGfx = this.map.draw(this).setDepth(0);
+    this.world.add([this.floorGfx, this.wallGfx]);
+    this.minimap.redraw();
+  },
+
+  // A sound at (x, y) that carries `radius` pixels. Returns true if the
+  // Listener heard it.
+  makeNoise(x, y, radius) {
+    let heard = false;
+    this.listeners.forEach((l) => {
+      if (l.hear(x, y, radius)) heard = true;
+    });
+    return heard;
+  },
+
+  // ---------- hiding ----------
+
+  hide(prop) {
+    this.hiddenIn = prop;
+    this.controls.setEnabled(false);
+    this.player.vx = this.player.vy = 0;
+    this.player.sprite.setAlpha(0.25);
+    this.say(prop.hideText || 'You squeeze in and hold your breath. (Tap to come out.)');
+  },
+
+  unhide() {
+    this.hiddenIn = null;
+    this.player.sprite.setAlpha(1);
+    this.controls.setEnabled(!this.locked);
+  },
+
+  // ---------- caught ----------
+
+  caught() {
+    if (this.catching) return;
+    this.catching = true;
+    this.lock(true);
+    Sound.play('caught');
+    haptic('heavy');
+    this.shake(400, 0.014);
+    this.blackout = true;
+    this.dimmer.setAlpha(1);
+    this.wait(1200, () => {
+      this.player.x = this.checkpoint.x;
+      this.player.y = this.checkpoint.y;
+      this.player.vx = this.player.vy = 0;
+      this.followers.forEach((f) => f.teleport(this.player.x, this.player.y + 8));
+      this.listeners.forEach((l) => l.reset());
+      this.cam.snapTo(this.player);
+      this.wait(500, () => {
+        this.blackout = false;
+        this.flicker(0.9, 2);
+        this.say(this.caughtText || ['It heard you.', 'You\'re back where you last felt safe. Move slower. Stay quiet.'], () => {
+          this.catching = false;
+          this.lock(false);
+        });
+      });
+    });
+  },
+
+  // ---------- per frame ----------
+
+  updateMechanics(dt) {
+    const p = this.player;
+    const speed = Math.hypot(p.vx, p.vy) / PLAYER.speed;
+
+    // Your noise.
+    let radius = 0;
+    if (!this.hiddenIn && !this.locked) {
+      if (speed > NOISE.walk) radius = RADIUS.run;
+      else if (speed > NOISE.creep) radius = RADIUS.walk;
+      else if (speed > 0.06) radius = RADIUS.creep;
+    }
+    this.noiseLevel = radius;
+    this.noiseTimer -= dt;
+    if (radius && this.noiseTimer <= 0) {
+      this.noiseTimer = 0.25;
+      this.makeNoise(p.x, p.y, radius);
+    }
+    if (this.noiseMeter) this.drawNoiseMeter();
+
+    // The Listener.
+    this.listeners.forEach((l) => {
+      l.update(dt, p);
+      if (!this.hiddenIn && !this.locked && !this.catching && l.touches(p)) this.caught();
+    });
+
+    this.followers.forEach((f) => f.update(dt, p));
+
+    // Sleepwalkers scream if you rush past them.
+    this.sleepers.forEach((s) => {
+      s.cooldown -= dt;
+      if (s.cooldown > 0 || this.hiddenIn) return;
+      if (Math.hypot(p.x - s.x, p.y - s.y) < 16 && speed > NOISE.creep) {
+        s.cooldown = 4;
+        Sound.play('scream');
+        haptic('heavy');
+        this.flicker(0.7, 1);
+        this.makeNoise(s.x, s.y, 260);
+        if (!this.flags.sleeperWarned) {
+          this.flags.sleeperWarned = true;
+          this.say(['It screams, with someone else\'s voice.', 'Creep past them. Slowly.']);
+        }
+      }
+    });
+
+    // Flashlight battery.
+    if (this.battery) {
+      this.battery.level = Math.max(0, this.battery.level - this.battery.drain * dt);
+      const pct = Math.round(this.battery.level * 100);
+      this.batteryText.setText(`battery ${pct}%`);
+      this.batteryText.setColor(pct < 20 ? '#c06060' : '#9a9a9a');
+    }
+  },
+
+  // How big the light is (1 = full). The battery shrinks it.
+  lightScale() {
+    if (!this.battery) return 1;
+    return 0.45 + 0.55 * Math.min(1, this.battery.level * 1.6);
+  },
+
+  drawMechanics() {
+    const c = this.cameras.main;
+    const args = [this.cam.x, this.cam.y, c.scrollX, c.scrollY];
+    this.listeners.forEach((l) => l.draw(...args));
+    this.followers.forEach((f) => f.draw(...args));
+  },
+
+  // ---------- taps ----------
+
+  // Returns true if the tap was used (throwing a stone, knocking).
+  tapMechanics(wx, wy) {
+    const p = this.player;
+    if (this.canKnock) {
+      const d = Math.hypot(wx - p.x, wy - p.y);
+      if (d < 44 && this.map.isSolidAt(wx, wy)) {
+        Sound.play('tapWall');
+        this.makeNoise(wx, wy, 150);
+        this.knockRipple(wx, wy);
+        if (this.onKnock) this.onKnock(wx, wy);
+        return true;
+      }
+    }
+    if (this.stones > 0) {
+      const ang = Math.atan2(wy - p.y, wx - p.x);
+      const dist = Math.min(110, Math.hypot(wx - p.x, wy - p.y));
+      const end = this.map.castRay(p.x, p.y, ang, dist);
+      // Land just short of any wall.
+      const lx = end.x - Math.cos(ang) * 4;
+      const ly = end.y - Math.sin(ang) * 4;
+      this.stones--;
+      this.refreshInventory('stones', this.stones ? `stones ×${this.stones}` : null, this.stones > 0);
+      const stone = this.add.image(p.x, p.y, 'pebble').setDepth(DEPTH_FIG);
+      this.world.add(stone);
+      this.tweens.add({
+        targets: stone,
+        x: lx,
+        y: ly,
+        duration: 380,
+        ease: 'Sine.easeOut',
+        onComplete: () => {
+          Sound.play('clatter');
+          this.makeNoise(lx, ly, 170);
+          this.knockRipple(lx, ly);
+          this.wait(1500, () => stone.destroy());
+        },
+      });
+      return true;
+    }
+    return false;
+  },
+
+  // A little expanding ring where a sound was made.
+  knockRipple(x, y) {
+    const g = this.add.graphics().setDepth(DEPTH_FIG + 1);
+    this.world.add(g);
+    const o = { r: 2, a: 0.9 };
+    this.tweens.add({
+      targets: o,
+      r: 18,
+      a: 0,
+      duration: 700,
+      onUpdate: () => {
+        g.clear();
+        g.lineStyle(1, 0xcfcfcf, o.a);
+        g.strokeCircle(x, y, o.r);
+      },
+      onComplete: () => g.destroy(),
+    });
+  },
+
+  // ---------- noise meter ----------
+
+  buildNoiseMeter() {
+    const d = getDisplay();
+    const x = d.safe.left + 20;
+    const y = d.designH * 0.75 - 40;
+    this.noiseMeter = this.add.graphics();
+    this.noiseMeter.setPosition(x, y);
+    this.noiseLabel = makeText(this, x + 34, y + 5, '', 14, { color: '#8a8a8a' }).setOrigin(0, 0.5);
+    this.uiLayer.add([this.noiseMeter, this.noiseLabel]);
+    this.shownNoise = -1;
+  },
+
+  drawNoiseMeter() {
+    const lvl = this.noiseLevel >= RADIUS.run ? 3 : this.noiseLevel >= RADIUS.walk ? 2 : this.noiseLevel > 0 ? 1 : 0;
+    if (lvl === this.shownNoise) return;
+    this.shownNoise = lvl;
+    const g = this.noiseMeter;
+    g.clear();
+    for (let i = 0; i < 3; i++) {
+      const on = i < lvl;
+      g.fillStyle(on ? (lvl === 3 ? 0xc06060 : 0xcfcfcf) : 0x3a3a3a, 1);
+      g.fillRect(i * 9, 8 - (i + 1) * 3, 6, (i + 1) * 3 + 2);
+    }
+    this.noiseLabel.setText(['silent', 'quiet', 'heard nearby', 'LOUD'][lvl]);
+    this.noiseLabel.setColor(lvl === 3 ? '#c06060' : '#8a8a8a');
+  },
+};

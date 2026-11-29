@@ -1,0 +1,137 @@
+import { TILE } from '../config.js?v=20261129091347';
+import { Sound } from '../audio/Sound.js?v=20261129091347';
+
+// The Listener. It can't see. It wanders between patrol points, and when
+// it hears a noise loud enough to reach it, it walks to where the noise
+// was. If it touches you, you're caught.
+//
+// opts: { patrol: [{x, y}, ...] (pixels), wanderSpeed, huntSpeed }
+export class Listener {
+  constructor(scene, map, x, y, opts = {}) {
+    this.scene = scene;
+    this.map = map;
+    this.spawn = { x, y };
+    this.x = x;
+    this.y = y;
+    this.patrol = opts.patrol || [{ x, y }];
+    this.wanderSpeed = opts.wanderSpeed || 20;
+    this.huntSpeed = opts.huntSpeed || 40;
+    this.patrolIndex = 0;
+    this.state = 'wander';
+    this.path = [];
+    this.linger = 0;
+    this.stepTimer = 0;
+    this.active = true;
+    this.sprite = scene.add.image(x, y, 'listener').setOrigin(0.5, 0.85);
+  }
+
+  reset() {
+    this.x = this.spawn.x;
+    this.y = this.spawn.y;
+    this.state = 'wander';
+    this.path = [];
+    this.patrolIndex = 0;
+    this.linger = 0;
+  }
+
+  // A noise at (x, y) that carries `radius` pixels.
+  hear(x, y, radius) {
+    if (!this.active) return false;
+    if (Math.hypot(this.x - x, this.y - y) > radius) return false;
+    this.state = 'hunt';
+    this.goTo(x, y);
+    this.linger = 1.6;
+    return true;
+  }
+
+  goTo(x, y) {
+    this.path = this.findPath(x, y);
+  }
+
+  // Breadth-first search over the tile grid (walls and closed doors block).
+  findPath(tx, ty) {
+    const m = this.map;
+    const sx = Math.floor(this.x / TILE);
+    const sy = Math.floor(this.y / TILE);
+    const gx = Math.floor(tx / TILE);
+    const gy = Math.floor(ty / TILE);
+    if (m.isSolidTile(gx, gy)) return [];
+    const W = m.width;
+    const prev = new Int32Array(W * m.height).fill(-1);
+    const start = sy * W + sx;
+    const goal = gy * W + gx;
+    prev[start] = start;
+    const queue = [start];
+    for (let qi = 0; qi < queue.length; qi++) {
+      const cur = queue[qi];
+      if (cur === goal) break;
+      const cx = cur % W;
+      const cy = (cur / W) | 0;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = cx + dx;
+        const ny = cy + dy;
+        if (m.isSolidTile(nx, ny)) continue;
+        const ni = ny * W + nx;
+        if (prev[ni] !== -1) continue;
+        prev[ni] = cur;
+        queue.push(ni);
+      }
+    }
+    if (prev[goal] === -1) return [];
+    const path = [];
+    for (let c = goal; c !== start; c = prev[c]) {
+      path.push({ x: (c % W + 0.5) * TILE, y: (((c / W) | 0) + 0.5) * TILE });
+    }
+    path.reverse();
+    if (path.length) path[path.length - 1] = { x: tx, y: ty };
+    return path;
+  }
+
+  update(dt, player) {
+    if (!this.active) return;
+    if (!this.path.length) {
+      if (this.linger > 0) {
+        this.linger -= dt;
+      } else {
+        if (this.state === 'hunt') this.state = 'wander';
+        const p = this.patrol[this.patrolIndex];
+        this.patrolIndex = (this.patrolIndex + 1) % this.patrol.length;
+        this.goTo(p.x, p.y);
+        this.linger = 0.8 + Math.random() * 1.5;
+      }
+    }
+    const speed = this.state === 'hunt' ? this.huntSpeed : this.wanderSpeed;
+    let move = speed * dt;
+    while (move > 0 && this.path.length) {
+      const n = this.path[0];
+      const d = Math.hypot(n.x - this.x, n.y - this.y);
+      if (d <= move) {
+        this.x = n.x;
+        this.y = n.y;
+        this.path.shift();
+        move -= d;
+      } else {
+        this.x += ((n.x - this.x) / d) * move;
+        this.y += ((n.y - this.y) / d) * move;
+        move = 0;
+      }
+    }
+
+    // You can hear it coming: soft heavy steps, louder when close.
+    const dist = Math.hypot(player.x - this.x, player.y - this.y);
+    this.stepTimer -= dt;
+    if (this.stepTimer <= 0 && this.path.length) {
+      this.stepTimer = this.state === 'hunt' ? 0.42 : 0.7;
+      if (dist < 170) Sound.play('distantStep', { volume: Math.max(0.15, 1.2 - dist / 140) });
+    }
+  }
+
+  draw(camX, camY, scrollX, scrollY) {
+    this.sprite.setPosition(scrollX + Math.round(this.x - camX), scrollY + Math.round(this.y - camY));
+    this.sprite.setVisible(this.active);
+  }
+
+  touches(player) {
+    return this.active && Math.hypot(player.x - this.x, player.y - this.y) < 9;
+  }
+}

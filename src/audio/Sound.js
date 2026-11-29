@@ -1,4 +1,4 @@
-import { load, save } from '../core/storage.js?v=20261129091008';
+import { load, save } from '../core/storage.js?v=20261129091347';
 
 // All game audio is synthesised here with the Web Audio API - no files.
 // Everything routes through one master gain, so mute is a single switch.
@@ -331,6 +331,60 @@ const SFX = {
     vib.start(t);
     o.stop(t + 3.2);
     vib.stop(t + 3.2);
+  },
+
+  // A thrown stone landing and skittering.
+  clatter(s, t) {
+    for (let i = 0; i < 4; i++) {
+      s.noiseHit(t + i * 0.06 + Math.random() * 0.02, 0.22 / (i + 1), 0.001, 0.05, 'bandpass', 2200 + Math.random() * 900, 3);
+    }
+  },
+
+  // A wall knock you make yourself (Episode 9).
+  tapWall(s, t) {
+    s.tone('sine', 140, t, 0.3, 0.002, 0.12);
+    s.noiseHit(t, 0.25, 0.001, 0.06, 'bandpass', 900, 2);
+  },
+
+  // A sleepwalker screaming with a stolen voice.
+  scream(s, t) {
+    const o = s.ctx.createOscillator();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(700, t);
+    o.frequency.linearRampToValueAtTime(1100, t + 0.25);
+    o.frequency.linearRampToValueAtTime(500, t + 1.1);
+    const f = s.filter('bandpass', 1400, 1.2);
+    const g = s.gain(0);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.16, t + 0.05);
+    g.gain.linearRampToValueAtTime(0.0001, t + 1.2);
+    o.connect(f);
+    f.connect(g);
+    o.start(t);
+    o.stop(t + 1.3);
+    s.noiseHit(t, 0.25, 0.01, 1.0, 'bandpass', 2500, 1);
+  },
+
+  // Slow wet breathing, close by.
+  breath(s, t, { volume = 1 } = {}) {
+    [0, 1.1].forEach((off, i) => {
+      const src = s.noise();
+      const f = s.filter('bandpass', i ? 600 : 900, 2);
+      const g = s.gain(0);
+      g.gain.setValueAtTime(0.0001, t + off);
+      g.gain.linearRampToValueAtTime(0.07 * volume, t + off + 0.4);
+      g.gain.linearRampToValueAtTime(0.0001, t + off + 0.9);
+      src.connect(f);
+      f.connect(g);
+      src.start(t + off, Math.random());
+      src.stop(t + off + 1);
+    });
+  },
+
+  // Caught.
+  caught(s, t) {
+    SFX.sting(s, t);
+    SFX.scream(s, t + 0.05);
   },
 
   // Slow heartbeat.

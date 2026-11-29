@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129091008';
-import { LEVEL1_MAP } from './map.js?v=20261129091008';
-import { Sound } from '../../audio/Sound.js?v=20261129091008';
-import { TILE } from '../../config.js?v=20261129091008';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129091347';
+import { LEVEL1_MAP } from './map.js?v=20261129091347';
+import { Sound } from '../../audio/Sound.js?v=20261129091347';
+import { TILE } from '../../config.js?v=20261129091347';
 
 // Episode 1: "The Hale House"
 //
@@ -100,7 +100,7 @@ export class Level1Scene extends LevelScene {
 
     // Opening: the letter, then the door shuts behind you.
     this.lock(true);
-    this.wait(1000, () => {
+    this.chapterCard(1, 'The Hale House', () => {
       this.showLetter(() => {
         this.giveItem('letter', 'Eli\'s letter');
         this.setObjective('Find the nursery at the end of the long hall.', { tx: 17, ty: 7 });

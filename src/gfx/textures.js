@@ -1,4 +1,4 @@
-import { COLORS } from '../config.js?v=20261129091008';
+import { COLORS } from '../config.js?v=20261129091347';
 
 // The player as filled 16x16 silhouettes; only the outline is drawn
 // (see makeOutlineTexture). Front/back frames alternate legs and arms;
@@ -76,6 +76,53 @@ export const PLAYER_FRAMES = {
 };
 const PLAYER_SILHOUETTE = PLAYER_FRAMES['player-idle'];
 
+// The Listener: tall, thin, long arms, no face.
+const LISTENER = [
+  '.....##.....',
+  '....####....',
+  '....####....',
+  '....####....',
+  '.....##.....',
+  '....####....',
+  '...######...',
+  '..##.##.##..',
+  '..#..##..#..',
+  '..#..##..#..',
+  '.##..##..##.',
+  '.#...##...#.',
+  '.#...##...#.',
+  '.#...##...#.',
+  '.#...##...#.',
+  '##...##...##',
+  '#...####...#',
+  '....#..#....',
+  '....#..#....',
+  '....#..#....',
+  '....#..#....',
+  '....#..#....',
+  '...##..##...',
+];
+
+// A sleepwalker: someone standing perfectly still, arms at their sides.
+const SLEEPER = [
+  '................',
+  '......####......',
+  '.....######.....',
+  '.....######.....',
+  '.....######.....',
+  '......####......',
+  '.....######.....',
+  '....########....',
+  '....#.####.#....',
+  '....#.####.#....',
+  '....#.####.#....',
+  '......#..#......',
+  '......#..#......',
+  '......#..#......',
+  '.....##..##.....',
+  '................',
+];
+
 // Turns a silhouette into an outline-only texture: a pixel is kept if it
 // is filled and touches an empty pixel (or the edge).
 function makeOutlineTexture(scene, key, rows, color) {
@@ -119,6 +166,25 @@ export function createTextures(scene, view) {
     scene.textures.get(k).setFilter(Phaser.Textures.FilterMode.NEAREST);
   });
   makePanelTexture(scene, 'panel', view.width, view.fadeHeight, view.zoneHeight);
+  // Eli: same body as the player, a step dimmer.
+  Object.entries(PLAYER_FRAMES).forEach(([k, rows]) => {
+    const key = k.replace('player', 'eli');
+    if (scene.textures.exists(key)) scene.textures.remove(key);
+    makeOutlineTexture(scene, key, rows, 0x8c8c8c);
+    scene.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);
+  });
+  [['listener', LISTENER, 0xa4a4a4], ['sleeper', SLEEPER, 0x7a7a7a]].forEach(([k, rows, c]) => {
+    if (scene.textures.exists(k)) scene.textures.remove(k);
+    makeOutlineTexture(scene, k, rows, c);
+    scene.textures.get(k).setFilter(Phaser.Textures.FilterMode.NEAREST);
+  });
+  if (!scene.textures.exists('pebble')) {
+    const g = scene.make.graphics({ add: false });
+    g.fillStyle(0xcfcfcf, 1);
+    g.fillRect(0, 0, 2, 2);
+    g.generateTexture('pebble', 2, 2);
+    g.destroy();
+  }
   // Pixel art stays crisp; the panel's gradient stays smooth.
   scene.textures.get('player').setFilter(Phaser.Textures.FilterMode.NEAREST);
 }

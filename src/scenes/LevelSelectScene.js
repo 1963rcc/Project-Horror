@@ -1,12 +1,18 @@
-import { getDisplay, useDesignUnits, DESIGN_WIDTH } from '../core/display.js?v=20261129091008';
-import { makeButton, makeText, icons, wiggle, addCanvasImage } from '../ui/widgets.js?v=20261129091008';
-import { isLevelComplete } from '../core/storage.js?v=20261129091008';
-import { haptic } from '../core/haptics.js?v=20261129091008';
-import { Sound } from '../audio/Sound.js?v=20261129091008';
+import { getDisplay, useDesignUnits, DESIGN_WIDTH } from '../core/display.js?v=20261129091347';
+import { makeButton, makeText, icons, wiggle, addCanvasImage } from '../ui/widgets.js?v=20261129091347';
+import { isLevelComplete, load } from '../core/storage.js?v=20261129091347';
+import { LEVEL_SCENES, LEVEL_COUNT } from '../levels/index.js?v=20261129091347';
+import { haptic } from '../core/haptics.js?v=20261129091347';
+import { Sound } from '../audio/Sound.js?v=20261129091347';
 
-// Which levels exist. Add a scene key here to open up a level.
-export const LEVELS = { 1: 'Level1' };
-const COUNT = 9;
+const COUNT = LEVEL_COUNT;
+
+// A level is playable if it exists and the one before it is complete
+// (Dev mode unlocks everything that exists).
+function isOpen(n) {
+  if (!LEVEL_SCENES[n]) return false;
+  return n === 1 || isLevelComplete(n - 1) || load('devMode', false);
+}
 
 export class LevelSelectScene extends Phaser.Scene {
   constructor() {
@@ -62,7 +68,7 @@ export class LevelSelectScene extends Phaser.Scene {
     for (let i = 0; i < COUNT; i++) {
       const n = i + 1;
       const p = pos(i);
-      const open = !!LEVELS[n];
+      const open = isOpen(n);
       const btn = makeButton(this, p.x, p.y, {
         width: 68,
         label: n,
@@ -70,7 +76,7 @@ export class LevelSelectScene extends Phaser.Scene {
         locked: !open,
         onClick: (b) => {
           if (this.dragged) return;
-          if (open) this.startLevel(LEVELS[n]);
+          if (open) this.startLevel(`Level${n}`);
           else wiggle(this, b);
         },
       });
@@ -131,7 +137,7 @@ export class LevelSelectScene extends Phaser.Scene {
     this.all = [this.content, this.header, this.back, this.title];
     this.all.forEach((o) => o.setAlpha(0));
     this.tweens.add({ targets: this.all, alpha: 1, duration: 420, ease: 'Sine.easeOut' });
-    this.buttons.forEach((b, i) => !LEVELS[i + 1] && b.setAlpha(0.55));
+    this.buttons.forEach((b, i) => !isOpen(i + 1) && b.setAlpha(0.55));
     this.cameras.main.fadeIn(0);
   }
 

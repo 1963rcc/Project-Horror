@@ -1,17 +1,18 @@
-import { CONTROLS, TILE } from '../config.js?v=20261129091008';
-import { getDisplay, useDesignUnits, DESIGN_WIDTH, WORLD_VIEW_WIDTH, relayoutIfPending } from '../core/display.js?v=20261129091008';
-import { TileMap } from '../world/TileMap.js?v=20261129091008';
-import { Player } from '../entities/Player.js?v=20261129091008';
-import { TouchControls } from '../input/TouchControls.js?v=20261129091008';
-import { FloatCamera } from '../world/FloatCamera.js?v=20261129091008';
-import { createTextures } from '../gfx/textures.js?v=20261129091008';
-import { buildPropTextures } from '../gfx/props.js?v=20261129091008';
-import { TextBox } from '../ui/TextBox.js?v=20261129091008';
-import { Minimap } from '../ui/Minimap.js?v=20261129091008';
-import { makeButton, makeText, icons } from '../ui/widgets.js?v=20261129091008';
-import { Sound } from '../audio/Sound.js?v=20261129091008';
-import { haptic } from '../core/haptics.js?v=20261129091008';
-import { markLevelComplete, load } from '../core/storage.js?v=20261129091008';
+import { CONTROLS, TILE } from '../config.js?v=20261129091347';
+import { getDisplay, useDesignUnits, DESIGN_WIDTH, WORLD_VIEW_WIDTH, relayoutIfPending } from '../core/display.js?v=20261129091347';
+import { TileMap } from '../world/TileMap.js?v=20261129091347';
+import { Player } from '../entities/Player.js?v=20261129091347';
+import { TouchControls } from '../input/TouchControls.js?v=20261129091347';
+import { FloatCamera } from '../world/FloatCamera.js?v=20261129091347';
+import { createTextures } from '../gfx/textures.js?v=20261129091347';
+import { buildPropTextures } from '../gfx/props.js?v=20261129091347';
+import { TextBox } from '../ui/TextBox.js?v=20261129091347';
+import { Minimap } from '../ui/Minimap.js?v=20261129091347';
+import { makeButton, makeText, icons } from '../ui/widgets.js?v=20261129091347';
+import { Sound } from '../audio/Sound.js?v=20261129091347';
+import { haptic } from '../core/haptics.js?v=20261129091347';
+import { installMechanics } from './mechanics.js?v=20261129091347';
+import { markLevelComplete, load } from '../core/storage.js?v=20261129091347';
 
 // Draw order inside the world.
 export const DEPTH = { walls: 0, props: 100, player: 200, figures: 210, light: 500, flicker: 510, panel: 1000 };
@@ -69,8 +70,9 @@ export class LevelScene extends Phaser.Scene {
 
     // ---- the level itself ----
     this.map = new TileMap(this.mapRows());
-    this.world.add(this.map.drawFloor(this).setDepth(DEPTH.walls - 1));
-    this.world.add(this.map.draw(this).setDepth(DEPTH.walls));
+    this.floorGfx = this.map.drawFloor(this).setDepth(DEPTH.walls - 1);
+    this.wallGfx = this.map.draw(this).setDepth(DEPTH.walls);
+    this.world.add([this.floorGfx, this.wallGfx]);
     this.player = new Player(this, this.map, this.map.start.x, this.map.start.y);
     this.player.sprite.setDepth(DEPTH.player);
     this.world.add(this.player.sprite);
@@ -90,7 +92,9 @@ export class LevelScene extends Phaser.Scene {
     this.buildUI();
     this.input.on('pointerdown', (p) => this.onTap(p));
 
+    this.initMechanics();
     this.buildLevel();
+    if (this.devMode) this.listeners.forEach((l) => (l.active = false));
     if (this.devMode) {
       const tag = makeText(this, DESIGN_WIDTH / 2, d.designH - d.safe.bottom - 14, 'DEV MODE', 14, { color: '#b05050' });
       this.uiLayer.add(tag.setOrigin(0.5, 1));
@@ -316,6 +320,33 @@ export class LevelScene extends Phaser.Scene {
     });
   }
 
+  // Title card at the start of an episode.
+  chapterCard(episode, title, onDone) {
+    const d = getDisplay();
+    const W = DESIGN_WIDTH;
+    const H = d.designH;
+    this.lock(true);
+    const layer = this.add.container(0, 0).setDepth(4700);
+    this.uiLayer.add(layer);
+    layer.add(this.add.rectangle(0, 0, W, H, 0x000000, 1).setOrigin(0));
+    const a = makeText(this, W / 2, H * 0.42, `Episode ${episode}`, 20, { color: '#8a8a8a' }).setOrigin(0.5).setAlpha(0);
+    const b = makeText(this, W / 2, H * 0.42 + 40, title, 38, { color: '#ededed' }).setOrigin(0.5).setAlpha(0);
+    layer.add([a, b]);
+    this.tweens.add({ targets: a, alpha: 1, delay: 300, duration: 800 });
+    this.tweens.add({ targets: b, alpha: 1, delay: 700, duration: 900 });
+    this.wait(3300, () => {
+      this.tweens.add({
+        targets: layer,
+        alpha: 0,
+        duration: 900,
+        onComplete: () => {
+          layer.destroy();
+          if (onDone) onDone();
+        },
+      });
+    });
+  }
+
   // Full-screen letter, lines fading in one by one. Tap to close.
   // Set this.letter = { lines: [...], signature } in a level.
   showLetter(onClose) {
@@ -423,10 +454,15 @@ export class LevelScene extends Phaser.Scene {
       this.textBox.advance();
       return;
     }
+    if (this.hiddenIn) {
+      this.unhide();
+      return;
+    }
     if (this.locked) return;
     const wp = this.cameras.main.getWorldPoint(pointer.x, pointer.y);
     const prop = this.propAtTap(wp.x, wp.y);
     if (prop) this.inspect(prop);
+    else this.tapMechanics(wp.x, wp.y);
   }
 
   // Nearby props, nearest first.
@@ -454,7 +490,8 @@ export class LevelScene extends Phaser.Scene {
 
   inspect(prop) {
     prop.used++;
-    if (prop.onInspect) prop.onInspect(prop);
+    if (prop.hideSpot) this.hide(prop);
+    else if (prop.onInspect) prop.onInspect(prop);
     else this.say(prop.text);
   }
 
@@ -467,6 +504,7 @@ export class LevelScene extends Phaser.Scene {
     const before = { x: this.player.x, y: this.player.y };
     const target = this.locked ? { x: 0, y: 0 } : this.controls.target;
     this.player.update(target, dt);
+    this.updateMechanics(dt);
     this.cam.update(this.player, dt);
     this.drawPlayer();
     this.textBox.update(dt);
@@ -552,6 +590,8 @@ export class LevelScene extends Phaser.Scene {
     const c = this.cameras.main;
     this.player.draw(this.cam.x, this.cam.y, c.scrollX, c.scrollY);
     this.light.setPosition(this.player.sprite.x, this.player.sprite.y);
+    this.light.setScale(this.lightScale());
+    this.drawMechanics();
     this.updateFog();
   }
 
@@ -562,7 +602,7 @@ export class LevelScene extends Phaser.Scene {
     const ox = this.player.x;
     const oy = this.player.y;
     const rays = 200;
-    const reach = 96;
+    const reach = 96 * this.lightScale();
     const pts = [];
     for (let i = 0; i < rays; i++) {
       const hit = this.map.castRay(ox, oy, (i / rays) * Math.PI * 2, reach);
@@ -624,3 +664,5 @@ export class LevelScene extends Phaser.Scene {
     haptic('heavy');
   }
 }
+
+installMechanics(LevelScene);

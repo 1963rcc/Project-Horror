@@ -1,14 +1,14 @@
-import { measureDisplay, fitContainer, requestRelayout } from './core/display.js?v=20261129091008';
-import { SplashScene } from './scenes/SplashScene.js?v=20261129091008';
-import { BackgroundScene } from './scenes/BackgroundScene.js?v=20261129091008';
-import { HomeScene } from './scenes/HomeScene.js?v=20261129091008';
-import { LevelSelectScene } from './scenes/LevelSelectScene.js?v=20261129091008';
-import { Level1Scene } from './levels/level1/Level1Scene.js?v=20261129091008';
+import { measureDisplay, fitContainer, requestRelayout } from './core/display.js?v=20261129091347';
+import { SplashScene } from './scenes/SplashScene.js?v=20261129091347';
+import { BackgroundScene } from './scenes/BackgroundScene.js?v=20261129091347';
+import { HomeScene } from './scenes/HomeScene.js?v=20261129091347';
+import { LevelSelectScene } from './scenes/LevelSelectScene.js?v=20261129091347';
+import { LEVEL_SCENES } from './levels/index.js?v=20261129091347';
 
 // Flow: Splash -> Home <-> Level select -> Level N -> Level select.
-// To add a level: make a LevelScene subclass, add it to `scenes` below
-// and to LEVELS in LevelSelectScene.js.
-const scenes = [SplashScene, BackgroundScene, HomeScene, LevelSelectScene, Level1Scene];
+// To add a level: make a LevelScene subclass and list it in
+// src/levels/index.js.
+const scenes = [SplashScene, BackgroundScene, HomeScene, LevelSelectScene, ...Object.values(LEVEL_SCENES)];
 
 async function start() {
   // Wait (briefly) for the menu font so text never renders in a fallback.
