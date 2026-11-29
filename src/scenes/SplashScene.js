@@ -1,6 +1,6 @@
-import { getDisplay, useDesignUnits, DESIGN_WIDTH } from '../core/display.js?v=20261129182856';
-import { BackgroundScene } from './BackgroundScene.js?v=20261129182856';
-import { Sound } from '../audio/Sound.js?v=20261129182856';
+import { getDisplay, useDesignUnits, DESIGN_WIDTH } from '../core/display.js?v=20261129183406';
+import { BackgroundScene } from './BackgroundScene.js?v=20261129183406';
+import { Sound } from '../audio/Sound.js?v=20261129183406';
 
 // Studio logo on black. Plays once per launch:
 // 0.3s black -> logo fades in (0.8s) -> holds (1.0s) -> logo and black

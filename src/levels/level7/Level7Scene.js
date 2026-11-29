@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129182856';
-import { LEVEL7_MAP } from './map.js?v=20261129182856';
-import { Sound } from '../../audio/Sound.js?v=20261129182856';
-import { TILE } from '../../config.js?v=20261129182856';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129183406';
+import { LEVEL7_MAP } from './map.js?v=20261129183406';
+import { Sound } from '../../audio/Sound.js?v=20261129183406';
+import { TILE } from '../../config.js?v=20261129183406';
 
 // Episode 7: "The Church"
 //
@@ -170,6 +170,8 @@ export class Level7Scene extends LevelScene {
       for (let x = 14; x < 19; x++) t.push([x, 32, '#']);
       t.push([10, 28, '#'], [10, 29, '#']);
       this.setTiles(t);
+      // The way back is gone, so you can't restart there any more.
+      this.setCheckpoint(17 * TILE, 10 * TILE);
       Sound.play('door', {});
       this.flicker(0.7, 2);
       this.say('Behind you, a long creak, and a soft thud. When you look back down the nave, the doors you came in by are gone. Just wall.');

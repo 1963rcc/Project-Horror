@@ -218,7 +218,8 @@ async function shot(page, label) {
     if (r === 'stuck') {
       // Fall back to placing the bot next to it, and note that we had to.
       await ev(`const p = window.__botTarget; for (const [dx, dy] of [[0,14],[0,-14],[14,0],[-14,0]]) {
-        if (!s.player.hitsWall(p.x + dx, p.y + dy)) { s.player.x = p.x + dx; s.player.y = p.y + dy; s.player.vx = s.player.vy = 0; break; } }`);
+        if (!s.player.hitsWall(p.x + dx, p.y + dy)) { s.player.x = p.x + dx; s.player.y = p.y + dy; s.player.vx = s.player.vy = 0; break; } }
+        s.cam.snapTo(s.player); s.drawPlayer();`);
       record('teleported', { name });
       await page.waitForTimeout(400);
     }
@@ -281,9 +282,12 @@ async function shot(page, label) {
     const r = await inspect(step);
     if (r === 'ending') { ending = true; break; }
   }
-  if (!ending) {
+  // Scripted endings pause in silence between lines; keep reading until
+  // the episode really ends (or 40 seconds pass).
+  for (let i = 0; i < 80 && !ending; i++) {
     const r = await readText('after-plan');
     ending = r === 'ending' || (await ev('return !!s.ending;'));
+    if (!ending) await page.waitForTimeout(500);
   }
   await page.waitForTimeout(6500);
   await shot(page, 'final');
