@@ -1,10 +1,10 @@
-import { TILE, PLAYER } from '../config.js?v=20261129092726';
-import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261129092726';
-import { Listener } from '../entities/Listener.js?v=20261129092726';
-import { Follower } from '../entities/Follower.js?v=20261129092726';
-import { makeText } from '../ui/widgets.js?v=20261129092726';
-import { Sound } from '../audio/Sound.js?v=20261129092726';
-import { haptic } from '../core/haptics.js?v=20261129092726';
+import { TILE, PLAYER } from '../config.js?v=20261129092903';
+import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261129092903';
+import { Listener } from '../entities/Listener.js?v=20261129092903';
+import { Follower } from '../entities/Follower.js?v=20261129092903';
+import { makeText } from '../ui/widgets.js?v=20261129092903';
+import { Sound } from '../audio/Sound.js?v=20261129092903';
+import { haptic } from '../core/haptics.js?v=20261129092903';
 
 // Optional mechanics for levels (Episode 2 onwards). Each is switched on
 // by the level calling the matching add*/enable* method in buildLevel().
@@ -40,6 +40,12 @@ const mechanics = {
     this.noiseTimer = 0;
     this.noiseLevel = 0;
     this.checkpoint = { x: this.map.start.x, y: this.map.start.y };
+    this.quietZones = [];   // tile rects where your noise barely carries
+  },
+
+  // Somewhere soundproofed: your noise inside carries a quarter as far.
+  addQuietZone(tx, ty, tw, th) {
+    this.quietZones.push({ x: tx * TILE, y: ty * TILE, w: tw * TILE, h: th * TILE });
   },
 
   // ---------- setup helpers ----------
@@ -185,6 +191,9 @@ const mechanics = {
       if (speed > NOISE.walk) radius = RADIUS.run;
       else if (speed > NOISE.creep) radius = RADIUS.walk;
       else if (speed > 0.06) radius = RADIUS.creep;
+    }
+    if (radius && this.quietZones.some((z) => p.x >= z.x && p.x < z.x + z.w && p.y >= z.y && p.y < z.y + z.h)) {
+      radius *= 0.25;
     }
     this.noiseLevel = radius;
     this.noiseTimer -= dt;

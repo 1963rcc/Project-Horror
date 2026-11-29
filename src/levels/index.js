@@ -1,7 +1,8 @@
-import { Level1Scene } from './level1/Level1Scene.js?v=20261129092726';
-import { Level4Scene } from './level4/Level4Scene.js?v=20261129092726';
-import { Level3Scene } from './level3/Level3Scene.js?v=20261129092726';
-import { Level2Scene } from './level2/Level2Scene.js?v=20261129092726';
+import { Level1Scene } from './level1/Level1Scene.js?v=20261129092903';
+import { Level5Scene } from './level5/Level5Scene.js?v=20261129092903';
+import { Level4Scene } from './level4/Level4Scene.js?v=20261129092903';
+import { Level3Scene } from './level3/Level3Scene.js?v=20261129092903';
+import { Level2Scene } from './level2/Level2Scene.js?v=20261129092903';
 
 // Every playable episode, by number. Level select and main.js read this,
 // so adding an episode is one line here.
@@ -10,6 +11,7 @@ export const LEVEL_SCENES = {
   2: Level2Scene,
   3: Level3Scene,
   4: Level4Scene,
+  5: Level5Scene,
 };
 
 export const LEVEL_COUNT = 10;

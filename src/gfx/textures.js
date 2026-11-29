@@ -1,4 +1,4 @@
-import { COLORS } from '../config.js?v=20261129092726';
+import { COLORS } from '../config.js?v=20261129092903';
 
 // The player as filled 16x16 silhouettes; only the outline is drawn
 // (see makeOutlineTexture). Front/back frames alternate legs and arms;
@@ -103,6 +103,26 @@ const LISTENER = [
   '...##..##...',
 ];
 
+// Margaret Hale, fifty-something: long coat, long hair.
+const MARGARET = [
+  '................',
+  '......####......',
+  '.....######.....',
+  '....########....',
+  '....########....',
+  '....#.####.#....',
+  '....########....',
+  '...##########...',
+  '...##########...',
+  '...##.####.##...',
+  '...##.####.##...',
+  '....########....',
+  '....########....',
+  '....###..###....',
+  '.....##..##.....',
+  '................',
+];
+
 // A sleepwalker: someone standing perfectly still, arms at their sides.
 const SLEEPER = [
   '................',
@@ -173,7 +193,7 @@ export function createTextures(scene, view) {
     makeOutlineTexture(scene, key, rows, 0x8c8c8c);
     scene.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);
   });
-  [['listener', LISTENER, 0xa4a4a4], ['sleeper', SLEEPER, 0x7a7a7a]].forEach(([k, rows, c]) => {
+  [['listener', LISTENER, 0xa4a4a4], ['sleeper', SLEEPER, 0x7a7a7a], ['margaret', MARGARET, 0xb0a890]].forEach(([k, rows, c]) => {
     if (scene.textures.exists(k)) scene.textures.remove(k);
     makeOutlineTexture(scene, k, rows, c);
     scene.textures.get(k).setFilter(Phaser.Textures.FilterMode.NEAREST);
