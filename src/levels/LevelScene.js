@@ -1,18 +1,18 @@
-import { CONTROLS, TILE } from '../config.js?v=20261129092903';
-import { getDisplay, useDesignUnits, DESIGN_WIDTH, WORLD_VIEW_WIDTH, relayoutIfPending } from '../core/display.js?v=20261129092903';
-import { TileMap } from '../world/TileMap.js?v=20261129092903';
-import { Player } from '../entities/Player.js?v=20261129092903';
-import { TouchControls } from '../input/TouchControls.js?v=20261129092903';
-import { FloatCamera } from '../world/FloatCamera.js?v=20261129092903';
-import { createTextures } from '../gfx/textures.js?v=20261129092903';
-import { buildPropTextures } from '../gfx/props.js?v=20261129092903';
-import { TextBox } from '../ui/TextBox.js?v=20261129092903';
-import { Minimap } from '../ui/Minimap.js?v=20261129092903';
-import { makeButton, makeText, icons } from '../ui/widgets.js?v=20261129092903';
-import { Sound } from '../audio/Sound.js?v=20261129092903';
-import { haptic } from '../core/haptics.js?v=20261129092903';
-import { installMechanics } from './mechanics.js?v=20261129092903';
-import { markLevelComplete, load } from '../core/storage.js?v=20261129092903';
+import { CONTROLS, TILE } from '../config.js?v=20261129093426';
+import { getDisplay, useDesignUnits, DESIGN_WIDTH, WORLD_VIEW_WIDTH, relayoutIfPending } from '../core/display.js?v=20261129093426';
+import { TileMap } from '../world/TileMap.js?v=20261129093426';
+import { Player } from '../entities/Player.js?v=20261129093426';
+import { TouchControls } from '../input/TouchControls.js?v=20261129093426';
+import { FloatCamera } from '../world/FloatCamera.js?v=20261129093426';
+import { createTextures } from '../gfx/textures.js?v=20261129093426';
+import { buildPropTextures } from '../gfx/props.js?v=20261129093426';
+import { TextBox } from '../ui/TextBox.js?v=20261129093426';
+import { Minimap } from '../ui/Minimap.js?v=20261129093426';
+import { makeButton, makeText, icons } from '../ui/widgets.js?v=20261129093426';
+import { Sound } from '../audio/Sound.js?v=20261129093426';
+import { haptic } from '../core/haptics.js?v=20261129093426';
+import { installMechanics } from './mechanics.js?v=20261129093426';
+import { markLevelComplete, load } from '../core/storage.js?v=20261129093426';
 
 // Draw order inside the world.
 export const DEPTH = { walls: 0, props: 100, player: 200, figures: 210, light: 500, flicker: 510, panel: 1000 };
@@ -271,7 +271,9 @@ export class LevelScene extends Phaser.Scene {
     this.objective = add(makeText(this, safe.left + 18, safe.top + 20, '', 16, {
       color: '#8a8a8a', fontStyle: 'italic', wordWrap: { width: W - safe.left - safe.right - 110 },
     }));
-    this.inventory = add(makeText(this, safe.left + 18, safe.top + 44, '', 17, { color: '#9a9a9a' }));
+    this.inventory = add(makeText(this, safe.left + 18, safe.top + 44, '', 15, {
+      color: '#9a9a9a', wordWrap: { width: W - safe.left - safe.right - 140 },
+    }));
     // Tapping the item list rereads the letter (if the level has one).
     this.inventory.setInteractive({ useHandCursor: true }).on('pointerup', () => {
       if (this.letter && this.hasItem('letter') && !this.locked && !this.paused) this.showLetter();
@@ -400,7 +402,7 @@ export class LevelScene extends Phaser.Scene {
     if (add) this.inventoryLabels.set(id, label);
     else this.inventoryLabels.delete(id);
     const names = [...this.inventoryLabels.values()];
-    this.inventory.setText(names.map((n) => `• ${n}`).join('   '));
+    this.inventory.setText(names.map((n) => `• ${n}`).join('  '));
   }
 
   openPause() {

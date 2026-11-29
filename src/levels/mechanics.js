@@ -1,10 +1,10 @@
-import { TILE, PLAYER } from '../config.js?v=20261129092903';
-import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261129092903';
-import { Listener } from '../entities/Listener.js?v=20261129092903';
-import { Follower } from '../entities/Follower.js?v=20261129092903';
-import { makeText } from '../ui/widgets.js?v=20261129092903';
-import { Sound } from '../audio/Sound.js?v=20261129092903';
-import { haptic } from '../core/haptics.js?v=20261129092903';
+import { TILE, PLAYER } from '../config.js?v=20261129093426';
+import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261129093426';
+import { Listener } from '../entities/Listener.js?v=20261129093426';
+import { Follower } from '../entities/Follower.js?v=20261129093426';
+import { makeText } from '../ui/widgets.js?v=20261129093426';
+import { Sound } from '../audio/Sound.js?v=20261129093426';
+import { haptic } from '../core/haptics.js?v=20261129093426';
 
 // Optional mechanics for levels (Episode 2 onwards). Each is switched on
 // by the level calling the matching add*/enable* method in buildLevel().
@@ -83,9 +83,11 @@ const mechanics = {
     return s;
   },
 
-  addStones(n) {
+  // label: what you're throwing ('stones', 'chalk'...).
+  addStones(n, label = this.stoneLabel || 'stones') {
+    this.stoneLabel = label;
     this.stones += n;
-    this.refreshInventory('stones', this.stones ? `stones ×${this.stones}` : null, this.stones > 0);
+    this.refreshInventory('stones', this.stones ? `${label} ×${this.stones}` : null, this.stones > 0);
   },
 
   enableBattery(drainPerSecond = 0.006) {
@@ -273,7 +275,7 @@ const mechanics = {
       const lx = end.x - Math.cos(ang) * 4;
       const ly = end.y - Math.sin(ang) * 4;
       this.stones--;
-      this.refreshInventory('stones', this.stones ? `stones ×${this.stones}` : null, this.stones > 0);
+      this.refreshInventory('stones', this.stones ? `${this.stoneLabel} ×${this.stones}` : null, this.stones > 0);
       const stone = this.add.image(p.x, p.y, 'pebble').setDepth(DEPTH_FIG);
       this.world.add(stone);
       this.tweens.add({

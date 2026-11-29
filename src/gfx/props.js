@@ -1,4 +1,4 @@
-import { makeOutlineTexture } from './textures.js?v=20261129092903';
+import { makeOutlineTexture } from './textures.js?v=20261129093426';
 
 // Furniture and story objects as small shaded pixel art.
 //
@@ -670,6 +670,52 @@ export const PROPS = {
     'XddXddXddXddXX',
     'XXXXXXXXXXXXXX',
     'XwdXwdXwdXwdXX',
+    'XXXXXXXXXXXXXX',
+  ],
+  // ---- Episode 6: the school ----
+  lockers: [
+    'XXXXXXXXXXXXXXXX',
+    'XxxxXxxxXxxxXxxX',
+    'XxdxXxdxXxdxXxdX',
+    'XxxxXxxxXxxxXxxX',
+    'XxxxXxxxXxxxXxxX',
+    'XxwxXxwxXxwxXxwX',
+    'XxxxXxxxXxxxXxxX',
+    'XXXXXXXXXXXXXXXX',
+  ],
+  schoolDesk: [
+    'XXXXXXXX',
+    'XwwxxxxX',
+    'XXXXXXXX',
+    '.X....X.',
+    '.X....X.',
+  ],
+  chalkboard: [
+    'XXXXXXXXXXXXXXXXXX',
+    'XddddddddddddddddX',
+    'Xdw.ww.www..w.wwdX',
+    'XddddddddddddddddX',
+    'Xd.ww.w.www.ww.wdX',
+    'XddddddddddddddddX',
+    'XXXXXXXXXXXXXXXXXX',
+    '..XwwX............',
+  ],
+  piano: [
+    'XXXXXXXXXXXXXXXXXX',
+    'XxxxxxxxxxxxxxxxxX',
+    'XxxxxxxwwxxxxxxxxX',
+    'XXXXXXXXXXXXXXXXXX',
+    'XwdwdwwdwdwdwwdwdX',
+    'XwwwwwwwwwwwwwwwwX',
+    'XXXXXXXXXXXXXXXXXX',
+    'Xd..............dX',
+  ],
+  trophyCase: [
+    'XXXXXXXXXXXXXX',
+    'Xd.w..X..w..dX',
+    'Xd.X..w..X..dX',
+    'XXXXXXXXXXXXXX',
+    'Xd..w....w..dX',
     'XXXXXXXXXXXXXX',
   ],
   // Eli's phone, screen faintly lit.
