@@ -59,10 +59,10 @@ async function shot(page, label) {
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch();
-  const ctx = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  const ctx = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   const page = await ctx.newPage();
   page.on('pageerror', (e) => record('error', { message: e.message }));
-  await page.addInitScript(() => localStorage.clear());
+  await page.addInitScript(() => { localStorage.clear(); window.__kqTimeScale = 2; });
   await page.goto(BASE);
   await page.waitForFunction(() => window.__game && __game.scene.isActive('Home'), null, { timeout: 20000 });
   if (EP === 1) {
@@ -134,7 +134,7 @@ async function shot(page, label) {
         lastTextShot = st.full;
         await shot(page, label || 'text');
       }
-      await page.waitForTimeout(Math.min(2600, 500 + st.full.length * 13));
+      await page.waitForTimeout(Math.min(1600, 350 + st.full.length * 8));
       await tap(VIEW.width / 2, VIEW.height * 0.35);
       await page.waitForTimeout(200);
     }

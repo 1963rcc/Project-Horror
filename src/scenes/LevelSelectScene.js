@@ -1,9 +1,9 @@
-import { getDisplay, useDesignUnits, DESIGN_WIDTH } from '../core/display.js?v=20261129190513';
-import { makeButton, makeText, icons, wiggle, addCanvasImage } from '../ui/widgets.js?v=20261129190513';
-import { isLevelComplete, load } from '../core/storage.js?v=20261129190513';
-import { LEVEL_SCENES, LEVEL_COUNT } from '../levels/index.js?v=20261129190513';
-import { haptic } from '../core/haptics.js?v=20261129190513';
-import { Sound } from '../audio/Sound.js?v=20261129190513';
+import { getDisplay, useDesignUnits, DESIGN_WIDTH } from '../core/display.js?v=20261129192932';
+import { makeButton, makeText, icons, wiggle, addCanvasImage } from '../ui/widgets.js?v=20261129192932';
+import { isLevelComplete, load } from '../core/storage.js?v=20261129192932';
+import { LEVEL_SCENES, LEVEL_COUNT } from '../levels/index.js?v=20261129192932';
+import { haptic } from '../core/haptics.js?v=20261129192932';
+import { Sound } from '../audio/Sound.js?v=20261129192932';
 
 const COUNT = LEVEL_COUNT;
 
