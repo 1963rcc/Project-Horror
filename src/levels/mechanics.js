@@ -1,10 +1,10 @@
-import { TILE, PLAYER } from '../config.js?v=20261129192932';
-import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261129192932';
-import { Listener } from '../entities/Listener.js?v=20261129192932';
-import { Follower } from '../entities/Follower.js?v=20261129192932';
-import { makeText } from '../ui/widgets.js?v=20261129192932';
-import { Sound } from '../audio/Sound.js?v=20261129192932';
-import { haptic } from '../core/haptics.js?v=20261129192932';
+import { TILE, PLAYER } from '../config.js?v=20261129210313';
+import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261129210313';
+import { Listener } from '../entities/Listener.js?v=20261129210313';
+import { Follower } from '../entities/Follower.js?v=20261129210313';
+import { makeText } from '../ui/widgets.js?v=20261129210313';
+import { Sound } from '../audio/Sound.js?v=20261129210313';
+import { haptic } from '../core/haptics.js?v=20261129210313';
 
 // Optional mechanics for levels (Episode 2 onwards). Each is switched on
 // by the level calling the matching add*/enable* method in buildLevel().
@@ -41,6 +41,14 @@ const mechanics = {
     this.noiseLevel = 0;
     this.checkpoint = { x: this.map.start.x, y: this.map.start.y };
     this.quietZones = [];   // tile rects where your noise barely carries
+    this.noiseScale = this.noiseScale || 1;   // a level can make you louder
+    this.catchTimer = 0;
+    this.heartTimer = 0;
+  },
+
+  // Where status readouts (battery, generator) go: under the minimap.
+  hudSlotY(i = 0) {
+    return this.minimap.y + this.minimap.h + 14 + i * 20;
   },
 
   // Somewhere soundproofed: your noise inside carries a quarter as far.
@@ -66,7 +74,8 @@ const mechanics = {
 
   // opts: { prefix: 'eli' | 'mom', gap }
   addFollower(opts = {}) {
-    const f = new Follower(this, this.player.x, this.player.y + 10, opts);
+    // Start a step behind and to the side, not on top of you.
+    const f = new Follower(this, this.player.x - 10, this.player.y + 14, { gap: 22, ...opts });
     f.sprite.setDepth(199);
     this.world.add(f.sprite);
     this.followers.push(f);
@@ -94,7 +103,7 @@ const mechanics = {
   enableBattery(drainPerSecond = 0.006) {
     this.battery = { level: 1, drain: drainPerSecond };
     const d = getDisplay();
-    this.batteryText = makeText(this, DESIGN_WIDTH - d.safe.right - 18, d.safe.top + 186, '', 15, {
+    this.batteryText = makeText(this, DESIGN_WIDTH - d.safe.right - 18, this.hudSlotY(0), '', 15, {
       color: '#9a9a9a',
     }).setOrigin(1, 0);
     this.uiLayer.add(this.batteryText);
@@ -158,23 +167,43 @@ const mechanics = {
   caught() {
     if (this.catching) return;
     this.catching = true;
+    this.catches = (this.catches || 0) + 1;
     this.lock(true);
     Sound.play('caught');
     haptic('heavy');
     this.shake(400, 0.014);
-    this.blackout = true;
-    this.dimmer.setAlpha(1);
-    this.wait(1200, () => {
+
+    // The catch itself: it leans down over you, filling the light.
+    const loom = this.add.image(this.player.sprite.x, this.player.sprite.y - 6, 'listener')
+      .setOrigin(0.5, 0.85).setScale(1.5).setDepth(520).setAlpha(0);
+    this.world.add(loom);
+    this.tweens.add({ targets: loom, alpha: 1, scale: 7, y: loom.y + 60, duration: 650, ease: 'Cubic.easeIn' });
+
+    this.wait(700, () => {
+      loom.destroy();
+      this.blackout = true;
+      this.dimmer.setAlpha(1);
+      Sound.play('whisper', { volume: 1, length: 1.2 });
+    });
+    this.wait(1900, () => {
       this.player.x = this.checkpoint.x;
       this.player.y = this.checkpoint.y;
       this.player.vx = this.player.vy = 0;
-      this.followers.forEach((f) => f.teleport(this.player.x, this.player.y + 8));
-      this.listeners.forEach((l) => l.reset());
+      this.followers.forEach((f) => f.teleport(this.player.x - 10, this.player.y + 14));
+      // It goes far away and can't hear for a moment: a fair restart.
+      this.listeners.forEach((l) => l.placeFar(this.player.x, this.player.y));
+      if (this.battery) this.battery.level = Math.max(this.battery.level, 0.45);
       this.cam.snapTo(this.player);
       this.wait(500, () => {
         this.blackout = false;
         this.flicker(0.9, 2);
-        this.say(this.caughtText || ['It heard you.', 'You\'re back where you last felt safe. Move slower. Stay quiet.'], () => {
+        const lines = this.caughtText || [
+          ['Its fingers close over your mouth. Your own voice whispers, right in your ear: "Found you."', 'You\'re back where you last felt safe.'],
+          ['It leans down until its face is against yours. It listens to your heart for a long, long moment.', 'Then darkness. You\'re back where you last felt safe.'],
+          ['"Shhh," it says, in Eli\'s voice.', 'You\'re back where you last felt safe. It\'s further away now. Creep, and use the dark.'],
+        ];
+        const pick = Array.isArray(lines[0]) ? lines[(this.catches - 1) % lines.length] : lines;
+        this.say(pick, () => {
           this.catching = false;
           this.lock(false);
         });
@@ -198,6 +227,7 @@ const mechanics = {
     if (radius && this.quietZones.some((z) => p.x >= z.x && p.x < z.x + z.w && p.y >= z.y && p.y < z.y + z.h)) {
       radius *= 0.25;
     }
+    radius *= this.noiseScale;
     this.noiseLevel = radius;
     this.noiseTimer -= dt;
     if (radius && this.noiseTimer <= 0) {
@@ -209,8 +239,24 @@ const mechanics = {
     // The Listener.
     this.listeners.forEach((l) => {
       l.update(dt, p);
-      if (!this.hiddenIn && !this.locked && !this.catching && l.touches(p)) this.caught();
+      // It has to actually get hold of you (a moment of contact), not
+      // just brush past.
+      if (!this.hiddenIn && !this.locked && !this.catching && l.touches(p)) {
+        this.catchTimer += dt;
+        if (this.catchTimer > 0.3) this.caught();
+      }
     });
+
+    if (!this.listeners.some((l) => l.touches(p))) this.catchTimer = 0;
+
+    // A warning before it reaches you: your heartbeat, faster when it's near.
+    const near = Math.min(Infinity, ...this.listeners.filter((l) => l.active).map((l) => Math.hypot(l.x - p.x, l.y - p.y)));
+    this.heartTimer -= dt;
+    if (near < 80 && this.heartTimer <= 0 && !this.catching) {
+      this.heartTimer = near < 40 ? 0.55 : 0.95;
+      Sound.play('heartbeat', { volume: near < 40 ? 0.9 : 0.5 });
+      if (near < 40) haptic('soft');
+    }
 
     this.followers.forEach((f) => f.update(dt, p));
 
@@ -320,8 +366,9 @@ const mechanics = {
 
   buildNoiseMeter() {
     const d = getDisplay();
+    // Top-left of the control panel, clear of the text box above it.
     const x = d.safe.left + 20;
-    const y = d.designH * 0.75 - 40;
+    const y = d.designH * 0.75 + 16;
     this.noiseMeter = this.add.graphics();
     this.noiseMeter.setPosition(x, y);
     this.noiseLabel = makeText(this, x + 34, y + 5, '', 14, { color: '#8a8a8a' }).setOrigin(0, 0.5);

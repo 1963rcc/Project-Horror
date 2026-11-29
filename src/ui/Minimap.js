@@ -1,6 +1,6 @@
-import { TILE } from '../config.js?v=20261129192932';
-import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261129192932';
-import { makeText, makeButton, icons } from './widgets.js?v=20261129192932';
+import { TILE } from '../config.js?v=20261129210313';
+import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261129210313';
+import { makeText, makeButton, icons } from './widgets.js?v=20261129210313';
 
 const REVEAL_RADIUS = 5;   // tiles around the player that get mapped
 const CELL = 2.6;          // design units per tile on the small map
@@ -20,7 +20,7 @@ export class Minimap {
     const w = map.width * CELL;
     const h = map.height * CELL;
     this.x = DESIGN_WIDTH - d.safe.right - 14 - w;
-    this.y = d.safe.top + 70;
+    this.y = d.safe.top + 80;  // clear of the pause button
     this.w = w;
     this.h = h;
 

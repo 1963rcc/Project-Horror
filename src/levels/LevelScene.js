@@ -1,18 +1,18 @@
-import { CONTROLS, TILE } from '../config.js?v=20261129192932';
-import { getDisplay, useDesignUnits, DESIGN_WIDTH, WORLD_VIEW_WIDTH, relayoutIfPending } from '../core/display.js?v=20261129192932';
-import { TileMap } from '../world/TileMap.js?v=20261129192932';
-import { Player } from '../entities/Player.js?v=20261129192932';
-import { TouchControls } from '../input/TouchControls.js?v=20261129192932';
-import { FloatCamera } from '../world/FloatCamera.js?v=20261129192932';
-import { createTextures } from '../gfx/textures.js?v=20261129192932';
-import { buildPropTextures } from '../gfx/props.js?v=20261129192932';
-import { TextBox } from '../ui/TextBox.js?v=20261129192932';
-import { Minimap } from '../ui/Minimap.js?v=20261129192932';
-import { makeButton, makeText, icons } from '../ui/widgets.js?v=20261129192932';
-import { Sound } from '../audio/Sound.js?v=20261129192932';
-import { haptic } from '../core/haptics.js?v=20261129192932';
-import { installMechanics } from './mechanics.js?v=20261129192932';
-import { markLevelComplete, load } from '../core/storage.js?v=20261129192932';
+import { CONTROLS, TILE } from '../config.js?v=20261129210313';
+import { getDisplay, useDesignUnits, DESIGN_WIDTH, WORLD_VIEW_WIDTH, relayoutIfPending } from '../core/display.js?v=20261129210313';
+import { TileMap } from '../world/TileMap.js?v=20261129210313';
+import { Player } from '../entities/Player.js?v=20261129210313';
+import { TouchControls } from '../input/TouchControls.js?v=20261129210313';
+import { FloatCamera } from '../world/FloatCamera.js?v=20261129210313';
+import { createTextures } from '../gfx/textures.js?v=20261129210313';
+import { buildPropTextures } from '../gfx/props.js?v=20261129210313';
+import { TextBox } from '../ui/TextBox.js?v=20261129210313';
+import { Minimap } from '../ui/Minimap.js?v=20261129210313';
+import { makeButton, makeText, icons } from '../ui/widgets.js?v=20261129210313';
+import { Sound } from '../audio/Sound.js?v=20261129210313';
+import { haptic } from '../core/haptics.js?v=20261129210313';
+import { installMechanics } from './mechanics.js?v=20261129210313';
+import { markLevelComplete, load } from '../core/storage.js?v=20261129210313';
 
 // Draw order inside the world.
 export const DEPTH = { walls: 0, props: 100, player: 200, figures: 210, light: 500, flicker: 510, panel: 1000 };
@@ -134,7 +134,8 @@ export class LevelScene extends Phaser.Scene {
       const [w, h] = opts.solid;
       this.map.addBlocker(opts.x - w / 2, opts.y - h / 2, w, h);
     }
-    if (opts.text || opts.onInspect) this.props.push(prop);
+    // Anything you can tap: text, an action, or a hiding place.
+    if (opts.text || opts.onInspect || opts.hideSpot) this.props.push(prop);
     return prop;
   }
 
@@ -282,7 +283,9 @@ export class LevelScene extends Phaser.Scene {
 
     this.minimap = new Minimap(this, this.uiLayer, this.map, this.levelRooms());
 
-    this.textBox = new TextBox(this, this.uiLayer, safe.top + 74);
+    // The text box sits at the bottom of the play area, just above the
+    // controls, so it never covers the goal, items or minimap.
+    this.textBox = new TextBox(this, this.uiLayer, d.designH * 0.75 - 118 - 12);
 
     // Name of the nearest thing you can inspect, shown above it.
     this.nameLabel = add(makeText(this, 0, 0, '', 17, {
@@ -290,7 +293,7 @@ export class LevelScene extends Phaser.Scene {
     }).setOrigin(0.5, 1).setVisible(false));
 
     // Room name caption, just above the controls.
-    this.roomCaption = add(makeText(this, W / 2, d.designH * 0.75 - 30, '', 22, {
+    this.roomCaption = add(makeText(this, (W - 110) / 2, safe.top + 122, '', 22, {
       color: '#cfcfcf', stroke: '#000000', strokeThickness: 4,
     }).setOrigin(0.5).setAlpha(0));
     this.currentRoom = null;
@@ -310,6 +313,12 @@ export class LevelScene extends Phaser.Scene {
   // map once you've seen that spot.
   setObjective(text, target = null) {
     this.minimap.setGoal(target);
+    // Making progress saves where you'll restart if you're caught
+    // (unless it's right next to you).
+    if (this.listeners && !this.catching && this.listeners.every((l) => !l.active
+      || Math.hypot(l.x - this.player.x, l.y - this.player.y) > 110)) {
+      this.setCheckpoint();
+    }
     if (this.objective.text === text) return;
     this.tweens.add({
       targets: this.objective,
@@ -491,7 +500,7 @@ export class LevelScene extends Phaser.Scene {
   propAtTap(x, y) {
     const near = this.nearbyProps();
     let best = null;
-    let bestD = 22;
+    let bestD = 32; // generous: a thumb is not a mouse pointer
     near.forEach((p) => {
       const d = Phaser.Math.Distance.Between(x, y, p.x, p.y);
       if (d < bestD) { best = p; bestD = d; }
@@ -501,6 +510,10 @@ export class LevelScene extends Phaser.Scene {
 
   inspect(prop) {
     prop.used++;
+    if (prop.checkpoint && this.listeners.every((l) => !l.active
+      || Math.hypot(l.x - this.player.x, l.y - this.player.y) > 110)) {
+      this.setCheckpoint();
+    }
     if (prop.hideSpot) this.hide(prop);
     else if (prop.onInspect) prop.onInspect(prop);
     else this.say(prop.text);
@@ -566,7 +579,7 @@ export class LevelScene extends Phaser.Scene {
     this.updateNameLabel(near);
     this.updateRoom();
     this.minimap.update(dt, this.player);
-    this.minimap.setVisible(!this.textBox.busy);
+    this.updateHud();
 
     if (this.onUpdate) this.onUpdate(dt);
   }
@@ -581,8 +594,32 @@ export class LevelScene extends Phaser.Scene {
     const k = this.view.scale / d.ui; // world px -> design units
     const top = near.img ? near.img.y - near.img.height / 2 : near.y - 8;
     this.nameLabel.setText(near.name);
-    this.nameLabel.setPosition((near.x - c.scrollX) * k, (top - 7 - c.scrollY) * k);
-    this.nameLabel.setVisible(true);
+    let lx = (near.x - c.scrollX) * k;
+    let ly = (top - 7 - c.scrollY) * k;
+    // Never draw the name across the player: if it would, put it under
+    // the object instead.
+    const px = (this.player.sprite.x - c.scrollX) * k;
+    const py = (this.player.sprite.y - c.scrollY) * k;
+    if (Math.abs(lx - px) < 60 && ly > py - 12 * k && ly < py + 10 * k) {
+      const bottom = near.img ? near.img.y + near.img.height / 2 : near.y + 8;
+      ly = (bottom + 4 - c.scrollY) * k;
+      this.nameLabel.setOrigin(0.5, 0);
+    } else {
+      this.nameLabel.setOrigin(0.5, 1);
+    }
+    this.nameLabel.setPosition(lx, ly);
+    this.nameLabel.setVisible(!this.textBox.busy || ly < this.textBox.container.y - 4);
+  }
+
+  // Hide the HUD during blackouts and endings, and the minimap while
+  // text is showing near it.
+  updateHud() {
+    const show = !this.blackout && !this.ending;
+    this.minimap.setVisible(show);
+    [this.objective, this.inventory, this.batteryText, this.fuelText, this.noiseMeter, this.noiseLabel]
+      .forEach((o) => o && o.setVisible(show));
+    if (!show) this.moveHint.setVisible(false);
+    if (this.textBox.busy) this.roomCaption.setAlpha(0);
   }
 
   updateRoom() {

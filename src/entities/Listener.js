@@ -1,5 +1,5 @@
-import { TILE } from '../config.js?v=20261129192932';
-import { Sound } from '../audio/Sound.js?v=20261129192932';
+import { TILE } from '../config.js?v=20261129210313';
+import { Sound } from '../audio/Sound.js?v=20261129210313';
 
 // The Listener. It can't see. It wanders between patrol points, and when
 // it hears a noise loud enough to reach it, it walks to where the noise
@@ -22,6 +22,8 @@ export class Listener {
     this.linger = 0;
     this.stepTimer = 0;
     this.active = true;
+    this.wait = 0;   // seconds frozen (after a big noise or a catch)
+    this.deaf = 0;   // seconds it can't hear (after a catch)
     this.sprite = scene.add.image(x, y, 'listener').setOrigin(0.5, 0.85);
   }
 
@@ -34,13 +36,35 @@ export class Listener {
     this.linger = 0;
   }
 
+  // After catching you: go to the patrol point farthest from where you
+  // respawn, and stay still and deaf for a moment, so you get a fair start.
+  placeFar(px, py) {
+    let best = this.spawn;
+    let bestD = -1;
+    [this.spawn, ...this.patrol].forEach((p) => {
+      const d = Math.hypot(p.x - px, p.y - py);
+      if (d > bestD) { bestD = d; best = p; }
+    });
+    this.x = best.x;
+    this.y = best.y;
+    this.state = 'wander';
+    this.path = [];
+    this.linger = 0;
+    this.deaf = 3;
+    this.wait = 1.5;
+  }
+
   // A noise at (x, y) that carries `radius` pixels.
   hear(x, y, radius) {
-    if (!this.active) return false;
+    if (!this.active || this.deaf > 0) return false;
     if (Math.hypot(this.x - x, this.y - y) > radius) return false;
     this.state = 'hunt';
     this.goTo(x, y);
     this.linger = 1.6;
+    // A big scripted noise (a slam, the well chain): it freezes for a
+    // moment first, turning its head, so you have time to react.
+    if (radius >= 300) this.wait = Math.max(this.wait, 3.5);
+    else if (radius >= 200) this.wait = Math.max(this.wait, 1.5);
     return true;
   }
 
@@ -104,6 +128,11 @@ export class Listener {
 
   update(dt, player) {
     if (!this.active) return;
+    if (this.deaf > 0) this.deaf -= dt;
+    if (this.wait > 0) {
+      this.wait -= dt;
+      return;
+    }
     if (!this.path.length) {
       if (this.linger > 0) {
         this.linger -= dt;
@@ -132,12 +161,14 @@ export class Listener {
       }
     }
 
-    // You can hear it coming: soft heavy steps, louder when close.
+    // You can hear it coming, but only when it's actually close: heavy
+    // steps when it's hunting nearby, softer ones when it wanders past.
     const dist = Math.hypot(player.x - this.x, player.y - this.y);
     this.stepTimer -= dt;
-    if (this.stepTimer <= 0 && this.path.length) {
-      this.stepTimer = this.state === 'hunt' ? 0.42 : 0.7;
-      if (dist < 170) Sound.play('distantStep', { volume: Math.max(0.15, 1.2 - dist / 140) });
+    const audible = this.state === 'hunt' ? dist < 150 : dist < 90;
+    if (this.stepTimer <= 0 && this.path.length && audible) {
+      this.stepTimer = this.state === 'hunt' ? 0.45 : 0.8;
+      Sound.play('distantStep', { volume: Math.max(0.2, 1.2 - dist / 130) });
     }
   }
 

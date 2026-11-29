@@ -1,4 +1,4 @@
-import { COLORS } from '../config.js?v=20261129192932';
+import { COLORS } from '../config.js?v=20261129210313';
 
 // The player as filled 16x16 silhouettes; only the outline is drawn
 // (see makeOutlineTexture). Front/back frames alternate legs and arms;
@@ -76,32 +76,53 @@ export const PLAYER_FRAMES = {
 };
 const PLAYER_SILHOUETTE = PLAYER_FRAMES['player-idle'];
 
-// The Listener: tall, thin, long arms, no face.
+// The Listener: very tall, hunched, arms to its knees, long fingers, and
+// where a face should be, one huge ear. Drawn as a solid dark shape with
+// a pale edge, so it blots out what's behind it.
 const LISTENER = [
-  '.....##.....',
-  '....####....',
-  '....####....',
-  '....####....',
-  '.....##.....',
-  '....####....',
-  '...######...',
-  '..##.##.##..',
-  '..#..##..#..',
-  '..#..##..#..',
-  '.##..##..##.',
-  '.#...##...#.',
-  '.#...##...#.',
-  '.#...##...#.',
-  '.#...##...#.',
-  '##...##...##',
-  '#...####...#',
-  '....#..#....',
-  '....#..#....',
-  '....#..#....',
-  '....#..#....',
-  '....#..#....',
-  '...##..##...',
+  '......###.......',
+  '.....#####......',
+  '....##.####.....',
+  '....#...###.....',
+  '....##..###.....',
+  '.....######.....',
+  '......####......',
+  '....########....',
+  '...##########...',
+  '..###.####.###..',
+  '..##..####..##..',
+  '.##...####...##.',
+  '.##...####...##.',
+  '.#....####....#.',
+  '.#....####....#.',
+  '##....####....##',
+  '#.#...####...#.#',
+  '#.#...#..#...#.#',
+  '......#..#......',
+  '......#..#......',
+  '......#..#......',
+  '.....##..##.....',
+  '.....#....#.....',
+  '....##....##....',
 ];
+
+// Solid silhouette: dark fill, pale outline.
+function makeSilhouetteTexture(scene, key, rows, fill, line) {
+  const h = rows.length;
+  const w = rows[0].length;
+  const filled = (x, y) => x >= 0 && y >= 0 && x < w && y < h && rows[y][x] === '#';
+  const g = scene.make.graphics({ add: false });
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (!filled(x, y)) continue;
+      const edge = !filled(x - 1, y) || !filled(x + 1, y) || !filled(x, y - 1) || !filled(x, y + 1);
+      g.fillStyle(edge ? line : fill, 1);
+      g.fillRect(x, y, 1, 1);
+    }
+  }
+  g.generateTexture(key, w, h);
+  g.destroy();
+}
 
 // Margaret Hale, fifty-something: long coat, long hair.
 const MARGARET = [
@@ -207,7 +228,7 @@ export function createTextures(scene, view) {
   });
   makePanelTexture(scene, 'panel', view.width, view.fadeHeight, view.zoneHeight);
   // Eli (a step dimmer) and Mom (warmer): same walk cycle as the player.
-  [['eli', 0x8c8c8c], ['mom', 0xc4b8a4]].forEach(([prefix, color]) => {
+  [['eli', 0x8fa6bd], ['mom', 0xc4b8a4]].forEach(([prefix, color]) => {
     Object.entries(PLAYER_FRAMES).forEach(([k, rows]) => {
       const key = k.replace('player', prefix);
       if (scene.textures.exists(key)) scene.textures.remove(key);
@@ -215,11 +236,14 @@ export function createTextures(scene, view) {
       scene.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);
     });
   });
-  [['listener', LISTENER, 0xa4a4a4], ['sleeper', SLEEPER, 0x7a7a7a], ['margaret', MARGARET, 0xb0a890], ['thomas', THOMAS, 0xdedede]].forEach(([k, rows, c]) => {
+  [['sleeper', SLEEPER, 0x5e5e5e], ['margaret', MARGARET, 0xb0a890], ['thomas', THOMAS, 0xdedede]].forEach(([k, rows, c]) => {
     if (scene.textures.exists(k)) scene.textures.remove(k);
     makeOutlineTexture(scene, k, rows, c);
     scene.textures.get(k).setFilter(Phaser.Textures.FilterMode.NEAREST);
   });
+  if (scene.textures.exists('listener')) scene.textures.remove('listener');
+  makeSilhouetteTexture(scene, 'listener', LISTENER, 0x080808, 0xb4b4b4);
+  scene.textures.get('listener').setFilter(Phaser.Textures.FilterMode.NEAREST);
   if (!scene.textures.exists('pebble')) {
     const g = scene.make.graphics({ add: false });
     g.fillStyle(0xcfcfcf, 1);

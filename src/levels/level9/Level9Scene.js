@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129192932';
-import { LEVEL9_MAP, HEART, ARROWS } from './map.js?v=20261129192932';
-import { Sound } from '../../audio/Sound.js?v=20261129192932';
-import { TILE } from '../../config.js?v=20261129192932';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129210313';
+import { LEVEL9_MAP, HEART, ARROWS } from './map.js?v=20261129210313';
+import { Sound } from '../../audio/Sound.js?v=20261129210313';
+import { TILE } from '../../config.js?v=20261129210313';
 
 // Episode 9: "Inside the Walls"
 //
@@ -66,6 +66,7 @@ export class Level9Scene extends LevelScene {
   placeProps() {
     ARROWS.forEach(([tx, ty], i) => this.prop(tx, ty, 0, 0, 'arrow', {
       name: 'Chalk arrow',
+      checkpoint: true,
       text: i === 0
         ? 'A chalk arrow on the floorboards, pointing on. Beside it, a tiny M.'
         : ['A chalk arrow. Under it, Margaret has written: ' + [
@@ -94,9 +95,14 @@ export class Level9Scene extends LevelScene {
   }
 
   placeScares() {
+    // Walking past a chalk arrow saves your place too.
+    ARROWS.forEach(([tx, ty]) => this.addTrigger(tx - 1, ty - 1, 3, 3, () => {
+      if (this.listener.state !== 'hunt'
+        || Math.hypot(this.listener.x - this.player.x, this.listener.y - this.player.y) > 110) this.setCheckpoint();
+    }));
     // The walls breathe.
     this.time.addEvent({
-      delay: 9000,
+      delay: 20000,
       loop: true,
       callback: () => {
         if (this.flags.finale) return;

@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129192932';
-import { LEVEL1_MAP } from '../level1/map.js?v=20261129192932';
-import { Sound } from '../../audio/Sound.js?v=20261129192932';
-import { TILE } from '../../config.js?v=20261129192932';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129210313';
+import { LEVEL1_MAP } from '../level1/map.js?v=20261129210313';
+import { Sound } from '../../audio/Sound.js?v=20261129210313';
+import { TILE } from '../../config.js?v=20261129210313';
 
 // Episode 10: "The Song"
 //
@@ -19,6 +19,12 @@ export class Level10Scene extends LevelScene {
     super('Level10');
     this.levelNumber = 10;
     this.floorStyle = 'boards';
+    // It wants your voice: it hears you from much further away here.
+    this.noiseScale = 1.6;
+    this.caughtText = [
+      'It caught you before it reached the nursery.',
+      'Make your noise from further away, then run. It\'s slower than you are. Lead it, don\'t meet it.',
+    ];
   }
 
   mapRows() {
@@ -62,7 +68,18 @@ export class Level10Scene extends LevelScene {
     this.placeProps();
 
     // It waits in the foyer, by the door it shut behind you in Episode 1.
-    this.listener = this.addListener(17, 36, [[17, 36], [20, 35], [15, 37]], { wanderSpeed: 16, huntSpeed: 36 });
+    // Chases at about 80% of your running speed: you can always outrun it.
+    this.listener = this.addListener(17, 36, [[17, 36], [20, 35], [15, 37]], { wanderSpeed: 16, huntSpeed: 38 });
+    // While it's following you, passing these points up the hall saves
+    // your place, so a catch doesn't send you all the way back.
+    [[16, 24, 4, 2], [16, 14, 4, 2], [16, 8, 4, 2]].forEach(([x, y, w, h]) => {
+      this.triggers.push({
+        x: x * TILE, y: y * TILE, w: w * TILE, h: h * TILE, done: false,
+        fn: () => {},
+        // re-arms itself: checked every frame below
+        lure: true,
+      });
+    });
     // The Hales, at their dinner table, forever.
     [[25, 26], [31, 26], [25, 29], [31, 29]].forEach(([x, y]) => this.addSleeper(x, y));
 
@@ -118,6 +135,15 @@ export class Level10Scene extends LevelScene {
   // Phase two starts when it follows you into the nursery.
   checkLure() {
     if (this.flags.lured || !this.listener.active) return;
+    // Hall checkpoints: only while it's hunting you and not right on you.
+    const p = this.player;
+    this.triggers.forEach((t) => {
+      if (!t.lure) return;
+      t.done = true;
+      const inside = p.x >= t.x && p.x < t.x + t.w && p.y >= t.y && p.y < t.y + t.h;
+      const d = Math.hypot(this.listener.x - p.x, this.listener.y - p.y);
+      if (inside && this.listener.state === 'hunt' && d > 70) this.setCheckpoint();
+    });
     const l = this.listener;
     if (l.x >= NURSERY.x && l.x < NURSERY.x + NURSERY.w && l.y >= NURSERY.y && l.y < NURSERY.y + NURSERY.h) {
       this.flags.lured = true;

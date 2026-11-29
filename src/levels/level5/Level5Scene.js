@@ -1,9 +1,9 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129192932';
-import { LEVEL5_MAP } from './map.js?v=20261129192932';
-import { Sound } from '../../audio/Sound.js?v=20261129192932';
-import { TILE } from '../../config.js?v=20261129192932';
-import { makeText } from '../../ui/widgets.js?v=20261129192932';
-import { getDisplay, DESIGN_WIDTH } from '../../core/display.js?v=20261129192932';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129210313';
+import { LEVEL5_MAP } from './map.js?v=20261129210313';
+import { Sound } from '../../audio/Sound.js?v=20261129210313';
+import { TILE } from '../../config.js?v=20261129210313';
+import { makeText } from '../../ui/widgets.js?v=20261129210313';
+import { getDisplay, DESIGN_WIDTH } from '../../core/display.js?v=20261129210313';
 
 // Episode 5: "Margaret's Radio"
 //
@@ -57,10 +57,10 @@ export class Level5Scene extends LevelScene {
       [8, 27], [28, 28], [18, 24], [6, 12], [31, 12], [12, 4], [26, 4], [18, 30],
     ], { wanderSpeed: 19, huntSpeed: 40 });
     this.enableBattery(0.007);
-    this.fuel = FUEL_MAX * 0.35;
+    this.fuel = FUEL_MAX * 0.6;
     this.cans = 0;
     const d = getDisplay();
-    this.fuelText = makeText(this, DESIGN_WIDTH - d.safe.right - 18, d.safe.top + 206, '', 15, { color: '#9a9a9a' }).setOrigin(1, 0);
+    this.fuelText = makeText(this, DESIGN_WIDTH - d.safe.right - 18, this.hudSlotY(1), '', 15, { color: '#9a9a9a' }).setOrigin(1, 0);
     this.uiLayer.add(this.fuelText);
 
     // The radio's static plays out at the mast, drawing it away from the
@@ -120,6 +120,7 @@ export class Level5Scene extends LevelScene {
     [[9, 30, 'in the junkyard'], [27, 4, 'by the radio mast'], [11, 11, 'at the woodpile']].forEach(([tx, ty], i) => {
       const can = this.prop(tx, ty, 0, 0, 'fuelCan', {
         name: 'Fuel can',
+        checkpoint: true,
         onInspect: () => {
           this.removeProp(can);
           can.img.destroy();
@@ -160,6 +161,7 @@ export class Level5Scene extends LevelScene {
       this.lock(true);
       this.say([
         'Margaret looks at Eli for a long time. "It has his voice, doesn\'t it." Not a question.',
+        'She taps your flashlight. "Those batteries won\'t last. There are spares lying about out there. Keep an eye on it." (Your battery is shown under the map.)',
         '"I\'ve been running that radio for forty years. Static, on every frequency. Keeps it fed and stupid."',
         '"But the generator\'s nearly dry, and if the static stops, it comes here. To the quietest place in town."',
         '"There are fuel cans out in the junkyard and along the tracks. Bring them. Slowly. Then we\'ll talk properly."',
