@@ -1,0 +1,455 @@
+import { CONTROLS, TILE } from '../config.js';
+import { getDisplay, useDesignUnits, DESIGN_WIDTH, WORLD_VIEW_WIDTH } from '../core/display.js';
+import { TileMap } from '../world/TileMap.js';
+import { Player } from '../entities/Player.js';
+import { TouchControls } from '../input/TouchControls.js';
+import { FloatCamera } from '../world/FloatCamera.js';
+import { createTextures } from '../gfx/textures.js';
+import { buildPropTextures } from '../gfx/props.js';
+import { TextBox } from '../ui/TextBox.js';
+import { makeButton, makeText, icons } from '../ui/widgets.js';
+import { Sound } from '../audio/Sound.js';
+import { haptic } from '../core/haptics.js';
+import { markLevelComplete } from '../core/storage.js';
+
+// Draw order inside the world.
+export const DEPTH = { walls: 0, props: 100, player: 200, figures: 210, light: 500, flicker: 510, panel: 1000 };
+
+// Flashlight: radii in world pixels (stepped 8-bit falloff).
+const LIGHT = { clear: 30, mid: 38, dim: 46, edge: 54 };
+const INSPECT_RANGE = 26;   // how close you must be to inspect something
+const STEP_DISTANCE = 13;   // world px walked per footstep sound
+
+// Shared machinery for every level: the maze, player, camera, touch
+// controls, flashlight, text box, pause menu, inspectable props, story
+// triggers and the ending. A level subclasses this and implements
+// buildLevel() (see Level1Scene).
+export class LevelScene extends Phaser.Scene {
+  create() {
+    const d = getDisplay();
+    this.levelNumber = this.levelNumber || 1;
+
+    // ---- cameras: world in pixel-art units, UI in design units ----
+    const zoom = d.canvasW / WORLD_VIEW_WIDTH;
+    const height = d.canvasH / zoom;
+    const zoneHeight = Math.round(height * CONTROLS.zoneFraction);
+    this.view = {
+      width: WORLD_VIEW_WIDTH,
+      height,
+      zoneHeight,
+      fadeHeight: CONTROLS.fadeHeight,
+      playHeight: height - zoneHeight,
+      scale: zoom,
+    };
+    const main = this.cameras.main.setOrigin(0, 0).setZoom(zoom).setBackgroundColor('#000000');
+    this.uiCam = useDesignUnits(this.cameras.add(0, 0, d.canvasW, d.canvasH));
+    this.world = this.add.layer();
+    this.uiLayer = this.add.layer();
+    main.ignore(this.uiLayer);
+    this.uiCam.ignore(this.world);
+
+    createTextures(this, this.view);
+    buildPropTextures(this);
+
+    // ---- state ----
+    this.items = new Set();
+    this.flags = {};
+    this.props = [];
+    this.triggers = [];
+    this.locked = false;   // cutscene: no moving, no inspecting
+    this.paused = false;
+    this.walked = 0;
+
+    // ---- the level itself ----
+    this.map = new TileMap(this.mapRows());
+    this.world.add(this.map.draw(this).setDepth(DEPTH.walls));
+    this.player = new Player(this, this.map, this.map.start.x, this.map.start.y);
+    this.player.sprite.setDepth(DEPTH.player);
+    this.world.add(this.player.sprite);
+
+    this.buildLight();
+
+    // Control panel: black, fixed to the screen, fading in at its top edge.
+    this.world.add(
+      this.add.image(0, height - zoneHeight - this.view.fadeHeight, 'panel')
+        .setOrigin(0, 0).setScrollFactor(0).setDepth(DEPTH.panel)
+    );
+
+    this.controls = new TouchControls(this, this.view);
+    this.cam = new FloatCamera(main, this.view);
+    this.cam.snapTo(this.player);
+
+    this.buildUI();
+    this.input.on('pointerdown', (p) => this.onTap(p));
+
+    this.buildLevel();
+    this.drawPlayer();
+
+    main.fadeIn(900, 0, 0, 0);
+    this.uiCam.fadeIn(900, 0, 0, 0);
+    Sound.startAmbience('house');
+
+    this.events.once('shutdown', () => Sound.stopAmbience(0.3));
+  }
+
+  // ---------------------------------------------------------------
+  // Override in a level.
+  mapRows() { return ['###', '#S#', '###']; }
+  buildLevel() {}
+
+  // ---------------------------------------------------------------
+  // World helpers for levels.
+
+  // Tile coordinates -> world pixel centre.
+  at(tx, ty) {
+    return { x: (tx + 0.5) * TILE, y: (ty + 0.5) * TILE };
+  }
+
+  // Add an inspectable (or purely decorative) object.
+  // opts: { x, y, sprite, solid: [w,h], onInspect(prop), text: [...],
+  //         range, hidden }
+  addProp(opts) {
+    const prop = { ...opts, used: 0 };
+    if (opts.sprite) {
+      prop.img = this.add.image(Math.round(opts.x), Math.round(opts.y), opts.sprite).setDepth(DEPTH.props);
+      this.world.add(prop.img);
+    }
+    if (opts.solid) {
+      const [w, h] = opts.solid;
+      this.map.addBlocker(opts.x - w / 2, opts.y - h / 2, w, h);
+    }
+    if (opts.text || opts.onInspect) this.props.push(prop);
+    return prop;
+  }
+
+  removeProp(prop) {
+    this.props = this.props.filter((p) => p !== prop);
+  }
+
+  // Run fn once when the player's centre enters the tile rectangle.
+  addTrigger(tx, ty, tw, th, fn) {
+    this.triggers.push({ x: tx * TILE, y: ty * TILE, w: tw * TILE, h: th * TILE, fn, done: false });
+  }
+
+  giveItem(id, label) {
+    this.items.add(id);
+    Sound.play('pickup');
+    this.refreshInventory(id, label, true);
+  }
+
+  takeItem(id) {
+    this.items.delete(id);
+    this.refreshInventory(id, null, false);
+  }
+
+  hasItem(id) {
+    return this.items.has(id);
+  }
+
+  say(lines, onDone) {
+    this.textBox.show(lines, onDone);
+  }
+
+  // Lock the player for a scripted moment.
+  lock(on) {
+    this.locked = on;
+    this.controls.setEnabled(!on && !this.paused);
+  }
+
+  wait(ms, fn) {
+    return this.time.delayedCall(ms, fn);
+  }
+
+  // ---------------------------------------------------------------
+  // Flashlight: a big dark sheet with a soft-stepped hole, centred on
+  // the player, plus a black layer used for flickers and blackouts.
+  buildLight() {
+    const w = Math.ceil(this.view.width * 2 + 8);
+    const h = Math.ceil(this.view.height * 2 + 8);
+    const key = 'flashlight';
+    if (this.textures.exists(key)) this.textures.remove(key);
+    const tex = this.textures.createCanvas(key, w, h);
+    const ctx = tex.getContext();
+    const img = ctx.createImageData(w, h);
+    const cx = w / 2;
+    const cy = h / 2;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const d = Math.hypot(x + 0.5 - cx, y + 0.5 - cy);
+        const checker = (x + y) % 2 === 0;
+        let a;
+        if (d < LIGHT.clear) a = 0;
+        else if (d < LIGHT.mid) a = checker ? 0.25 : 0.4;
+        else if (d < LIGHT.dim) a = checker ? 0.62 : 0.75;
+        else if (d < LIGHT.edge) a = checker ? 0.86 : 0.94;
+        else a = 1;
+        img.data[(y * w + x) * 4 + 3] = Math.round(a * 255);
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    tex.refresh();
+    this.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);
+    this.light = this.add.image(0, 0, key).setDepth(DEPTH.light);
+    this.world.add(this.light);
+
+    this.dimmer = this.add.rectangle(0, 0, this.view.width + 4, this.view.height + 4, 0x000000)
+      .setOrigin(0).setScrollFactor(0).setDepth(DEPTH.flicker).setAlpha(0);
+    this.world.add(this.dimmer);
+    this.scheduleFlicker();
+  }
+
+  // Occasional small flicker, every 8-18 seconds.
+  scheduleFlicker() {
+    this.flickerTimer = this.time.delayedCall(8000 + Math.random() * 10000, () => {
+      if (!this.blackout) this.flicker(0.55 + Math.random() * 0.3);
+      this.scheduleFlicker();
+    });
+  }
+
+  flicker(strength = 0.7, times = 2) {
+    Sound.play('flicker');
+    const seq = [];
+    for (let i = 0; i < times; i++) {
+      seq.push({ alpha: strength, duration: 40 + Math.random() * 40 });
+      seq.push({ alpha: 0, duration: 50 + Math.random() * 60 });
+    }
+    this.tweens.chain({ targets: this.dimmer, tweens: seq });
+  }
+
+  lightsOut(ms, onBack) {
+    this.blackout = true;
+    this.dimmer.setAlpha(1);
+    this.wait(ms, () => {
+      this.flicker(0.9, 3);
+      this.blackout = false;
+      if (onBack) onBack();
+    });
+  }
+
+  shake(ms = 350, strength = 0.012) {
+    this.cameras.main.shake(ms, strength);
+  }
+
+  // ---------------------------------------------------------------
+  // UI: text box, inventory, pause button.
+  buildUI() {
+    const d = getDisplay();
+    const safe = d.safe;
+    const W = DESIGN_WIDTH;
+    const add = (o) => (this.uiLayer.add(o), o);
+
+    this.pauseBtn = add(makeButton(this, W - safe.right - 22 - 22, safe.top + 18 + 22, {
+      width: 44,
+      icon: icons.pause,
+      onClick: () => this.openPause(),
+    }));
+
+    this.inventory = add(makeText(this, safe.left + 18, safe.top + 30, '', 17, { color: '#9a9a9a' }));
+    this.inventoryLabels = new Map();
+
+    this.textBox = new TextBox(this, this.uiLayer, safe.top + 74);
+
+    // First-time hint in the control zone.
+    this.moveHint = add(makeText(this, W / 2, d.designH * 0.875 - safe.bottom / 2, 'drag here to move', 18, {
+      color: '#5f5f5f',
+    }).setOrigin(0.5));
+  }
+
+  refreshInventory(id, label, add) {
+    if (add) this.inventoryLabels.set(id, label);
+    else this.inventoryLabels.delete(id);
+    const names = [...this.inventoryLabels.values()];
+    this.inventory.setText(names.length ? names.map((n) => `• ${n}`).join('\n') : '');
+  }
+
+  openPause() {
+    if (this.paused || this.ending) return;
+    this.paused = true;
+    this.controls.setEnabled(false);
+    this.time.paused = true;
+    Sound.suspend();
+
+    const d = getDisplay();
+    const W = DESIGN_WIDTH;
+    const H = d.designH;
+    const layer = this.add.container(0, 0).setDepth(5000);
+    this.uiLayer.add(layer);
+    layer.add(this.add.rectangle(0, 0, W, H, 0x000000, 0.75).setOrigin(0).setInteractive());
+    layer.add(makeText(this, W / 2, H * 0.36, 'Paused', 40, { color: '#ededed' }).setOrigin(0.5));
+    const close = (fn) => {
+      layer.destroy();
+      fn();
+    };
+    layer.add(makeButton(this, W / 2, H * 0.5, {
+      width: 210, height: 58, label: 'Resume', fontSize: 28,
+      onClick: () => close(() => this.resume()),
+    }));
+    layer.add(makeButton(this, W / 2, H * 0.5 + 84, {
+      width: 210, height: 58, label: 'Quit', fontSize: 28,
+      onClick: () => close(() => {
+        this.resume();
+        this.exitTo('LevelSelect');
+      }),
+    }));
+    this.pauseLayer = layer;
+  }
+
+  resume() {
+    this.paused = false;
+    this.time.paused = false;
+    Sound.resume();
+    this.controls.setEnabled(!this.locked);
+  }
+
+  // ---------------------------------------------------------------
+  // Input: taps above the control zone advance text or inspect things.
+  onTap(pointer) {
+    if (this.paused || this.ending) return;
+    if (this.controls.inZone(pointer)) return;
+    // Ignore taps on UI buttons (they handle themselves).
+    const hits = this.input.hitTestPointer(pointer);
+    if (hits.length) return;
+    if (this.textBox.busy) {
+      this.textBox.advance();
+      return;
+    }
+    if (this.locked) return;
+    const wp = this.cameras.main.getWorldPoint(pointer.x, pointer.y);
+    const prop = this.propAtTap(wp.x, wp.y);
+    if (prop) this.inspect(prop);
+  }
+
+  // Nearby props, nearest first.
+  nearbyProps() {
+    return this.props
+      .filter((p) => !p.hidden)
+      .map((p) => ({ p, d: Phaser.Math.Distance.Between(this.player.x, this.player.y, p.x, p.y) }))
+      .filter((o) => o.d <= (o.p.range || INSPECT_RANGE))
+      .sort((a, b) => a.d - b.d)
+      .map((o) => o.p);
+  }
+
+  // Forgiving tap: the tapped prop if it's nearby, or the nearest nearby
+  // prop if the tap landed close to it.
+  propAtTap(x, y) {
+    const near = this.nearbyProps();
+    let best = null;
+    let bestD = 22;
+    near.forEach((p) => {
+      const d = Phaser.Math.Distance.Between(x, y, p.x, p.y);
+      if (d < bestD) { best = p; bestD = d; }
+    });
+    return best;
+  }
+
+  inspect(prop) {
+    prop.used++;
+    if (prop.onInspect) prop.onInspect(prop);
+    else this.say(prop.text);
+  }
+
+  // ---------------------------------------------------------------
+  update(time, delta) {
+    const dt = Math.min(delta, 50) / 1000;
+    if (this.paused) return;
+
+    this.controls.update(dt);
+    const before = { x: this.player.x, y: this.player.y };
+    const target = this.locked ? { x: 0, y: 0 } : this.controls.target;
+    this.player.update(target, dt);
+    this.cam.update(this.player, dt);
+    this.drawPlayer();
+    this.textBox.update(dt);
+
+    // Footsteps, louder the faster he moves.
+    const moved = Phaser.Math.Distance.Between(before.x, before.y, this.player.x, this.player.y);
+    this.walked += moved;
+    if (this.walked >= STEP_DISTANCE) {
+      this.walked = 0;
+      const speed = Math.hypot(this.player.vx, this.player.vy) / 48;
+      Sound.play('step', { volume: 0.35 + 0.65 * speed });
+    }
+    if (moved > 0.5 && !this.movedOnce) {
+      this.movedOnce = true;
+      this.tweens.add({ targets: this.moveHint, alpha: 0, duration: 800 });
+    }
+
+    // Story triggers.
+    this.triggers.forEach((t) => {
+      if (t.done) return;
+      const p = this.player;
+      if (p.x >= t.x && p.x < t.x + t.w && p.y >= t.y && p.y < t.y + t.h) {
+        t.done = true;
+        t.fn();
+      }
+    });
+
+    // Hover hint over the nearest inspectable thing.
+    const near = !this.locked && !this.textBox.busy ? this.nearbyProps()[0] : null;
+    if (near) {
+      if (!this.hint) {
+        this.hint = this.add.image(0, 0, 'hint').setDepth(DEPTH.light + 1);
+        this.world.add(this.hint);
+      }
+      const top = near.img ? near.img.y - near.img.height / 2 : near.y - 8;
+      this.hint.setPosition(Math.round(near.x), Math.round(top - 4 + Math.sin(time / 250)));
+      this.hint.setVisible(true).setAlpha(0.5 + 0.5 * Math.abs(Math.sin(time / 400)));
+    } else if (this.hint) {
+      this.hint.setVisible(false);
+    }
+
+    if (this.onUpdate) this.onUpdate(dt);
+  }
+
+  drawPlayer() {
+    const c = this.cameras.main;
+    this.player.draw(this.cam.x, this.cam.y, c.scrollX, c.scrollY);
+    this.light.setPosition(this.player.sprite.x, this.player.sprite.y);
+  }
+
+  // ---------------------------------------------------------------
+  // Endings and exits.
+
+  // Fade to black, show "To be continued...", mark the level complete.
+  endLevel() {
+    this.ending = true;
+    this.controls.setEnabled(false);
+    markLevelComplete(this.levelNumber);
+    Sound.stopAmbience(1.5);
+    const d = getDisplay();
+    const W = DESIGN_WIDTH;
+    const H = d.designH;
+    this.dimmer.setAlpha(1);
+    this.pauseBtn.setVisible(false);
+    this.inventory.setVisible(false);
+    const black = this.add.rectangle(0, 0, W, H, 0x000000).setOrigin(0).setAlpha(0).setDepth(4000);
+    this.uiLayer.add(black);
+    this.tweens.add({ targets: black, alpha: 1, duration: 1200 });
+    const tbc = makeText(this, W / 2, H * 0.42, 'To be continued...', 36, { color: '#ededed' })
+      .setOrigin(0.5).setAlpha(0).setDepth(4001);
+    this.uiLayer.add(tbc);
+    this.tweens.add({ targets: tbc, alpha: 1, delay: 2200, duration: 1800, ease: 'Sine.easeOut' });
+    this.wait(4200, () => {
+      const btn = makeButton(this, W / 2, H * 0.58, {
+        width: 230, height: 58, label: 'Level select', fontSize: 26,
+        onClick: () => this.exitTo('LevelSelect'),
+      }).setDepth(4002).setAlpha(0);
+      this.uiLayer.add(btn);
+      this.tweens.add({ targets: btn, alpha: 1, duration: 600 });
+    });
+  }
+
+  exitTo(key) {
+    this.controls.setEnabled(false);
+    this.cameras.main.fadeOut(500, 0, 0, 0);
+    this.uiCam.fadeOut(500, 0, 0, 0);
+    this.uiCam.once('camerafadeoutcomplete', () => {
+      this.scene.wake('Background');
+      this.scene.start(key);
+    });
+  }
+
+  heavyScare() {
+    haptic('heavy');
+  }
+}

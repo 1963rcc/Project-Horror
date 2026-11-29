@@ -13,7 +13,10 @@ import { easeToward } from '../util/smooth.js';
 export class TouchControls {
   constructor(scene, view) {
     this.scene = scene;
-    this.zoneTop = view.height - view.zoneHeight; // game pixels
+    // Top of the control zone in canvas pixels (view sizes are in world
+    // pixels; view.scale converts).
+    this.zoneTop = (view.height - view.zoneHeight) * (view.scale || 1);
+    this.enabled = true;
     this.pointerId = null;
     this.origin = { x: 0, y: 0 };  // screen points
     this.finger = { x: 0, y: 0 };  // screen points
@@ -37,8 +40,19 @@ export class TouchControls {
     return { x: rect.left + pointer.x / s.x, y: rect.top + pointer.y / s.y };
   }
 
+  // Turn control off (cutscenes, pause). Lifts the finger if held.
+  setEnabled(on) {
+    this.enabled = on;
+    if (!on) this.release();
+  }
+
+  // Is this pointer inside the control zone?
+  inZone(pointer) {
+    return pointer.y >= this.zoneTop;
+  }
+
   onDown(pointer) {
-    if (this.pointerId !== null) return;
+    if (!this.enabled || this.pointerId !== null) return;
     if (pointer.y < this.zoneTop) return;
     this.pointerId = pointer.id;
     const p = this.toScreen(pointer);

@@ -1,24 +1,46 @@
-import { VIEW_WIDTH } from './config.js';
-import { GameScene } from './scenes/GameScene.js';
+import { measureDisplay } from './core/display.js';
+import { SplashScene } from './scenes/SplashScene.js';
+import { BackgroundScene } from './scenes/BackgroundScene.js';
+import { HomeScene } from './scenes/HomeScene.js';
+import { LevelSelectScene } from './scenes/LevelSelectScene.js';
+import { Level1Scene } from './levels/level1/Level1Scene.js';
 
-// Match the game's shape to the screen so it fills a portrait phone with
-// no bars. Clamped so desktop/landscape still gets a tall view.
-const aspect = window.innerHeight / window.innerWidth;
-const viewHeight = Math.round(VIEW_WIDTH * Phaser.Math.Clamp(aspect, 1.5, 2.4));
+// Flow: Splash -> Home <-> Level select -> Level N -> Level select.
+// To add a level: make a LevelScene subclass, add it to `scenes` below
+// and to LEVELS in LevelSelectScene.js.
+const scenes = [SplashScene, BackgroundScene, HomeScene, LevelSelectScene, Level1Scene];
 
-new Phaser.Game({
-  type: Phaser.AUTO,
-  parent: 'game',
-  backgroundColor: '#000000',
-  width: VIEW_WIDTH,
-  height: viewHeight,
-  pixelArt: true, // nearest-neighbour scaling: crisp pixels, no blur
-  scale: {
-    mode: Phaser.Scale.FIT,
-    autoCenter: Phaser.Scale.CENTER_BOTH,
-  },
-  input: { activePointers: 2 },
-  // Run at the display's refresh rate (60, 90, 120 Hz...). No frame cap.
-  fps: { limit: 0, smoothStep: true },
-  scene: [GameScene],
-});
+async function start() {
+  // Wait (briefly) for the menu font so text never renders in a fallback.
+  try {
+    await Promise.race([
+      document.fonts.load('32px "IM Fell English"'),
+      new Promise((r) => setTimeout(r, 2500)),
+    ]);
+  } catch {
+    /* fall back to Georgia */
+  }
+
+  const d = measureDisplay();
+  const game = new Phaser.Game({
+    type: Phaser.AUTO,
+    parent: 'game',
+    backgroundColor: '#000000',
+    width: d.canvasW,
+    height: d.canvasH,
+    // Smooth text and logo; pixel-art textures opt in to nearest-neighbour.
+    antialias: true,
+    antialiasGL: false,
+    scale: {
+      mode: Phaser.Scale.FIT,
+      autoCenter: Phaser.Scale.CENTER_BOTH,
+    },
+    input: { activePointers: 3 },
+    // Run at the display's refresh rate (60, 90, 120 Hz...). No frame cap.
+    fps: { limit: 0, smoothStep: true },
+    scene: scenes,
+  });
+  window.__game = game; // handy for debugging in the console
+}
+
+start();

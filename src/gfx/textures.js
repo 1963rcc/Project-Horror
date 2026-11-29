@@ -57,6 +57,11 @@ function makePanelTexture(scene, key, width, fadeHeight, solidHeight) {
 }
 
 export function createTextures(scene, view) {
+  ['player', 'panel'].forEach((k) => scene.textures.exists(k) && scene.textures.remove(k));
   makeOutlineTexture(scene, 'player', PLAYER_SILHOUETTE, COLORS.character);
   makePanelTexture(scene, 'panel', view.width, view.fadeHeight, view.zoneHeight);
+  // Pixel art stays crisp; the panel's gradient stays smooth.
+  scene.textures.get('player').setFilter(Phaser.Textures.FilterMode.NEAREST);
 }
+
+export { makeOutlineTexture };

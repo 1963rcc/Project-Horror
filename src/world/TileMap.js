@@ -1,12 +1,20 @@
 import { TILE, COLORS } from '../config.js';
 
-// Holds the maze grid: answers "is this a wall?" and draws the walls.
+// Holds the maze grid: answers "is this solid?" and draws the walls.
+//
+// Map characters:
+//   #  wall
+//   .  floor
+//   S  start (the player starts on the right edge of this tile)
+//   D  a door: solid until opened with openDoor(), drawn as a gap
+//   F  a door that never opens (also drawn as a gap)
 export class TileMap {
   constructor(rows) {
-    this.rows = rows;
+    this.rows = rows.map((r) => r.split(''));
     this.height = rows.length;
     this.width = rows[0].length;
     this.start = this.findStart();
+    this.blockers = []; // solid furniture: {x, y, w, h} in pixels
   }
 
   findStart() {
@@ -17,27 +25,45 @@ export class TileMap {
     return { x: TILE * 1.5, y: TILE * 1.5 };
   }
 
-  // Anything outside the map counts as wall.
+  tileAt(tx, ty) {
+    if (tx < 0 || ty < 0 || tx >= this.width || ty >= this.height) return '#';
+    return this.rows[ty][tx];
+  }
+
+  // Walls for DRAWING (doors show as gaps in the outline).
   isWallTile(tx, ty) {
-    if (tx < 0 || ty < 0 || tx >= this.width || ty >= this.height) return true;
-    return this.rows[ty][tx] === '#';
+    return this.tileAt(tx, ty) === '#';
   }
 
-  isWallAt(px, py) {
-    return this.isWallTile(Math.floor(px / TILE), Math.floor(py / TILE));
+  // Solid for COLLISION.
+  isSolidTile(tx, ty) {
+    const c = this.tileAt(tx, ty);
+    return c === '#' || c === 'D' || c === 'F';
   }
 
-  // True if any part of the box overlaps a wall. Box is smaller than a
-  // tile, so checking its four corners is enough.
+  isSolidAt(px, py) {
+    return this.isSolidTile(Math.floor(px / TILE), Math.floor(py / TILE));
+  }
+
+  openDoor(tx, ty) {
+    if (this.tileAt(tx, ty) === 'D') this.rows[ty][tx] = '.';
+  }
+
+  addBlocker(x, y, w, h) {
+    this.blockers.push({ x, y, w, h });
+  }
+
+  // True if any part of the box overlaps a wall or solid furniture.
   boxHitsWall(left, top, w, h) {
     const right = left + w - 0.001;
     const bottom = top + h - 0.001;
-    return (
-      this.isWallAt(left, top) ||
-      this.isWallAt(right, top) ||
-      this.isWallAt(left, bottom) ||
-      this.isWallAt(right, bottom)
-    );
+    if (
+      this.isSolidAt(left, top) ||
+      this.isSolidAt(right, top) ||
+      this.isSolidAt(left, bottom) ||
+      this.isSolidAt(right, bottom)
+    ) return true;
+    return this.blockers.some((b) => left < b.x + b.w && right > b.x && top < b.y + b.h && bottom > b.y);
   }
 
   // Walls are drawn as thin 1px outlines: only the edges of wall tiles
