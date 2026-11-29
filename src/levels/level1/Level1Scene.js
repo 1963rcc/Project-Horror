@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js';
-import { LEVEL1_MAP } from './map.js';
-import { Sound } from '../../audio/Sound.js';
-import { TILE } from '../../config.js';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129090107';
+import { LEVEL1_MAP } from './map.js?v=20261129090107';
+import { Sound } from '../../audio/Sound.js?v=20261129090107';
+import { TILE } from '../../config.js?v=20261129090107';
 
 // Episode 1: "The Hale House"
 //

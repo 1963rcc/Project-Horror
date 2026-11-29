@@ -31,7 +31,24 @@
 </head>
 <body>
   <div id="game"></div>
+  <script>
+    // If this page is an old cached copy, jump to the latest version.
+    const BUILD = '20261129090107';
+    (function () {
+      if (BUILD === 'dev') return;
+      fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+        .then((r) => r.json())
+        .then(({ v }) => {
+          const tried = sessionStorage.getItem('kq-reloaded');
+          if (v && v !== BUILD && tried !== v) {
+            sessionStorage.setItem('kq-reloaded', v);
+            location.replace(location.pathname + '?v=' + v);
+          }
+        })
+        .catch(() => {});
+    })();
+  </script>
   <script src="lib/phaser.min.js"></script>
-  <script type="module" src="src/main.js"></script>
+  <script type="module" src="src/main.js?v=20261129090107"></script>
 </body>
 </html>

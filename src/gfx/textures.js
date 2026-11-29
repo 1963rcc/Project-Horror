@@ -1,4 +1,4 @@
-import { COLORS } from '../config.js';
+import { COLORS } from '../config.js?v=20261129090107';
 
 // The player's shape as a filled 16x16 silhouette. Only its outline is
 // drawn (see makeOutlineTexture), so edit this to change his shape.

@@ -27,6 +27,18 @@ python3 -m http.server 8000
 
 then open http://localhost:8000.
 
+## Releasing
+
+Before each push, run:
+
+```
+python3 tools/release.py
+```
+
+It stamps a new version on every code file (so phones never run a stale
+cached copy) and updates `version.json`. On launch the page checks
+`version.json` and reloads itself if it's out of date.
+
 ## Code layout
 
 | Path | What it does |
