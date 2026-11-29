@@ -20,5 +20,6 @@ then open http://localhost:8000.
 
 ## Files
 
-- `index.html` – page shell; loads Phaser 3 from a CDN
+- `index.html` – page shell
+- `lib/phaser.min.js` – Phaser 3.90.0, bundled so the game needs no CDN (MIT license in `lib/PHASER-LICENSE.md`)
 - `src/main.js` – the game scene
