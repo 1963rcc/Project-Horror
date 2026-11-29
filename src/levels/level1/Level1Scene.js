@@ -1,6 +1,21 @@
-import { LevelScene } from '../LevelScene.js';
+import { LevelScene, DEPTH } from '../LevelScene.js';
 import { LEVEL1_MAP } from './map.js';
+import { Sound } from '../../audio/Sound.js';
+import { TILE } from '../../config.js';
 
+// Episode 1: "The Hale House"
+//
+// Eli went into the abandoned Hale house on a dare last night and never
+// came out. You go in after him. The Hales lived by one rule - keep
+// quiet - because something in the house hunts by sound, and learned to
+// copy the voices it hears.
+//
+// Puzzle: the nursery is locked. Mrs. Hale's diary says she hid the key
+// in Thomas's music box. The music box is missing its winding key, which
+// is in the dining-room sideboard. Winding it plays the song (very much
+// not quiet), the hidden drawer opens, and the house reacts.
+//
+// See CREATIVE_NOTES.md for the full list of choices.
 export class Level1Scene extends LevelScene {
   constructor() {
     super('Level1');
@@ -11,5 +26,462 @@ export class Level1Scene extends LevelScene {
     return LEVEL1_MAP;
   }
 
-  buildLevel() {}
+  buildLevel() {
+    this.placeFoyer();
+    this.placeHall();
+    this.placeParlor();
+    this.placeDining();
+    this.placeKitchen();
+    this.placeStudy();
+    this.placeBathroom();
+    this.placeCloset();
+    this.placeNursery();
+    this.placeScares();
+
+    // The letter that brought you here. It sets the goal and, read
+    // again after the ending, it may not have been written by Eli at all.
+    this.letter = {
+      lines: [
+        'This was pushed under your door this morning. It\'s Eli\'s handwriting.',
+        'I\'m inside the Hale house. Don\'t call anyone. Don\'t tell my mom.',
+        'Come tonight. Come alone. Use the front door.',
+        'I\'m in the nursery, at the end of the long hall. The door is locked. Mrs. Hale\'s diary says where she hid the key.',
+        'Whatever you hear in there, don\'t answer it.',
+        'And whatever you do, keep quiet.',
+        '- Eli',
+        'P.S. It\'s been listening to me talk about you. It knows your name now.',
+      ],
+    };
+
+    // Opening: the letter, then the door shuts behind you.
+    this.lock(true);
+    this.wait(1000, () => {
+      this.showLetter(() => {
+        this.giveItem('letter', 'Eli\'s letter');
+        this.setObjective('Find the nursery at the end of the long hall.');
+        this.lock(true);
+        this.say('The Hale house. Eli\'s bike is still lying in the weeds by the gate.', () => {
+          Sound.play('door');
+          this.wait(1700, () => {
+            this.say([
+              'Behind you, the front door eases shut. Click.',
+              '(Tap things close to you to look at them. Tap the letter to read it again.)',
+            ], () => this.lock(false));
+          });
+        });
+      });
+    });
+  }
+
+  // Pixel centre of a tile, nudged by (dx, dy) pixels.
+  px(tx, ty, dx = 0, dy = 0) {
+    return { x: (tx + 0.5) * TILE + dx, y: (ty + 0.5) * TILE + dy };
+  }
+
+  prop(tx, ty, dx, dy, sprite, opts = {}) {
+    return this.addProp({ ...this.px(tx, ty, dx, dy), sprite: sprite && `prop-${sprite}`, ...opts });
+  }
+
+  // ---------------- rooms ----------------
+
+  placeFoyer() {
+    // The front door (the gap in the bottom wall).
+    const door = this.add.graphics().setDepth(DEPTH.props);
+    door.fillStyle(0x6a6a6a, 1);
+    door.fillRect(17 * TILE, 40 * TILE, 32, 1);
+    door.fillRect(17 * TILE, 40 * TILE + 5, 32, 1);
+    door.fillRect(17 * TILE + 15, 40 * TILE + 1, 2, 4);
+    this.world.add(door);
+    this.addProp({
+      x: 18 * TILE, y: 40 * TILE + 2, range: 30,
+      onInspect: (p) => {
+        Sound.play('locked');
+        this.say(p.used === 1
+          ? ['The handle won\'t turn. You didn\'t lock it.', 'Something on the other side is holding it shut. Or someone.']
+          : ['It won\'t open. Not until you find Eli.']);
+      },
+    });
+
+    this.prop(14, 34, 0, -4, 'coatRack', {
+      solid: [8, 8],
+      text: ['Four coats on the hooks. One is small enough for a child.', 'All of the pockets are stuffed with cotton wool.'],
+    });
+    this.prop(21, 33, 0, -3, 'sampler', {
+      text: [
+        'A stitched sampler, framed by the door:',
+        'A QUIET HOUSE IS A SAFE HOUSE.',
+        'Underneath, in newer, shakier thread: so please. please. keep quiet.',
+      ],
+    });
+  }
+
+  placeHall() {
+    this.prop(19, 21, 2, 0, 'clock', {
+      solid: [8, 12],
+      text: [
+        'A grandfather clock. Its pendulum has been pulled out and laid at its feet.',
+        'Someone wanted the ticking to stop.',
+      ],
+    });
+
+    // Pencil height marks on the wallpaper (no sprite, just faint lines).
+    const marks = this.add.graphics().setDepth(DEPTH.props);
+    marks.fillStyle(0x5a5a5a, 1);
+    [0, 3, 6].forEach((dy) => marks.fillRect(16 * TILE + 1, 12 * TILE + 4 + dy, 3, 1));
+    this.world.add(marks);
+    this.addProp({
+      ...this.px(16, 12, -4, 0),
+      text: [
+        'Pencil lines on the wallpaper, at a child\'s height.',
+        'THOMAS, age 5. THOMAS, age 6. THOMAS, age 7.',
+        'The marks stop at seven.',
+      ],
+    });
+
+    // The locked nursery door at the top of the hall.
+    this.nurseryDoor = this.add.graphics().setDepth(DEPTH.props);
+    const g = this.nurseryDoor;
+    g.fillStyle(0x6a6a6a, 1);
+    g.fillRect(17 * TILE, 7 * TILE + 2, 32, 1);
+    g.fillRect(17 * TILE, 7 * TILE + 13, 32, 1);
+    g.fillRect(17 * TILE, 7 * TILE + 2, 1, 12);
+    g.fillRect(19 * TILE - 1, 7 * TILE + 2, 1, 12);
+    g.fillRect(18 * TILE - 1, 7 * TILE + 6, 2, 3); // keyhole
+    this.world.add(g);
+    this.doorProp = this.addProp({
+      x: 18 * TILE, y: 7 * TILE + 10, range: 30,
+      onInspect: () => this.tryNurseryDoor(),
+    });
+  }
+
+  placeParlor() {
+    this.prop(5, 24, 0, 4, 'smallTable', { solid: [10, 5] });
+    this.musicBox = this.prop(5, 24, 0, -2, 'musicBox', { onInspect: () => this.useMusicBox() });
+
+    this.prop(8, 23, 0, -3, 'fireplace', {
+      solid: [16, 8],
+      text: [
+        'Cold ashes and half-burnt paper.',
+        'One scrap survived the fire: "...it only comes when it hears you..."',
+      ],
+    });
+    this.prop(11, 23, 0, -4, 'portrait', {
+      text: [
+        'A family portrait. A mother, a father, a girl, and a little boy.',
+        'The boy\'s face has been scratched out. Carefully. Nothing else is damaged.',
+      ],
+    });
+    this.prop(6, 29, 0, 0, 'sofa', {
+      solid: [16, 8],
+      onInspect: (p) => this.say(p.used === 1
+        ? ['Dust sheets over the furniture.', 'Under this one, the shape of someone sitting very, very still.']
+        : ['You don\'t lift the sheet.']),
+    });
+  }
+
+  placeDining() {
+    this.prop(28, 27, 0, 0, 'table', {
+      solid: [16, 7],
+      text: [
+        'The table is set for four.',
+        'Every fork and knife is wrapped in a napkin, so nothing can clink.',
+      ],
+    });
+    [[26, 27, -2, 0], [30, 27, 2, 0]].forEach(([tx, ty, dx, dy]) => this.prop(tx, ty, dx, dy, 'chair'));
+    this.prop(31, 23, 0, 4, 'sideboard', {
+      solid: [14, 6],
+      onInspect: () => {
+        if (!this.flags.gotWindingKey) {
+          this.flags.gotWindingKey = true;
+          this.say([
+            'The sideboard drawer. Silverware, every piece wrapped in felt.',
+            'Underneath it all: a tiny brass winding key. The kind for a toy, or a music box.',
+          ], () => {
+            this.giveItem('windingKey', 'winding key');
+            if (this.flags.readDiary) this.setObjective('Wind Thomas\'s music box.');
+          });
+        } else {
+          this.say('Felt and silverware. Nothing else.');
+        }
+      },
+    });
+  }
+
+  placeKitchen() {
+    this.prop(25, 12, 0, -2, 'phone', {
+      text: [
+        'A telephone on the wall. The cord has been cut.',
+        'Beside it, pencilled on the plaster: DON\'T CALL FOR HELP. IT ANSWERS.',
+      ],
+    });
+    this.prop(29, 12, 0, -2, 'sink', {
+      solid: [12, 6],
+      text: 'Every cup and plate in the sink is wrapped in a dish towel. Even the spoons.',
+    });
+    this.prop(32, 13, 2, 0, 'icebox', {
+      solid: [8, 11],
+      text: [
+        'A shopping list is pinned to the icebox.',
+        '"cotton wool. felt. nails. more cotton wool."',
+        'At the bottom, in a child\'s writing: "and pleese can I sing on my birthday"',
+      ],
+    });
+  }
+
+  placeStudy() {
+    this.prop(6, 11, 0, 5, 'desk', {
+      solid: [14, 6],
+      text: [
+        'A diary lies open on the desk. Mrs. Hale\'s handwriting.',
+        '"Day 40. Thomas laughed at supper. Only once. That night the knocking started inside the walls."',
+        '"Day 46. It copies us now. Last night it called Margaret down to the cellar. In my voice."',
+        '"Day 51. I have locked the nursery and hidden the key in Thomas\'s music box. Only his song will open it."',
+        'The rest of the pages have been torn out.',
+      ],
+      onInspect: (p) => {
+        this.flags.readDiary = true;
+        this.say(p.text, () => {
+          if (!this.hasItem('nurseryKey') && !this.flags.nurseryOpen) {
+            this.setObjective(this.hasItem('windingKey') ? 'Wind Thomas\'s music box.' : 'Find Thomas\'s music box.');
+          }
+        });
+      },
+    });
+    this.prop(10, 11, 0, 2, 'bookshelf', {
+      solid: [14, 8],
+      text: 'Cotton wool is stuffed between the pages of every book. Even the books have been made quiet.',
+    });
+    this.prop(4, 17, 4, 5, 'window', {
+      text: [
+        'The window is boarded up from the inside.',
+        'Through a gap you can see the gate, and Eli\'s bike lying in the weeds.',
+      ],
+    });
+  }
+
+  placeBathroom() {
+    this.prop(7, 34, 0, -3, 'mirror', {
+      onInspect: (p) => {
+        if (p.used === 1) {
+          Sound.play('whisper', { volume: 0.6 });
+          this.say(['The mirror is fogged, as if someone just breathed on it.', 'From the inside.']);
+        } else {
+          this.say('Just fog. Just your reflection. Probably.');
+        }
+      },
+    });
+    this.prop(6, 37, 4, 3, 'bathtub', {
+      solid: [16, 6],
+      text: 'The bathtub is full of folded towels. The drain is plugged with cotton.',
+    });
+  }
+
+  placeCloset() {
+    this.prop(25, 10, 2, 2, 'eliPhone', {
+      onInspect: (p) => {
+        if (p.used === 1) {
+          this.say([
+            'Eli\'s phone, face down on the floor. The screen is cracked. 1% battery.',
+            'An unsent message: "theres someone else in here. it keeps telling me to keep qu"',
+          ], () => {
+            this.flicker(0.8, 2);
+            this.say('The screen goes dark.');
+          });
+        } else {
+          this.say('Eli\'s phone. Dead now.');
+        }
+      },
+    });
+  }
+
+  placeNursery() {
+    this.prop(13, 2, 0, 0, 'crib', {
+      solid: [14, 9],
+      text: [
+        'A crib, packed tight with cotton wool.',
+        'There\'s a dent in the middle, as if someone was lying in it a moment ago.',
+      ],
+    });
+    this.horse = this.prop(21, 3, 0, 0, 'rockingHorse', {
+      solid: [12, 6],
+      text: ['A rocking horse.', 'It\'s still rocking. Just slightly. As if someone just climbed off.'],
+    });
+    this.addProp({
+      ...this.px(17, 1, 0, -6),
+      text: [
+        'Quilts are nailed over every wall, layer on layer.',
+        'The room swallows the sound of your breathing.',
+      ],
+    });
+
+    // "Eli", sitting in the corner, facing the wall.
+    const pos = this.px(11, 1, 2, 2);
+    this.eli = this.add.image(pos.x, pos.y, 'sitting').setDepth(DEPTH.figures);
+    this.world.add(this.eli);
+    this.addProp({ ...pos, range: 28, onInspect: () => this.finale() });
+  }
+
+  // ---------------- puzzle ----------------
+
+  tryNurseryDoor() {
+    if (this.flags.nurseryOpen) return;
+    if (!this.hasItem('nurseryKey')) {
+      Sound.play('locked');
+      this.say(this.doorProp.used === 1
+        ? [
+            'A door at the end of the hall. A child\'s name is painted on it: THOMAS.',
+            'It\'s locked. The keyhole is stuffed with cotton, and someone has scratched into the paint:',
+            'DON\'T LET HIM OUT.',
+          ]
+        : ['Locked. THOMAS. DON\'T LET HIM OUT.']);
+      if (!this.flags.readDiary) this.setObjective('Find Mrs. Hale\'s diary. It says where the key is.');
+      return;
+    }
+    this.flags.nurseryOpen = true;
+    this.lock(true);
+    Sound.play('unlock');
+    this.say('You push the cotton out of the keyhole. The little brass key turns.', () => {
+      Sound.play('door', { delay: 0.1 });
+      this.takeItem('nurseryKey');
+      this.tweens.add({
+        targets: this.nurseryDoor,
+        alpha: 0,
+        duration: 1200,
+        onComplete: () => this.nurseryDoor.destroy(),
+      });
+      this.map.openDoor(17, 7);
+      this.map.openDoor(18, 7);
+      this.removeProp(this.doorProp);
+      this.setObjective('Find Eli.');
+      this.wait(900, () => this.lock(false));
+    });
+  }
+
+  useMusicBox() {
+    if (this.flags.musicBoxDone) {
+      this.say('The little drawer is empty now. The music box is silent.');
+      return;
+    }
+    if (!this.hasItem('windingKey')) {
+      this.say([
+        'A little music box, shaped like a house. THOMAS is painted over the door.',
+        'There\'s a hole in the side for a winding key, but the key is missing.',
+      ]);
+      if (this.flags.readDiary) this.setObjective('Find the music box\'s winding key.');
+      return;
+    }
+    // The big scare. The song is the loudest thing anyone has done in
+    // this house in years.
+    this.flags.musicBoxDone = true;
+    this.lock(true);
+    this.takeItem('windingKey');
+    this.say('You fit the tiny key into the music box and wind it. Click. Click. Click.', () => {
+      Sound.play('musicBox');
+      this.wait(2600, () => this.flicker(0.4, 1));
+      this.wait(5200, () => this.flicker(0.5, 1));
+      this.wait(8600, () => {
+        Sound.play('unlock', { quiet: true });
+        this.say('The song winds down. Something clicks inside the little house, and a tiny drawer slides out.', () => {
+          // Three knocks from deep in the walls, getting closer...
+          this.wait(700, () => Sound.play('knock', { volume: 0.45 }));
+          this.wait(1500, () => Sound.play('knock', { volume: 0.75 }));
+          this.wait(2200, () => { Sound.play('knock', { volume: 1.1 }); this.shake(120, 0.004); });
+          // ...then a door slams upstairs and the flashlight dies.
+          this.wait(3300, () => {
+            Sound.play('slam');
+            this.shake(450, 0.016);
+            this.heavyScare();
+            this.lightsOut(1600, () => {
+              this.say([
+                'Somewhere above you, a door slams. Then silence.',
+                'In the drawer: a small brass key, tied to a child\'s hair ribbon. It\'s warm.',
+              ], () => {
+                this.giveItem('nurseryKey', 'brass key');
+                this.setObjective('Open the nursery.');
+                this.lock(false);
+              });
+            });
+          });
+        });
+      });
+    });
+  }
+
+  // ---------------- scares ----------------
+
+  placeScares() {
+    // 1. Subtle: a figure at the edge of the light, far up the hall.
+    this.addTrigger(16, 22, 4, 2, () => {
+      const fig = this.add.image(18 * TILE, this.player.y - 50, 'figure').setDepth(DEPTH.figures);
+      this.world.add(fig);
+      Sound.play('whisper', { volume: 0.35, length: 1.1 });
+      this.wait(650, () => {
+        this.flicker(0.9, 1);
+        this.wait(60, () => fig.destroy());
+      });
+    });
+
+    // 2. Subtle: footsteps upstairs that stop when you notice them.
+    this.addTrigger(24, 23, 9, 8, () => {
+      this.wait(1400, () => {
+        for (let i = 0; i < 6; i++) {
+          Sound.play('distantStep', { delay: i * 0.55, volume: 0.9 - i * 0.08 });
+        }
+        this.wait(3600, () => {
+          if (!this.textBox.busy) this.say('Footsteps, somewhere above you. Slow. Then nothing.');
+        });
+      });
+    });
+
+    // 3. Kitchen: a cupboard creaks open on its own as you walk in.
+    this.addTrigger(24, 12, 9, 7, () => Sound.play('creak', { volume: 0.9, length: 1.5 }));
+
+    // 4. Nursery: the rocking horse starts rocking as you enter.
+    this.addTrigger(11, 1, 13, 6, () => {
+      this.tweens.add({
+        targets: this.horse.img,
+        angle: { from: -6, to: 6 },
+        duration: 900,
+        yoyo: true,
+        repeat: -1,
+        ease: 'Sine.easeInOut',
+      });
+      Sound.play('creak', { volume: 0.4, length: 0.9 });
+      this.wait(1000, () => Sound.play('creak', { volume: 0.3, length: 0.9 }));
+    });
+  }
+
+  // The cliffhanger.
+  finale() {
+    if (this.flags.finale) return;
+    this.flags.finale = true;
+    this.lock(true);
+    this.say([
+      'Eli is sitting on the floor in the corner, facing the wall.',
+      '"Eli? Eli, it\'s me. Come on. We\'re getting out of here."',
+      'He doesn\'t turn around. Slowly, he lifts one finger to his lips.',
+    ], () => {
+      Sound.play('whisper', { volume: 0.9, length: 1.8 });
+      this.flicker(0.6, 1);
+      this.wait(2200, () => {
+        for (let i = 0; i < 4; i++) Sound.play('distantStep', { delay: i * 0.4, volume: 0.8 });
+        this.say([
+          'Then, from the hallway behind you, someone calls out.',
+          '"Hey! Is somebody in there? It\'s me, it\'s Eli! I found a way out!"',
+        ], () => {
+          this.eli.setTexture('sitting-turned');
+          Sound.play('heartbeat', { volume: 0.8 });
+          Sound.play('heartbeat', { volume: 1, delay: 0.9 });
+          this.wait(1700, () => {
+            Sound.play('sting');
+            this.heavyScare();
+            this.shake(500, 0.01);
+            this.dimmer.setAlpha(1);
+            this.blackout = true;
+            this.wait(1200, () => this.endLevel());
+          });
+        });
+      });
+    });
+  }
 }

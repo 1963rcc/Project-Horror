@@ -1,20 +1,25 @@
-# Haunted House
+# Keep Quiet
 
-A dark, 8-bit-style maze game built with Phaser 3, made for a phone held
-vertically.
+An episodic 8-bit horror game for phones held upright, built with Phaser 3.
+By Sandbox Games.
 
 Play: https://1963rcc.github.io/Project-Horror/
-(once GitHub Pages is turned on for this repo)
+(once GitHub Pages is turned on for this repo: Settings → Pages → deploy from
+the branch, root folder)
+
+## Flow
+
+Splash (studio logo) → Home → Level select → Level 1 → "To be continued..." → Level select
 
 ## Controls
 
-The bottom quarter of the screen is the control zone. Put a finger down
-anywhere in it and drag in any direction to walk that way. The further you
-drag (up to the teardrop's limit), the faster he walks. Lift to stop.
+The bottom quarter of the screen is the control zone: put a finger down and
+drag in any direction to walk. Tap things near you to inspect them. Tap the
+letter at the top-left to reread it.
 
 ## Run locally
 
-No build step. Serve the folder with any static server:
+No build step:
 
 ```
 python3 -m http.server 8000
@@ -24,25 +29,26 @@ then open http://localhost:8000.
 
 ## Code layout
 
-| File | What it does |
+| Path | What it does |
 | --- | --- |
-| `index.html` | Page shell. Loads Phaser, then `src/main.js` |
-| `lib/phaser.min.js` | Phaser 3.90.0, bundled (MIT license in `lib/PHASER-LICENSE.md`) |
-| `src/main.js` | Creates the game; sizes it to the phone's screen |
-| `src/config.js` | Tunable numbers: colours, speed, camera, controls, indicator look |
-| `src/scenes/GameScene.js` | Puts everything together; camera; draw order |
-| `src/maps/level1.js` | The maze, drawn as text (`#` wall, `.` floor, `S` start) |
-| `src/world/TileMap.js` | Wall collision checks and wall-outline drawing |
-| `src/entities/Player.js` | Player movement (acceleration, glide, bob, lean) and collision |
-| `src/input/TouchControls.js` | Drag-to-walk control zone |
-| `src/input/DropletIndicator.js` | The droplet-shaped touch indicator (screen-space overlay) |
-| `src/world/FloatCamera.js` | Smoothly follows the player |
-| `src/util/smooth.js` | Frame-rate-independent easing helpers |
-| `src/gfx/textures.js` | Builds the player sprite and control panel at startup |
+| `index.html` | Page shell, title, IM Fell English font |
+| `lib/phaser.min.js` | Phaser 3.90.0, bundled (MIT) |
+| `assets/sandbox-games-logo.svg` | Studio logo (splash only) |
+| `src/main.js` | Creates the game; lists the scenes |
+| `src/config.js` | Tunable numbers: movement, camera, controls, indicator |
+| `src/core/` | Screen sizing (`display.js`), saves (`storage.js`), haptics |
+| `src/audio/Sound.js` | All sound, synthesised with Web Audio; mute |
+| `src/ui/` | Buttons, icons, panels (`widgets.js`), typewriter `TextBox.js` |
+| `src/scenes/` | Splash, Background (parallax night), Home, LevelSelect |
+| `src/gfx/` | Generated art: night scene, props, player, panel |
+| `src/levels/LevelScene.js` | Shared level machinery: flashlight, props, triggers, pause, ending |
+| `src/levels/level1/` | Level 1 map and story |
+| `src/entities/`, `src/input/`, `src/world/`, `src/util/` | Movement, touch controls, droplet indicator, camera, maze |
 
-## Adding things later
+## Adding a level
 
-- **New areas:** draw a new grid in `src/maps/` and load it in `GameScene`.
-- **Objects:** add classes in `src/entities/` and use `DEPTH.objects` in `GameScene`.
-- **Lighting:** `DEPTH.lighting` sits between the player and the control panel.
-- **Sound:** load audio in a `preload()` method on `GameScene`.
+1. Copy `src/levels/level1/` to `level2/`; draw a new map and write `buildLevel()`.
+2. Add the scene to `scenes` in `src/main.js`.
+3. Add it to `LEVELS` in `src/scenes/LevelSelectScene.js`.
+
+See `CREATIVE_NOTES.md` for Level 1's story and design choices.

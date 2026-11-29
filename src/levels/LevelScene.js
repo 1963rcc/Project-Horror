@@ -16,7 +16,7 @@ import { markLevelComplete } from '../core/storage.js';
 export const DEPTH = { walls: 0, props: 100, player: 200, figures: 210, light: 500, flicker: 510, panel: 1000 };
 
 // Flashlight: radii in world pixels (stepped 8-bit falloff).
-const LIGHT = { clear: 30, mid: 38, dim: 46, edge: 54 };
+const LIGHT = { clear: 34, mid: 44, dim: 54, edge: 64 };
 const INSPECT_RANGE = 26;   // how close you must be to inspect something
 const STEP_DISTANCE = 13;   // world px walked per footstep sound
 
@@ -244,7 +244,14 @@ export class LevelScene extends Phaser.Scene {
       onClick: () => this.openPause(),
     }));
 
-    this.inventory = add(makeText(this, safe.left + 18, safe.top + 30, '', 17, { color: '#9a9a9a' }));
+    this.objective = add(makeText(this, safe.left + 18, safe.top + 20, '', 16, {
+      color: '#8a8a8a', fontStyle: 'italic', wordWrap: { width: W - safe.left - safe.right - 110 },
+    }));
+    this.inventory = add(makeText(this, safe.left + 18, safe.top + 44, '', 17, { color: '#9a9a9a' }));
+    // Tapping the item list rereads the letter (if the level has one).
+    this.inventory.setInteractive({ useHandCursor: true }).on('pointerup', () => {
+      if (this.letter && this.hasItem('letter') && !this.locked && !this.paused) this.showLetter();
+    });
     this.inventoryLabels = new Map();
 
     this.textBox = new TextBox(this, this.uiLayer, safe.top + 74);
@@ -255,11 +262,73 @@ export class LevelScene extends Phaser.Scene {
     }).setOrigin(0.5));
   }
 
+  setObjective(text) {
+    if (this.objective.text === text) return;
+    this.tweens.add({
+      targets: this.objective,
+      alpha: 0,
+      duration: 250,
+      onComplete: () => {
+        this.objective.setText(text);
+        this.tweens.add({ targets: this.objective, alpha: 1, duration: 600 });
+      },
+    });
+  }
+
+  // Full-screen letter, lines fading in one by one. Tap to close.
+  // Set this.letter = { lines: [...], signature } in a level.
+  showLetter(onClose) {
+    const d = getDisplay();
+    const W = DESIGN_WIDTH;
+    const H = d.designH;
+    const wasLocked = this.locked;
+    this.lock(true);
+    const layer = this.add.container(0, 0).setDepth(4500).setAlpha(0);
+    this.uiLayer.add(layer);
+    layer.add(this.add.rectangle(0, 0, W, H, 0x000000, 0.94).setOrigin(0).setInteractive());
+    const cardW = W - 48;
+    const card = this.add.rectangle(24, d.safe.top + 70, cardW, H - d.safe.top - d.safe.bottom - 150, 0x131312)
+      .setOrigin(0).setStrokeStyle(1, 0x3c3c38);
+    layer.add(card);
+    let y = card.y + 28;
+    const texts = this.letter.lines.map((line, i) => {
+      const t = makeText(this, 46, y, line, 20, {
+        color: '#cfcfc4', wordWrap: { width: cardW - 44, useAdvancedWrap: true }, lineSpacing: 4,
+      }).setAlpha(0);
+      y += t.height + 12;
+      layer.add(t);
+      this.tweens.add({ targets: t, alpha: 1, delay: 400 + i * 450, duration: 700 });
+      return t;
+    });
+    const hint = makeText(this, W / 2, card.y + card.height + 30, 'tap to put the letter away', 16, { color: '#6a6a6a' })
+      .setOrigin(0.5).setAlpha(0);
+    layer.add(hint);
+    this.tweens.add({ targets: layer, alpha: 1, duration: 500 });
+    this.tweens.add({ targets: hint, alpha: 1, delay: 600 + texts.length * 450, duration: 600 });
+    Sound.play('pickup');
+    let ready = false;
+    this.wait(900, () => (ready = true));
+    layer.list[0].on('pointerup', () => {
+      if (!ready) return;
+      ready = false;
+      this.tweens.add({
+        targets: layer,
+        alpha: 0,
+        duration: 350,
+        onComplete: () => {
+          layer.destroy();
+          this.lock(wasLocked);
+          if (onClose) onClose();
+        },
+      });
+    });
+  }
+
   refreshInventory(id, label, add) {
     if (add) this.inventoryLabels.set(id, label);
     else this.inventoryLabels.delete(id);
     const names = [...this.inventoryLabels.values()];
-    this.inventory.setText(names.length ? names.map((n) => `• ${n}`).join('\n') : '');
+    this.inventory.setText(names.map((n) => `• ${n}`).join('   '));
   }
 
   openPause() {
