@@ -66,6 +66,23 @@ export class Minimap {
         }
       }
     }
+    // Walking into a room maps the whole room, plus its doorways, so
+    // rooms always appear complete and connected (not half-drawn).
+    const room = this.rooms.find((r) => ctx >= r.x && ctx < r.x + r.w && cty >= r.y && cty < r.y + r.h);
+    if (room && !room.mapped) {
+      room.mapped = true;
+      for (let y = room.y - 1; y <= room.y + room.h; y++) {
+        for (let x = room.x - 1; x <= room.x + room.w; x++) {
+          if (x < 0 || y < 0 || x >= this.map.width || y >= this.map.height) continue;
+          if (this.map.tileAt(x, y) === '#') continue;
+          const i = y * this.map.width + x;
+          if (!this.seen[i]) {
+            this.seen[i] = 1;
+            changed = true;
+          }
+        }
+      }
+    }
     if (changed) this.redraw();
   }
 
@@ -123,7 +140,7 @@ export class Minimap {
     const oy = (H - mh) / 2;
     const layer = s.add.container(0, 0).setDepth(4600);
     this.layer.add(layer);
-    layer.add(s.add.rectangle(0, 0, W, H, 0x000000, 0.92).setOrigin(0).setInteractive());
+    layer.add(s.add.rectangle(0, 0, W, H, 0x000000, 1).setOrigin(0).setInteractive());
     const g = s.add.graphics({ x: ox, y: oy });
     this.drawTiles(g, cell);
     const p = s.player;
