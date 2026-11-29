@@ -1,18 +1,18 @@
-import { CONTROLS, TILE } from '../config.js?v=20261129094719';
-import { getDisplay, useDesignUnits, DESIGN_WIDTH, WORLD_VIEW_WIDTH, relayoutIfPending } from '../core/display.js?v=20261129094719';
-import { TileMap } from '../world/TileMap.js?v=20261129094719';
-import { Player } from '../entities/Player.js?v=20261129094719';
-import { TouchControls } from '../input/TouchControls.js?v=20261129094719';
-import { FloatCamera } from '../world/FloatCamera.js?v=20261129094719';
-import { createTextures } from '../gfx/textures.js?v=20261129094719';
-import { buildPropTextures } from '../gfx/props.js?v=20261129094719';
-import { TextBox } from '../ui/TextBox.js?v=20261129094719';
-import { Minimap } from '../ui/Minimap.js?v=20261129094719';
-import { makeButton, makeText, icons } from '../ui/widgets.js?v=20261129094719';
-import { Sound } from '../audio/Sound.js?v=20261129094719';
-import { haptic } from '../core/haptics.js?v=20261129094719';
-import { installMechanics } from './mechanics.js?v=20261129094719';
-import { markLevelComplete, load } from '../core/storage.js?v=20261129094719';
+import { CONTROLS, TILE } from '../config.js?v=20261129095136';
+import { getDisplay, useDesignUnits, DESIGN_WIDTH, WORLD_VIEW_WIDTH, relayoutIfPending } from '../core/display.js?v=20261129095136';
+import { TileMap } from '../world/TileMap.js?v=20261129095136';
+import { Player } from '../entities/Player.js?v=20261129095136';
+import { TouchControls } from '../input/TouchControls.js?v=20261129095136';
+import { FloatCamera } from '../world/FloatCamera.js?v=20261129095136';
+import { createTextures } from '../gfx/textures.js?v=20261129095136';
+import { buildPropTextures } from '../gfx/props.js?v=20261129095136';
+import { TextBox } from '../ui/TextBox.js?v=20261129095136';
+import { Minimap } from '../ui/Minimap.js?v=20261129095136';
+import { makeButton, makeText, icons } from '../ui/widgets.js?v=20261129095136';
+import { Sound } from '../audio/Sound.js?v=20261129095136';
+import { haptic } from '../core/haptics.js?v=20261129095136';
+import { installMechanics } from './mechanics.js?v=20261129095136';
+import { markLevelComplete, load } from '../core/storage.js?v=20261129095136';
 
 // Draw order inside the world.
 export const DEPTH = { walls: 0, props: 100, player: 200, figures: 210, light: 500, flicker: 510, panel: 1000 };
@@ -317,6 +317,7 @@ export class LevelScene extends Phaser.Scene {
       duration: 250,
       onComplete: () => {
         this.objective.setText(text);
+        this.layoutTopLeft();
         this.tweens.add({ targets: this.objective, alpha: 1, duration: 600 });
       },
     });
@@ -396,6 +397,12 @@ export class LevelScene extends Phaser.Scene {
         },
       });
     });
+  }
+
+  // The item list always sits just under the goal line (which can wrap).
+  layoutTopLeft() {
+    const h = this.objective.text ? this.objective.height : 0;
+    this.inventory.y = this.objective.y + Math.max(h, 18) + 4;
   }
 
   refreshInventory(id, label, add) {
