@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129210313';
-import { LEVEL2_MAP } from './map.js?v=20261129210313';
-import { Sound } from '../../audio/Sound.js?v=20261129210313';
-import { TILE } from '../../config.js?v=20261129210313';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129215944';
+import { LEVEL2_MAP } from './map.js?v=20261129215944';
+import { Sound } from '../../audio/Sound.js?v=20261129215944';
+import { TILE } from '../../config.js?v=20261129215944';
 
 // Episode 2: "The Cellar"
 //
@@ -63,7 +63,7 @@ export class Level2Scene extends LevelScene {
         'It\'s Eli. Really Eli.',
         'He opens his mouth. Nothing comes out. Not a word. Not a breath.',
         'Out in the hallway, Eli\'s voice laughs. Eli\'s laugh. Coming closer.',
-        'The floorboards crack under your feet...',
+        'The floor gives way.',
       ], () => {
         Sound.play('slam');
         this.shake(500, 0.02);
@@ -240,7 +240,7 @@ export class Level2Scene extends LevelScene {
     this.listeners.forEach((l) => (l.active = false));
     this.say([
       'You crank the recorder. The reels turn. Hiss.',
-      'Margaret, whispering: "Day thirty. I\'m recording it. It practises at night."',
+      'Margaret, whispering: "Day thirty. I\'m recording it. It practices at night."',
       'A man\'s voice. A woman\'s. A little boy laughing. All of them flat and careful, like someone reading.',
       'Then Eli\'s voice: "Dare you to go in. I dare you."',
       'Beside you, Eli has gone completely still.',

@@ -12,11 +12,13 @@ It called his sister **Margaret** down to the cellar in her mother's voice; she 
 escaped. The Hales stuffed the house with cotton wool and quilts to starve it of sound. For forty
 years it stayed in the house.
 
-**The season.** Your friend **Eli** goes in on a dare. A letter in his handwriting brings you after him.
+**The season.** Your friend **Eli** goes in on a dare (your dare). A letter in his handwriting brings you after him.
 The letter was bait: the Listener wants your voice. You find Eli voiceless, then accidentally let the
 Listener into the town's phone lines. With Margaret, now in her fifties, you learn the only thing
-that ever quieted it was Thomas's lullaby. You lose your own voice, go home, find Thomas inside the
-walls, and in the finale make noise on purpose so it sings the lullaby in your voice and is drawn
+that ever quieted it was Thomas's lullaby, and that it has been rehearsing *your* voice for a long
+time. A forged line on Margaret's note (in your own handwriting, you later realise) sends you to
+ring the church bell, where, in your mother's voice, it begs you to call Eli's name. You do: the
+last word you speak. The voice was given. You go home, find Thomas inside the walls, and in the finale make noise on purpose so it sings the lullaby in your voice and is drawn
 into Thomas's music box. Eli's voice comes back. Yours doesn't. Then a letter arrives in your own
 handwriting.
 
@@ -30,10 +32,10 @@ handwriting.
 | 4 | The Switchboard | Cut the lines: janitor's key card → breakers A and B → master switch | Fake voices (one real, one trap); ringing decoy; sleepwalkers | Silence, then Morse on the window: MARGARET |
 | 5 | Margaret's Radio | Keep the generator fed (3 fuel cans) and hear her out | Draining flashlight battery; generator timer; quiet zone | Margaret's voice speaks from the radio while she sits silent |
 | 6 | The School | Sheet music: principal's key → music room → piano bench | Sleepwalkers everywhere; chalk to throw | Thomas's drawing "MY FREND WHO LISENS"; the piano plays itself |
-| 7 | The Church | Ring the bell: sacristy knife → belfry | The building shifts behind you | Every voice returns, then all vanish, including yours |
-| 8 | Home | Find the real Mom, get the music box, lead her out | Your home turned against you; Mom follows your light | Mom is safe but can't see you; Eli writes TOGETHER |
+| 7 | The Church | Ring the bell: sacristy knife → belfry | The building shifts behind you | Every voice returns, then vanishes; begged in your mother's voice, you call "Eli?" and give your voice away |
+| 8 | Home | Find the real Mom, get the music box, lead her out | Your home turned against you; Mom follows your light | The bell line was in your handwriting; Mom is safe but can't see you; Eli writes TOGETHER |
 | 9 | Inside the Walls | Follow Margaret's chalk arrows to the heart | Knock on walls to lure it | Thomas, still seven, laughs; the house screams |
-| 10 | The Song | Lead the Listener to the nursery | Make noise on purpose (run, knock, throw) | It sings in your voice into the music box; a letter in your handwriting |
+| 10 | The Song | Lead the Listener to the nursery | Make noise on purpose (run, knock, throw) | Thomas plays from the sheet music; it sings in your voice into the music box; Eli's first word: "Together"; a letter in your handwriting |
 
 ## TL;DR
 

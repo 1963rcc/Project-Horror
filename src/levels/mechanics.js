@@ -1,10 +1,10 @@
-import { TILE, PLAYER } from '../config.js?v=20261129210313';
-import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261129210313';
-import { Listener } from '../entities/Listener.js?v=20261129210313';
-import { Follower } from '../entities/Follower.js?v=20261129210313';
-import { makeText } from '../ui/widgets.js?v=20261129210313';
-import { Sound } from '../audio/Sound.js?v=20261129210313';
-import { haptic } from '../core/haptics.js?v=20261129210313';
+import { TILE, PLAYER } from '../config.js?v=20261129215944';
+import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261129215944';
+import { Listener } from '../entities/Listener.js?v=20261129215944';
+import { Follower } from '../entities/Follower.js?v=20261129215944';
+import { makeText } from '../ui/widgets.js?v=20261129215944';
+import { Sound } from '../audio/Sound.js?v=20261129215944';
+import { haptic } from '../core/haptics.js?v=20261129215944';
 
 // Optional mechanics for levels (Episode 2 onwards). Each is switched on
 // by the level calling the matching add*/enable* method in buildLevel().
@@ -138,10 +138,12 @@ const mechanics = {
 
   // A sound at (x, y) that carries `radius` pixels. Returns true if the
   // Listener heard it.
-  makeNoise(x, y, radius) {
+  // grace: how long it hesitates before coming. By default big noises
+  // (slams, chains, screams) give you a moment; your own steps never do.
+  makeNoise(x, y, radius, grace = radius >= 300 ? 3.5 : radius >= 200 ? 1.5 : 0) {
     let heard = false;
     this.listeners.forEach((l) => {
-      if (l.hear(x, y, radius)) heard = true;
+      if (l.hear(x, y, radius, grace)) heard = true;
     });
     return heard;
   },
@@ -150,6 +152,8 @@ const mechanics = {
 
   hide(prop) {
     this.hiddenIn = prop;
+    this.hideWasThreatened = false;
+    this.hideSafeShown = false;
     this.controls.setEnabled(false);
     this.player.vx = this.player.vy = 0;
     this.player.sprite.setAlpha(0.25);
@@ -232,7 +236,7 @@ const mechanics = {
     this.noiseTimer -= dt;
     if (radius && this.noiseTimer <= 0) {
       this.noiseTimer = 0.25;
-      this.makeNoise(p.x, p.y, radius);
+      this.makeNoise(p.x, p.y, radius, 0);
     }
     if (this.noiseMeter) this.drawNoiseMeter();
 
@@ -248,6 +252,17 @@ const mechanics = {
     });
 
     if (!this.listeners.some((l) => l.touches(p))) this.catchTimer = 0;
+
+    // While you hide: once it's gone, say so, so you know it's safe.
+    if (this.hiddenIn) {
+      const close = this.listeners.some((l) => l.active
+        && (Math.hypot(l.x - p.x, l.y - p.y) < 110 || (l.state === 'hunt' && Math.hypot(l.x - p.x, l.y - p.y) < 180)));
+      if (close) this.hideWasThreatened = true;
+      else if (this.hideWasThreatened && !this.hideSafeShown && !this.textBox.busy) {
+        this.hideSafeShown = true;
+        this.say('Its footsteps fade away down the passage. It\'s safe to come out. (Tap to come out.)');
+      }
+    }
 
     // A warning before it reaches you: your heartbeat, faster when it's near.
     const near = Math.min(Infinity, ...this.listeners.filter((l) => l.active).map((l) => Math.hypot(l.x - p.x, l.y - p.y)));
@@ -272,7 +287,7 @@ const mechanics = {
         this.makeNoise(s.x, s.y, 260);
         if (!this.flags.sleeperWarned) {
           this.flags.sleeperWarned = true;
-          this.say(['It screams, with someone else\'s voice.', 'Creep past them. Slowly.']);
+          this.say(['It opens its mouth and someone else\'s scream comes out. Someone you know.', 'Creep past them. Slowly.']);
         }
       }
     });

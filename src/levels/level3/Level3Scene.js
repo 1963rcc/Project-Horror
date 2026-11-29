@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129210313';
-import { LEVEL3_MAP } from './map.js?v=20261129210313';
-import { Sound } from '../../audio/Sound.js?v=20261129210313';
-import { TILE } from '../../config.js?v=20261129210313';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129215944';
+import { LEVEL3_MAP } from './map.js?v=20261129215944';
+import { Sound } from '../../audio/Sound.js?v=20261129215944';
+import { TILE } from '../../config.js?v=20261129215944';
 
 // Episode 3: "The Grounds"
 //
@@ -246,7 +246,7 @@ export class Level3Scene extends LevelScene {
             'Every light in town goes out at once.',
             'Far away, then nearer, then everywhere, a hundred telephones start to ring.',
             'Eli scratches into the desk: WE LET IT OUT.',
-          ], () => this.endLevel());
+          ], () => this.stingEnd());
         });
       });
     });

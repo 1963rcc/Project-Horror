@@ -1,5 +1,5 @@
-import { PLAYER } from '../config.js?v=20261129210313';
-import { easeToward } from '../util/smooth.js?v=20261129210313';
+import { PLAYER } from '../config.js?v=20261129215944';
+import { easeToward } from '../util/smooth.js?v=20261129215944';
 
 // The player. Position and velocity are kept as fractional (sub-pixel)
 // numbers; they're only rounded when drawn (see draw()).
@@ -31,8 +31,8 @@ export class Player {
     // it. Hitting a wall cancels velocity on that axis.
     const x0 = this.x;
     const y0 = this.y;
-    if (!this.moveAxis(this.vx * dt, 0)) this.vx = 0;
-    if (!this.moveAxis(0, this.vy * dt)) this.vy = 0;
+    if (!this.moveAxis(this.vx * dt, 0) && !this.slideAround(Math.sign(this.vx), 0, dt)) this.vx = 0;
+    if (!this.moveAxis(0, this.vy * dt) && !this.slideAround(0, Math.sign(this.vy), dt)) this.vy = 0;
 
     // Walk cycle follows the distance actually covered.
     const moved = Math.hypot(this.x - x0, this.y - y0);
@@ -51,6 +51,31 @@ export class Player {
     const step = Math.floor(this.stride / PLAYER.stepLength) % 2;
     if (this.facing === 'left' || this.facing === 'right') return `player-side${step}`;
     return `player-walk${step}`;
+  }
+
+  // Pressing into a corner with an opening just beside you: ease
+  // sideways into the opening instead of stopping dead (doorways!).
+  slideAround(dx, dy, dt) {
+    if (!dx && !dy) return false;
+    for (let off = 1; off <= 6; off++) {
+      for (const side of [1, -1]) {
+        const ox = dy ? off * side : 0;   // moving vertically: try left/right
+        const oy = dx ? off * side : 0;   // moving horizontally: try up/down
+        if (this.hitsWall(this.x + ox, this.y + oy)) continue;
+        if (this.hitsWall(this.x + ox + dx, this.y + oy + dy)) continue;
+        // Path to that sidestep must be clear too.
+        let clear = true;
+        for (let k = 1; k <= off; k++) {
+          if (this.hitsWall(this.x + (ox / off) * k, this.y + (oy / off) * k)) { clear = false; break; }
+        }
+        if (!clear) continue;
+        const step = Math.min(off, PLAYER.speed * 0.8 * dt);
+        this.x += (ox / off) * step;
+        this.y += (oy / off) * step;
+        return true;
+      }
+    }
+    return false;
   }
 
   // Returns false if a wall stopped the move.

@@ -1,9 +1,9 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129210313';
-import { LEVEL5_MAP } from './map.js?v=20261129210313';
-import { Sound } from '../../audio/Sound.js?v=20261129210313';
-import { TILE } from '../../config.js?v=20261129210313';
-import { makeText } from '../../ui/widgets.js?v=20261129210313';
-import { getDisplay, DESIGN_WIDTH } from '../../core/display.js?v=20261129210313';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129215944';
+import { LEVEL5_MAP } from './map.js?v=20261129215944';
+import { Sound } from '../../audio/Sound.js?v=20261129215944';
+import { TILE } from '../../config.js?v=20261129215944';
+import { makeText } from '../../ui/widgets.js?v=20261129215944';
+import { getDisplay, DESIGN_WIDTH } from '../../core/display.js?v=20261129215944';
 
 // Episode 5: "Margaret's Radio"
 //
@@ -152,7 +152,7 @@ export class Level5Scene extends LevelScene {
     this.prop(29, 23, 0, 0, 'tires', { name: 'Tire stack', solid: [12, 6], text: 'Someone has painted on the tires: IT CAN\'T HEAR THE STATIC FROM ITSELF.' });
     this.mast = this.prop(18, 3, 0, 0, 'mast', { name: 'Radio mast', solid: [8, 8], text: 'Margaret\'s radio mast, made from a TV aerial and a ladder. It hums.' });
     this.prop(10, 9, 4, 0, 'woodpile', { name: 'Woodpile', solid: [14, 6], text: 'Split logs. On every one, a date, scratched with a knife. The first is from 1986.' });
-    this.prop(28, 8, 0, 0, 'crate', { name: 'Shed shelf', solid: [12, 6], text: 'Old radio valves wrapped in socks, and a hundred cassette tapes. Every one is labelled THOMAS.' });
+    this.prop(28, 8, 0, 0, 'crate', { name: 'Shed shelf', solid: [12, 6], text: 'Old radio valves wrapped in socks, and a hundred cassette tapes. Every one is labeled THOMAS.' });
   }
 
   talk() {
@@ -231,6 +231,7 @@ export class Level5Scene extends LevelScene {
       '"It learned to talk with our voices. Then it learned to want things."',
       '"Your letter. It made Eli write it. It can take voices, but taking isn\'t enough to get out of this town."',
       '"It needs one that\'s given. Chosen. Yours. That\'s why it knows your name."',
+      '"That tape in the cellar? It doesn\'t just copy voices. It rehearses the ones it\'s going to need. It\'s been practicing yours for a very long time."',
     ], () => {
       Sound.play('flicker');
       this.wait(1300, () => {

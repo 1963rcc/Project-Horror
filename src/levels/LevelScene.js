@@ -1,18 +1,18 @@
-import { CONTROLS, TILE } from '../config.js?v=20261129210313';
-import { getDisplay, useDesignUnits, DESIGN_WIDTH, WORLD_VIEW_WIDTH, relayoutIfPending } from '../core/display.js?v=20261129210313';
-import { TileMap } from '../world/TileMap.js?v=20261129210313';
-import { Player } from '../entities/Player.js?v=20261129210313';
-import { TouchControls } from '../input/TouchControls.js?v=20261129210313';
-import { FloatCamera } from '../world/FloatCamera.js?v=20261129210313';
-import { createTextures } from '../gfx/textures.js?v=20261129210313';
-import { buildPropTextures } from '../gfx/props.js?v=20261129210313';
-import { TextBox } from '../ui/TextBox.js?v=20261129210313';
-import { Minimap } from '../ui/Minimap.js?v=20261129210313';
-import { makeButton, makeText, icons } from '../ui/widgets.js?v=20261129210313';
-import { Sound } from '../audio/Sound.js?v=20261129210313';
-import { haptic } from '../core/haptics.js?v=20261129210313';
-import { installMechanics } from './mechanics.js?v=20261129210313';
-import { markLevelComplete, load } from '../core/storage.js?v=20261129210313';
+import { CONTROLS, TILE } from '../config.js?v=20261129215944';
+import { getDisplay, useDesignUnits, DESIGN_WIDTH, WORLD_VIEW_WIDTH, relayoutIfPending } from '../core/display.js?v=20261129215944';
+import { TileMap } from '../world/TileMap.js?v=20261129215944';
+import { Player } from '../entities/Player.js?v=20261129215944';
+import { TouchControls } from '../input/TouchControls.js?v=20261129215944';
+import { FloatCamera } from '../world/FloatCamera.js?v=20261129215944';
+import { createTextures } from '../gfx/textures.js?v=20261129215944';
+import { buildPropTextures } from '../gfx/props.js?v=20261129215944';
+import { TextBox, smartQuotes } from '../ui/TextBox.js?v=20261129215944';
+import { Minimap } from '../ui/Minimap.js?v=20261129215944';
+import { makeButton, makeText, icons } from '../ui/widgets.js?v=20261129215944';
+import { Sound } from '../audio/Sound.js?v=20261129215944';
+import { haptic } from '../core/haptics.js?v=20261129215944';
+import { installMechanics } from './mechanics.js?v=20261129215944';
+import { markLevelComplete, load } from '../core/storage.js?v=20261129215944';
 
 // Draw order inside the world.
 export const DEPTH = { walls: 0, props: 100, player: 200, figures: 210, light: 500, flicker: 510, panel: 1000 };
@@ -376,7 +376,7 @@ export class LevelScene extends Phaser.Scene {
     layer.add(card);
     let y = card.y + 28;
     const texts = this.letter.lines.map((line, i) => {
-      const t = makeText(this, 46, y, line, 20, {
+      const t = makeText(this, 46, y, smartQuotes(line), 20, {
         color: '#cfcfc4', wordWrap: { width: cardW - 44, useAdvancedWrap: true }, lineSpacing: 4,
       }).setAlpha(0);
       y += t.height + 12;
@@ -702,6 +702,13 @@ export class LevelScene extends Phaser.Scene {
       this.uiLayer.add(btn);
       this.tweens.add({ targets: btn, alpha: 1, duration: 600 });
     });
+  }
+
+  // End an episode on its cliffhanger: a sting, a jolt, then the end card.
+  stingEnd(delay = 900) {
+    Sound.play('sting');
+    this.heavyScare();
+    this.wait(delay, () => this.endLevel());
   }
 
   exitTo(key) {

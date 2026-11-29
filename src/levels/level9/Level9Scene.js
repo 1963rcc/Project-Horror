@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129210313';
-import { LEVEL9_MAP, HEART, ARROWS } from './map.js?v=20261129210313';
-import { Sound } from '../../audio/Sound.js?v=20261129210313';
-import { TILE } from '../../config.js?v=20261129210313';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129215944';
+import { LEVEL9_MAP, HEART, ARROWS } from './map.js?v=20261129215944';
+import { Sound } from '../../audio/Sound.js?v=20261129215944';
+import { TILE } from '../../config.js?v=20261129215944';
 
 // Episode 9: "Inside the Walls"
 //
@@ -143,7 +143,7 @@ export class Level9Scene extends LevelScene {
     this.listeners.forEach((l) => (l.active = false));
     this.say([
       'The heart of the walls is a little room made of plaster and forty years of dust.',
-      'In the middle of it sits a small boy, cross-legged, seven years old. His pyjamas are from 1985. His feet are bare.',
+      'In the middle of it sits a small boy, cross-legged, seven years old. His pajamas are from 1985. His feet are bare.',
       'Thomas Hale looks up at you. Then at Eli. Then at the music box in your hands.',
       'He holds out his hands for it. You give it to him.',
       'He turns the key, just one click. One note.',
@@ -162,7 +162,7 @@ export class Level9Scene extends LevelScene {
           this.shake(1500, 0.022);
           this.blackout = true;
           this.dimmer.setAlpha(1);
-          this.wait(1800, () => this.endLevel());
+          this.wait(1800, () => this.stingEnd());
         });
       });
     });

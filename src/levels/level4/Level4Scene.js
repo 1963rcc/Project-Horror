@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129210313';
-import { LEVEL4_MAP } from './map.js?v=20261129210313';
-import { Sound } from '../../audio/Sound.js?v=20261129210313';
-import { TILE } from '../../config.js?v=20261129210313';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129215944';
+import { LEVEL4_MAP } from './map.js?v=20261129215944';
+import { Sound } from '../../audio/Sound.js?v=20261129215944';
+import { TILE } from '../../config.js?v=20261129215944';
 
 // Episode 4: "The Switchboard"
 //
@@ -114,7 +114,7 @@ export class Level4Scene extends LevelScene {
     this.world.add(this.doors);
 
     // Bakery (the trap).
-    this.prop(6, 24, 0, 0, 'counter', { name: 'Display counter', solid: [16, 6], text: 'Bread, gone grey and hard. Every loaf has a single bite taken out of it.' });
+    this.prop(6, 24, 0, 0, 'counter', { name: 'Display counter', solid: [16, 6], text: 'Bread, gone gray and hard. Every loaf has a single bite taken out of it.' });
     this.prop(9, 28, 0, 0, 'phone', {
       name: 'Dangling phone',
       onInspect: () => this.say([
@@ -225,13 +225,13 @@ export class Level4Scene extends LevelScene {
       this.heavyScare();
       this.lightsOut(1500, () => {
         this.say([
-          'Silence. Real silence. For the first time all night, not one phone in town is ringing.',
-          'Then: tap. Tap-tap. Tap.',
-          'Across the street, through the exchange window, a light. Someone is tapping on the glass. Short, long. Short, short.',
+          'Silence. Not one phone in town is ringing.',
+          { text: 'Then: tap... tap. A pause. Tap, taaap.', sounds: [['knock', 0.2, 0.35], ['knock', 0.75, 0.35], ['knock', 1.6, 0.35], ['knock', 1.85, 0.35]] },
+          'Across the street, through the exchange window, a light. Someone is tapping on the glass, slow and careful. Long, long. Short, long. Short, long, short.',
           'Eli takes your hand and spells it out on your palm as the taps come: M... A... R... G... A... R... E... T.',
         ], () => {
           Sound.play('heartbeat', { volume: 0.8 });
-          this.wait(900, () => this.endLevel());
+          this.wait(900, () => this.stingEnd());
         });
       });
     });
@@ -254,7 +254,7 @@ export class Level4Scene extends LevelScene {
     });
     // The voice from the laundromat: real.
     this.addTrigger(24, 32, 8, 5, () => {
-      this.say('From the laundromat, a man\'s whisper, so quiet you almost miss it: "Psst. Kid. Quietly. Over here."');
+      if (!this.flags.metJanitor) this.say('From the laundromat, a man\'s whisper, so quiet you almost miss it: "Psst. Kid. Quietly. Over here."');
     });
     this.onUpdate = () => {
       if (this.flags.sawListener || !this.listener.active) return;

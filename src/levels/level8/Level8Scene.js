@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129210313';
-import { LEVEL8_MAP } from './map.js?v=20261129210313';
-import { Sound } from '../../audio/Sound.js?v=20261129210313';
-import { TILE } from '../../config.js?v=20261129210313';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129215944';
+import { LEVEL8_MAP } from './map.js?v=20261129215944';
+import { Sound } from '../../audio/Sound.js?v=20261129215944';
+import { TILE } from '../../config.js?v=20261129215944';
 
 // Episode 8: "Home"
 //
@@ -88,7 +88,7 @@ export class Level8Scene extends LevelScene {
     this.prop(4, 26, 4, 4, 'portrait', { name: 'Family photo', text: 'A photo of you and Mom at the beach. Your face has been scratched out. Carefully. Nothing else is damaged.' });
 
     // Kitchen: the thing setting the table.
-    this.prop(26, 27, 0, 4, 'table', { name: 'Kitchen table', solid: [24, 5], text: 'Three plates. Three glasses. Your favourite dinner, steaming. Nobody has touched it.' });
+    this.prop(26, 27, 0, 4, 'table', { name: 'Kitchen table', solid: [24, 5], text: 'Three plates. Three glasses. Your favorite dinner, steaming. Nobody has touched it.' });
     const fm = this.px(28, 28, 0, 0);
     this.fakeMom = this.add.image(fm.x, fm.y, 'mom-idle').setDepth(DEPTH.figures);
     this.world.add(this.fakeMom);
@@ -119,13 +119,17 @@ export class Level8Scene extends LevelScene {
         this.setCheckpoint();
         this.say([
           'On your pillow: Thomas\'s music box. The house-shaped one from the parlor. Its key is back in the side.',
-          'Under it, a note in your own handwriting. You never wrote it: COME BACK TO THE HOUSE. BRING IT. KEEP QUIET.',
+          'Under it, a note in crayon, in a little boy\'s wobbly letters: PLEESE BRING IT BACK. I WANT TO GO TO SLEEP.',
         ], () => this.updateGoal());
       },
     });
     this.prop(10, 2, 0, -1, 'sampler', {
       name: 'Pinned letters',
-      text: ['Every letter you\'ve ever written to Eli is pinned to your bedroom wall. Dozens of them.', 'Some of the words have been circled. Your name, over and over. And: HOUSE. TOGETHER. SECRET. QUIET.'],
+      text: [
+        'Every letter you\'ve ever written to Eli is pinned to your bedroom wall. Dozens of them. Some words are circled: your name, over and over.',
+        'Pinned in the middle: the back of Margaret\'s note. THE BELL. Up close, you know the handwriting. It\'s yours. You never wrote it.',
+        'It wanted you to ring that bell. It wanted you to call out.',
+      ],
     });
     this.prop(12, 7, -2, 0, 'wardrobe', {
       name: 'Your closet',
@@ -220,12 +224,12 @@ export class Level8Scene extends LevelScene {
     this.say([
       'The front door swings open by itself. Cold night air.',
       'Mom walks past you, out into the street, following the moonlight now instead of your torch. She doesn\'t look back. She doesn\'t know you were ever there.',
-      'Across the street, a neighbour opens their door for her. She\'s safe. She just can\'t see you.',
+      'Across the street, a neighbor opens their door for her. She\'s safe. She just can\'t see you.',
       'Eli takes your hand. He writes one word on your palm, slowly: T-O-G-E-T-H-E-R.',
       'You both turn and look up the hill, toward the Hale house. Every window is lit.',
     ], () => {
       Sound.play('heartbeat', { volume: 0.9 });
-      this.wait(900, () => this.endLevel());
+      this.wait(900, () => this.stingEnd());
     });
   }
 
@@ -250,7 +254,7 @@ export class Level8Scene extends LevelScene {
         && this.map.hasLineOfSight(this.player.x, this.player.y, this.listener.x, this.listener.y)) {
         this.flags.sawListener = true;
         Sound.play('breath', { volume: 0.8 });
-        this.say('It has to stoop to fit under your ceilings. It knows every creaky board in this house. It\'s lived here for weeks.');
+        this.say('It has to stoop to fit under your ceilings. It knows every creaky board in this house. Eli told it, without knowing: every phone call, every letter. It was listening.');
       }
     };
   }

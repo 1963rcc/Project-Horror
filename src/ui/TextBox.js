@@ -1,10 +1,19 @@
-import { DESIGN_WIDTH } from '../core/display.js?v=20261129210313';
-import { makeText } from './widgets.js?v=20261129210313';
-import { Sound } from '../audio/Sound.js?v=20261129210313';
+import { DESIGN_WIDTH } from '../core/display.js?v=20261129215944';
+import { makeText } from './widgets.js?v=20261129215944';
+import { Sound } from '../audio/Sound.js?v=20261129215944';
 
 // Typewriter text box at the top of the screen (never over the controls).
 // show(lines, onDone): types each line; a tap finishes the line or moves on.
 const CHARS_PER_SEC = 38;
+
+// Proper curly quotation marks (straight ones render oddly in IM Fell).
+export function smartQuotes(str) {
+  return String(str)
+    .replace(/(^|[\s(\[—–-])"/g, '$1\u201C')
+    .replace(/"/g, '\u201D')
+    .replace(/(^|[\s(\[—–-])'/g, '$1\u2018')
+    .replace(/'/g, '\u2019');
+}
 
 export class TextBox {
   constructor(scene, layer, top) {
@@ -56,7 +65,15 @@ export class TextBox {
       this.hide();
       return;
     }
-    this.full = this.batches[0].lines.shift();
+    // A line can be plain text, or { text, sounds: [[name, delaySec, volume]] }
+    // to play sounds the moment it appears.
+    const line = this.batches[0].lines.shift();
+    if (line && typeof line === 'object') {
+      (line.sounds || []).forEach(([name, delay = 0, volume = 1]) => Sound.play(name, { delay, volume }));
+      this.full = smartQuotes(line.text);
+    } else {
+      this.full = smartQuotes(line);
+    }
     this.shown = 0;
     this.typing = true;
     this.text.setText('');

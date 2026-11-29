@@ -87,7 +87,7 @@ async function shot(page, label) {
     const t0 = performance.now();
     const show = s.textBox.show.bind(s.textBox);
     s.textBox.show = (lines, cb) => {
-      window.__botLog.push({ t: performance.now() - t0, type: 'text', lines: Array.isArray(lines) ? lines : [lines], byBot: !!window.__botInspecting });
+      window.__botLog.push({ t: performance.now() - t0, type: 'text', lines: (Array.isArray(lines) ? lines : [lines]).map((l) => (l && typeof l === 'object' ? l.text : l)), byBot: !!window.__botInspecting });
       return show(lines, cb);
     };
     const play = __kq.Sound.play.bind(__kq.Sound);
@@ -239,7 +239,12 @@ async function shot(page, label) {
     await ev('(window.__botVisited = window.__botVisited || []).push(window.__botTarget);');
     const r2 = await readText(`inspect-${name}`);
     if (await ev('return !!(s.hiddenIn);')) {
-      await page.waitForTimeout(2500);
+      // Stay hidden until it has gone (the game says so), up to 15s.
+      for (let w = 0; w < 30; w++) {
+        await page.waitForTimeout(500);
+        const safe = await ev(`return s.hideSafeShown || s.listeners.every(l => !l.active || Math.hypot(l.x - s.player.x, l.y - s.player.y) > 140);`);
+        if (safe && w >= 3) break;
+      }
       await shot(page, 'hiding');
       await tap(VIEW.width / 2, VIEW.height * 0.35);
       await readText('unhide');

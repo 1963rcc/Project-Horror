@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129210313';
-import { LEVEL6_MAP } from './map.js?v=20261129210313';
-import { Sound } from '../../audio/Sound.js?v=20261129210313';
-import { TILE } from '../../config.js?v=20261129210313';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129215944';
+import { LEVEL6_MAP } from './map.js?v=20261129215944';
+import { Sound } from '../../audio/Sound.js?v=20261129215944';
+import { TILE } from '../../config.js?v=20261129215944';
 
 // Episode 6: "The School"
 //
@@ -81,7 +81,7 @@ export class Level6Scene extends LevelScene {
         this.giveItem('letter', 'Margaret\'s note');
         this.say([
           'Your school. You\'ve walked these corridors a thousand times. Never like this.',
-          'The halls are full of people. Teachers. Neighbours. Standing completely still, facing nowhere, mouths slightly open.',
+          'The halls are full of people. Teachers. Neighbors. Standing completely still, facing nowhere, mouths slightly open.',
           'Eli writes on your palm: D-O-N-T. T-O-U-C-H. T-H-E-M.',
         ], () => {
           this.setObjective('Find the sheet music in the music room.', { tx: 30, ty: 21 });
@@ -151,7 +151,7 @@ export class Level6Scene extends LevelScene {
     this.prop(6, 28, 0, 0, 'crate', { name: 'Gym mats (hide)', hideSpot: true, solid: [12, 6], hideText: 'You slide under the stacked gym mats. (Tap to come out.)' });
     this.addProp({
       ...this.px(12, 22, 0, -4), name: 'Scoreboard',
-      text: 'The old scoreboard flickers. HOME 0. GUESTS 0. TIME: 00:00. It\'s counting down from nothing.',
+      text: 'The old scoreboard flickers. HOME 0. GUESTS 0. TIME: 00:00. It ticks anyway.',
     });
 
     // Music room (locked).

@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129210313';
-import { LEVEL1_MAP } from './map.js?v=20261129210313';
-import { Sound } from '../../audio/Sound.js?v=20261129210313';
-import { TILE } from '../../config.js?v=20261129210313';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129215944';
+import { LEVEL1_MAP } from './map.js?v=20261129215944';
+import { Sound } from '../../audio/Sound.js?v=20261129215944';
+import { TILE } from '../../config.js?v=20261129215944';
 
 // Episode 1: "The Hale House"
 //
@@ -105,7 +105,7 @@ export class Level1Scene extends LevelScene {
         this.giveItem('letter', 'Eli\'s letter');
         this.setObjective('Find the nursery at the end of the long hall.', { tx: 17, ty: 7 });
         this.lock(true);
-        this.say('The Hale house. Eli\'s bike is still lying in the weeds by the gate.', () => {
+        this.say(['The Hale house. Eli went in on a dare.', 'Your dare. His bike is still lying in the weeds by the gate.'], () => {
           Sound.play('door');
           this.wait(1700, () => {
             this.say([
@@ -118,7 +118,7 @@ export class Level1Scene extends LevelScene {
     });
   }
 
-  // Pixel centre of a tile, nudged by (dx, dy) pixels.
+  // Pixel center of a tile, nudged by (dx, dy) pixels.
   px(tx, ty, dx = 0, dy = 0) {
     return { x: (tx + 0.5) * TILE + dx, y: (ty + 0.5) * TILE + dy };
   }

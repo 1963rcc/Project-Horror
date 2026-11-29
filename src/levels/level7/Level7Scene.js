@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129210313';
-import { LEVEL7_MAP } from './map.js?v=20261129210313';
-import { Sound } from '../../audio/Sound.js?v=20261129210313';
-import { TILE } from '../../config.js?v=20261129210313';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129215944';
+import { LEVEL7_MAP } from './map.js?v=20261129215944';
+import { Sound } from '../../audio/Sound.js?v=20261129215944';
+import { TILE } from '../../config.js?v=20261129215944';
 
 // Episode 7: "The Church"
 //
@@ -63,7 +63,8 @@ export class Level7Scene extends LevelScene {
     this.listener.active = false;
     this.chapterCard(7, 'The Church', () => {
       this.say([
-        'Margaret\'s note had one more line on the back: A SOUND LOUD ENOUGH WILL DRIVE IT BACK. THE BELL.',
+        'On the back of Margaret\'s note, a line you hadn\'t noticed before: A SOUND LOUD ENOUGH WILL DRIVE IT BACK. THE BELL.',
+        'The pencil is darker. The letters lean the wrong way. It doesn\'t quite look like Margaret\'s writing. You go anyway.',
         'St. Agnes\'s. The bell tower is the loudest thing in town. It hasn\'t rung in a week.',
         'Inside, the pews are full. Nobody turns around when the door shuts behind you.',
       ], () => {
@@ -143,7 +144,7 @@ export class Level7Scene extends LevelScene {
       this.wait(1600, () => this.heavyScare());
       this.wait(3600, () => {
         this.say([
-          'The whole town wakes up screaming.',
+          { text: 'The whole town wakes up screaming.', sounds: [['scream', 0, 1], ['scream', 0.25, 0.8], ['scream', 0.6, 0.9], ['scream', 1.1, 0.6]] },
           'Every stolen voice comes back at once: hundreds of them, from every house, every street, crying and calling and laughing.',
           'Then, in the space of a breath, silence. Total. Every voice gone again.',
         ], () => {
@@ -151,11 +152,11 @@ export class Level7Scene extends LevelScene {
           this.dimmer.setAlpha(1);
           this.wait(1400, () => {
             this.say([
-              'You turn to Eli. You say his name.',
-              'Nothing comes out.',
-              'You try again. You scream it. Your mouth opens, and there is nothing. Not a breath.',
-              'Below you in the church, someone says "Eli?" in your voice.',
-            ], () => this.endLevel());
+              'Then, out of the dark, your mother\'s voice, close and frightened: "Sweetheart? I can\'t see you. Say something. Say his name so I can find you."',
+              'Before you can stop yourself, you call out: "Eli?"',
+              'It\'s the last word you say. Your mouth keeps moving. Nothing comes out.',
+              'Below you in the church, someone says "Eli?" in your voice. You didn\'t lose it. You gave it away.',
+            ], () => this.stingEnd());
           });
         });
       });

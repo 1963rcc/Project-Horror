@@ -1,5 +1,5 @@
-import { TILE } from '../config.js?v=20261129210313';
-import { Sound } from '../audio/Sound.js?v=20261129210313';
+import { TILE } from '../config.js?v=20261129215944';
+import { Sound } from '../audio/Sound.js?v=20261129215944';
 
 // The Listener. It can't see. It wanders between patrol points, and when
 // it hears a noise loud enough to reach it, it walks to where the noise
@@ -55,16 +55,15 @@ export class Listener {
   }
 
   // A noise at (x, y) that carries `radius` pixels.
-  hear(x, y, radius) {
+  // grace: seconds it freezes first, turning its head (used for big
+  // scripted noises so you have time to react; never for your steps).
+  hear(x, y, radius, grace = 0) {
     if (!this.active || this.deaf > 0) return false;
     if (Math.hypot(this.x - x, this.y - y) > radius) return false;
     this.state = 'hunt';
     this.goTo(x, y);
     this.linger = 1.6;
-    // A big scripted noise (a slam, the well chain): it freezes for a
-    // moment first, turning its head, so you have time to react.
-    if (radius >= 300) this.wait = Math.max(this.wait, 3.5);
-    else if (radius >= 200) this.wait = Math.max(this.wait, 1.5);
+    if (grace) this.wait = Math.max(this.wait, grace);
     return true;
   }
 

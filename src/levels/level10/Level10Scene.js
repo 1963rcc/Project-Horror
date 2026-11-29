@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129210313';
-import { LEVEL1_MAP } from '../level1/map.js?v=20261129210313';
-import { Sound } from '../../audio/Sound.js?v=20261129210313';
-import { TILE } from '../../config.js?v=20261129210313';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129215944';
+import { LEVEL1_MAP } from '../level1/map.js?v=20261129215944';
+import { Sound } from '../../audio/Sound.js?v=20261129215944';
+import { TILE } from '../../config.js?v=20261129215944';
 
 // Episode 10: "The Song"
 //
@@ -65,6 +65,9 @@ export class Level10Scene extends LevelScene {
     this.eli = this.addFollower();
     this.enableKnock();
     this.addStones(3);
+    // Carried from the school (Episode 6).
+    this.items.add('sheetMusic');
+    this.refreshInventory('sheetMusic', 'Thomas\'s song', true);
     this.placeProps();
 
     // It waits in the foyer, by the door it shut behind you in Episode 1.
@@ -95,7 +98,8 @@ export class Level10Scene extends LevelScene {
       this.say([
         'You crawl out of the wall into the nursery with Thomas\'s hand in yours. He\'s light as paper.',
         'He sits on the floor by the crib and holds the music box in his lap. He looks at you, and taps his own mouth, and shakes his head.',
-        'He can\'t sing it alone. You can\'t sing at all. The only voice that can finish the song is the one it stole from you.',
+        'He can laugh now. But he only remembers the first few notes, and you can\'t sing at all. The only voice that can sing it is the one it took from you.',
+        'You unfold the sheet music from the school and lay it on the floor in front of him. He traces the notes with one finger, and nods.',
         'Downstairs, in the foyer, it\'s waiting. It wants your voice. So let it come and use it.',
         'For the first time in your life: make noise. Run. Knock on the walls. Throw things. Lead it up here. Just don\'t let it catch you.',
       ], () => {
@@ -166,7 +170,7 @@ export class Level10Scene extends LevelScene {
       this.time.addEvent({ delay: 400, repeat: 18, callback: () => this.notes() });
       this.wait(4500, () => {
         this.say([
-          'Your voice fills the room. Every word of the lullaby. Every word it ever stole, singing.',
+          'Your voice fills the room. Every word of the lullaby, in the voice you gave away, following the notes on the page.',
           'And as it sings, it shrinks. Thinner. Smaller. Pulled toward the music box like smoke toward an open window.',
           'Thomas holds the box up to meet it. The last note. The lid closes. Click.',
         ], () => {
@@ -175,9 +179,9 @@ export class Level10Scene extends LevelScene {
           this.wait(1800, () => {
             this.shake(400, 0.01);
             this.say([
-              'Silence. Real silence. Not the kind you keep. The kind that\'s just... over.',
+              'Silence. Not the kind you keep. The kind that\'s just... over.',
               'Thomas looks at you and smiles, and he isn\'t there anymore. The music box sits on the floor where he was.',
-              'Beside you, Eli takes a breath. "...Is it over?" His voice. His real voice. He starts to cry.',
+              'Beside you, Eli takes a breath. "...Together," he says. His voice. His real voice. He starts to cry.',
               'Far away, across town, a woman with white hair laughs out loud, for the first time in forty years.',
               'You open your mouth to answer Eli.',
               'Nothing comes out.',
@@ -196,7 +200,7 @@ export class Level10Scene extends LevelScene {
       this.say([
         'Weeks later.',
         'The town is loud again. Car radios. Barking dogs. Your mother singing in the kitchen. Eli won\'t stop talking.',
-        'You still can\'t say a word. The doctors say there\'s nothing wrong with you.',
+        'You still can\'t say a word. The doctors say there\'s nothing wrong with you. Mom looks at you properly again; she doesn\'t remember the night she couldn\'t.',
         'This morning, an envelope was pushed under your door.',
         'You know the handwriting. It\'s yours.',
         '"I\'m still in there. Come alone. Keep quiet."',
