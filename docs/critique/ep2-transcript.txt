@@ -1,0 +1,426 @@
+EPISODE 2 PLAYTHROUGH
+Summary: {"completed":true,"catches":1,"objective":"Hide. Then listen to Margaret's tape.","stuck":1,"teleported":1,"tapMissed":2,"missing":["Coal heap (hide)"],"errors":[],"minutes":4.7}
+
+[2.0s] TEXT (event):
+    The thing in the corner turns its head. Pale eyes, wet from crying.
+    It's Eli. Really Eli.
+    He opens his mouth. Nothing comes out. Not a word. Not a breath.
+    Out in the hallway, Eli's voice laughs. Eli's laugh. Coming closer.
+    The floorboards crack under your feet...
+[6.9s] sound: flicker
+[9.9s] [screenshot 01-intro.png: intro]
+[11.4s] sound: slam
+[12.1s] [screenshot 02-intro.png: intro]
+[12.2s] sound: flicker
+[12.2s] TEXT (event):
+    Cold stone. Coal dust. You're in the cellar, and so is Eli.
+    He picks up a nail and scratches into the floor: IT HAS MY VOICE. IT CAN'T SEE. IT HEARS EVERYTHING.
+    (Drag gently to creep. The meter at the bottom left shows how loud you are. Walking fast is loud.)
+[14.0s] [screenshot 03-intro.png: intro]
+[14.2s] sound: flicker
+[16.0s] [screenshot 04-start.png: start]
+[16.0s] INTRO-DONE {}
+[16.9s] [screenshot 05-event.png: event]
+[19.5s] sound: flicker
+[19.6s] [screenshot 06-event.png: event]
+[20.3s] GOAL: Find a way out of the cellar.
+[22.5s] [screenshot 07-event.png: event]
+[23.6s] sound: flicker
+[28.0s] TEXT (after inspecting):
+    Chunks of brick from the collapse. You pocket three.
+    (Tap the floor away from you to throw one. The clatter will draw it there instead of to you.)
+[30.6s] sound: flicker
+[31.9s] INSPECT {"name":"Loose stones","tapWorked":true}
+[32.6s] [screenshot 08-inspect-Loose-stones.png: inspect-Loose stones]
+[34.6s] sound: distantStep
+[34.9s] sound: distantStep
+[35.0s] [screenshot 09-inspect-Loose-stones.png: inspect-Loose stones]
+[35.3s] sound: distantStep
+[35.8s] sound: flicker
+[36.1s] TEXT (after inspecting):
+    High above, a ragged hole in the ceiling. The nursery floor.
+    Too high to climb. Something up there is very quiet now.
+[36.4s] sound: distantStep
+[36.8s] sound: distantStep
+[37.1s] sound: distantStep
+[37.5s] sound: distantStep
+[37.9s] sound: distantStep
+[38.3s] sound: distantStep
+[38.6s] sound: distantStep
+[40.1s] INSPECT {"name":"Hole in the ceiling","tapWorked":true}
+[42.6s] [screenshot 10-inspect-Hole-in-the-ceiling.png: inspect-Hole in the ceiling]
+[43.3s] sound: distantStep
+[43.7s] sound: distantStep
+[44.1s] sound: distantStep
+[44.4s] sound: distantStep
+[44.6s] sound: flicker
+[44.8s] sound: distantStep
+[45.1s] sound: distantStep
+[45.5s] sound: distantStep
+[45.9s] sound: distantStep
+[46.2s] sound: distantStep
+[46.6s] sound: distantStep
+[49.7s] sound: flicker
+[53.5s] sound: locked
+[53.5s] TEXT (after inspecting):
+    Stone stairs up to a hatch. It won't budge.
+    It's bolted from the other side. Something heavy has been dragged on top of it.
+[53.5s] GOAL: Find another way out. Margaret Hale was trapped down here once.
+[55.5s] sound: flicker
+[57.5s] INSPECT {"name":"Stairs up","tapWorked":true}
+[57.8s] [screenshot 11-inspect-Stairs-up.png: inspect-Stairs up]
+[60.1s] [screenshot 12-inspect-Stairs-up.png: inspect-Stairs up]
+[60.5s] sound: flicker
+[65.4s] sound: flicker
+[70.7s] sound: flicker
+[74.9s] sound: flicker
+[81.5s] sound: distantStep
+[81.9s] sound: distantStep
+[82.3s] sound: distantStep
+[82.6s] sound: distantStep
+[83.0s] sound: distantStep
+[83.2s] sound: clatter
+[83.2s] sound: clatter
+[83.2s] sound: flicker
+[83.2s] TEXT (event):
+    A bottle slips from the rack and shatters. Somewhere, footsteps turn toward you.
+[83.4s] sound: flicker
+[84.6s] sound: distantStep
+[84.8s] sound: distantStep
+[85.0s] sound: distantStep
+[85.3s] sound: distantStep
+[85.5s] sound: distantStep
+[85.8s] sound: distantStep
+[86.0s] sound: distantStep
+[86.2s] sound: distantStep
+[86.4s] sound: distantStep
+[86.5s] sound: breath
+[86.5s] TEXT (event):
+    Something tall is standing in the dark, head tilted. Listening.
+    Don't run. Don't make a sound.
+[86.7s] sound: distantStep
+[86.9s] sound: distantStep
+[87.1s] sound: distantStep
+[87.4s] sound: distantStep
+[87.6s] sound: distantStep
+[87.7s] sound: flicker
+[87.9s] sound: distantStep
+[88.1s] [screenshot 13-event.png: event]
+[88.1s] sound: distantStep
+[88.3s] sound: distantStep
+[89.3s] sound: distantStep
+[89.6s] sound: distantStep
+[90.0s] sound: distantStep
+[90.4s] sound: distantStep
+[90.7s] sound: distantStep
+[91.2s] sound: distantStep
+[91.3s] [screenshot 14-event.png: event]
+[91.6s] sound: distantStep
+[91.9s] sound: distantStep
+[92.4s] sound: distantStep
+[92.5s] sound: flicker
+[92.8s] sound: distantStep
+[93.2s] [screenshot 15-event.png: event]
+[93.2s] sound: distantStep
+[93.6s] sound: distantStep
+[94.0s] sound: distantStep
+[94.3s] sound: distantStep
+[94.7s] sound: distantStep
+[95.1s] sound: distantStep
+[95.3s] sound: clatter
+[95.5s] sound: distantStep
+[95.6s] TEXT (event):
+    Dusty bottles. Every one has been wrapped in a sock.
+[95.8s] sound: distantStep
+[98.0s] sound: flicker
+[98.1s] sound: distantStep
+[99.0s] INSPECT {"name":"Wine rack","tapWorked":false}
+[99.1s] TAP-MISSED {"name":"Wine rack"}
+[105.3s] sound: flicker
+[107.0s] sound: distantStep
+[107.4s] sound: distantStep
+[107.8s] sound: distantStep
+[108.1s] sound: distantStep
+[108.5s] sound: distantStep
+[108.9s] sound: distantStep
+[109.3s] sound: distantStep
+[109.6s] sound: distantStep
+[110.0s] sound: distantStep
+[110.4s] sound: distantStep
+[110.7s] sound: distantStep
+[111.1s] sound: distantStep
+[111.5s] sound: distantStep
+[111.8s] sound: distantStep
+[112.3s] sound: flicker
+[112.9s] sound: distantStep
+[113.3s] sound: distantStep
+[113.7s] sound: distantStep
+[114.0s] sound: distantStep
+[114.4s] sound: distantStep
+[114.8s] sound: distantStep
+[115.1s] sound: distantStep
+[115.5s] sound: distantStep
+[115.9s] sound: distantStep
+[116.3s] sound: distantStep
+[116.7s] sound: distantStep
+[117.1s] sound: distantStep
+[117.4s] sound: distantStep
+[117.8s] sound: distantStep
+[117.9s] sound: whisper
+[118.2s] sound: distantStep
+[119.2s] sound: distantStep
+[119.6s] sound: distantStep
+[119.9s] sound: distantStep
+[120.2s] sound: flicker
+[120.3s] sound: distantStep
+[120.7s] sound: distantStep
+[121.1s] sound: distantStep
+[121.4s] sound: distantStep
+[121.7s] sound: distantStep
+[122.1s] sound: distantStep
+[122.5s] sound: clatter
+[122.8s] TEXT (event):
+    Thirty-one tally marks. Under them, a child's neat writing, scratched with a nail:
+    "Day 9. It can't see me. It only hears. I count my steps. I don't cry out loud anymore."
+    "Day 20. It sings at night. Thomas's song. It's getting better at it."
+    "Day 31. The coal chute. I'll need something to lever it with. Tomorrow."
+    There is no Day 32.
+[126.2s] INSPECT {"name":"Scratched notes","tapWorked":false}
+[126.2s] TAP-MISSED {"name":"Scratched notes"}
+[127.7s] [screenshot 16-inspect-Scratched-notes.png: inspect-Scratched notes]
+[128.5s] sound: flicker
+[132.5s] [screenshot 17-inspect-Scratched-notes.png: inspect-Scratched notes]
+[133.5s] sound: flicker
+[133.7s] GOAL: Find the coal chute.
+[135.1s] [screenshot 18-inspect-Scratched-notes.png: inspect-Scratched notes]
+[135.6s] TEXT (after inspecting):
+    A hand-cranked reel-to-reel tape recorder. A label in pencil: DO NOT PLAY. M.
+    Eli puts his hand over the crank and shakes his head. Not while it can hear us. Not yet.
+[135.6s] sound: distantStep
+[136.0s] sound: distantStep
+[136.3s] sound: distantStep
+[136.7s] sound: distantStep
+[137.1s] sound: distantStep
+[139.0s] sound: flicker
+[139.5s] INSPECT {"name":"Tape recorder","tapWorked":true}
+[140.4s] [screenshot 19-inspect-Tape-recorder.png: inspect-Tape recorder]
+[144.5s] sound: flicker
+[146.6s] sound: distantStep
+[147.1s] sound: distantStep
+[147.4s] sound: distantStep
+[147.8s] sound: distantStep
+[148.1s] sound: distantStep
+[148.5s] sound: distantStep
+[148.9s] sound: distantStep
+[149.3s] sound: distantStep
+[149.7s] sound: flicker
+[149.7s] sound: distantStep
+[150.1s] sound: distantStep
+[150.4s] sound: distantStep
+[150.8s] sound: distantStep
+[151.2s] sound: distantStep
+[151.6s] sound: distantStep
+[152.0s] sound: distantStep
+[152.3s] sound: distantStep
+[152.7s] sound: distantStep
+[157.8s] sound: flicker
+[163.4s] TEXT (after inspecting):
+    A coal chute. Its iron door is rusted shut.
+    Moonlight leaks through the cracks. You'd need something to pry it with.
+[163.4s] GOAL: Find something to pry the chute open.
+[166.1s] sound: flicker
+[167.3s] INSPECT {"name":"Coal chute","tapWorked":true}
+[169.6s] sound: distantStep
+[169.9s] [screenshot 20-inspect-Coal-chute.png: inspect-Coal chute]
+[170.0s] sound: distantStep
+[170.3s] sound: flicker
+[170.3s] sound: distantStep
+[170.7s] sound: distantStep
+[171.1s] sound: distantStep
+[171.5s] sound: distantStep
+[171.8s] sound: distantStep
+[172.2s] sound: distantStep
+[172.6s] sound: distantStep
+[173.0s] sound: distantStep
+[173.4s] sound: distantStep
+[173.7s] sound: distantStep
+[174.2s] sound: distantStep
+[174.5s] sound: distantStep
+[174.9s] sound: distantStep
+[175.3s] sound: distantStep
+[175.6s] sound: distantStep
+[176.0s] sound: distantStep
+[176.4s] sound: distantStep
+[176.7s] sound: distantStep
+[177.1s] sound: distantStep
+[177.4s] sound: distantStep
+[177.5s] sound: flicker
+[177.8s] sound: distantStep
+[178.7s] TEXT (after inspecting):
+    The old boiler. Cold for decades.
+    Long scratches run down its side, as if something was testing how it sounds.
+[179.0s] sound: distantStep
+[179.4s] sound: distantStep
+[179.8s] sound: distantStep
+[180.2s] sound: distantStep
+[180.5s] sound: distantStep
+[180.9s] sound: distantStep
+[181.3s] sound: distantStep
+[181.7s] sound: distantStep
+[182.1s] sound: distantStep
+[182.5s] sound: distantStep
+[182.6s] INSPECT {"name":"Boiler","tapWorked":true}
+[182.8s] sound: distantStep
+[184.4s] sound: distantStep
+[184.7s] sound: distantStep
+[184.8s] [screenshot 21-inspect-Boiler.png: inspect-Boiler]
+[185.1s] sound: distantStep
+[185.4s] sound: flicker
+[185.5s] sound: distantStep
+[185.9s] sound: distantStep
+[186.2s] sound: distantStep
+[186.6s] sound: distantStep
+[187.0s] sound: distantStep
+[187.4s] sound: distantStep
+[187.8s] sound: distantStep
+[188.2s] sound: distantStep
+[188.5s] sound: distantStep
+[188.9s] sound: distantStep
+[189.4s] sound: distantStep
+[189.7s] sound: distantStep
+[193.0s] sound: flicker
+[195.6s] sound: pickup
+[195.6s] TEXT (after inspecting):
+    A crowbar, heavy and cold. Wrapped in a rag so it wouldn't clank.
+[197.8s] GOAL: Pry open the coal chute.
+[198.0s] sound: flicker
+[199.5s] INSPECT {"name":"Workbench","tapWorked":true}
+[202.8s] sound: flicker
+[204.5s] sound: distantStep
+[204.8s] sound: distantStep
+[205.2s] sound: distantStep
+[205.5s] sound: distantStep
+[205.9s] sound: distantStep
+[206.3s] sound: distantStep
+[207.7s] sound: flicker
+[209.7s] sound: distantStep
+[210.1s] sound: distantStep
+[210.5s] sound: distantStep
+[210.8s] sound: distantStep
+[211.2s] sound: distantStep
+[211.5s] sound: distantStep
+[212.0s] sound: distantStep
+[212.4s] sound: distantStep
+[212.7s] sound: distantStep
+[213.1s] sound: distantStep
+[213.5s] sound: distantStep
+[213.9s] sound: distantStep
+[214.2s] sound: distantStep
+[214.6s] sound: distantStep
+[214.7s] CAUGHT {}
+[214.7s] sound: caught
+[215.4s] sound: distantStep
+[215.7s] sound: flicker
+[215.7s] TEXT (event):
+    It heard you.
+    You're back where you last felt safe. Move slower. Stay quiet.
+[219.8s] [screenshot 22-event.png: event]
+[220.7s] TEXT (after inspecting):
+    You wedge the crowbar in and pull, slow, slow...
+[221.8s] sound: flicker
+[222.4s] sound: creak
+[222.4s] sound: slam
+[223.1s] TEXT (event):
+    The door screams open. The whole cellar heard that.
+    Footsteps. Fast. Coming this way. Hide.
+[223.1s] STUCK {"at":[28,21]}
+[223.2s] TELEPORTED {"name":"Coal chute"}
+[224.6s] INSPECT {"name":"Coal chute","tapWorked":true}
+[225.9s] sound: flicker
+[226.4s] MISSING {"name":"Coal heap (hide)"}
+[226.5s] GOAL: Hide. Then listen to Margaret's tape.
+[226.7s] sound: distantStep
+[226.9s] sound: distantStep
+[227.1s] sound: distantStep
+[227.4s] sound: distantStep
+[227.7s] sound: distantStep
+[227.7s] [screenshot 23-event.png: event]
+[227.9s] sound: distantStep
+[228.1s] sound: distantStep
+[228.3s] sound: distantStep
+[228.6s] sound: distantStep
+[228.8s] sound: distantStep
+[229.0s] sound: distantStep
+[229.3s] sound: distantStep
+[229.5s] TEXT (event):
+    Eli tugs your sleeve and writes in the coal dust: HER TAPE. WE HAVE TO KNOW.
+[229.5s] sound: distantStep
+[231.6s] sound: distantStep
+[232.2s] sound: distantStep
+[232.5s] sound: distantStep
+[232.9s] sound: distantStep
+[233.3s] sound: distantStep
+[233.6s] sound: distantStep
+[234.0s] sound: distantStep
+[234.2s] sound: flicker
+[234.4s] sound: distantStep
+[234.7s] sound: distantStep
+[235.1s] sound: distantStep
+[235.6s] sound: distantStep
+[236.0s] sound: distantStep
+[236.3s] sound: distantStep
+[236.7s] sound: distantStep
+[237.1s] sound: distantStep
+[237.6s] sound: distantStep
+[238.0s] sound: distantStep
+[238.3s] sound: distantStep
+[238.7s] sound: distantStep
+[239.5s] sound: distantStep
+[239.8s] sound: distantStep
+[240.2s] sound: flicker
+[240.3s] sound: distantStep
+[240.6s] sound: distantStep
+[241.0s] sound: distantStep
+[241.4s] sound: distantStep
+[241.7s] sound: distantStep
+[242.1s] sound: distantStep
+[242.6s] sound: distantStep
+[243.0s] sound: distantStep
+[243.4s] sound: distantStep
+[243.8s] sound: distantStep
+[244.1s] sound: distantStep
+[244.5s] sound: distantStep
+[244.8s] sound: distantStep
+[246.3s] sound: distantStep
+[246.7s] sound: distantStep
+[247.1s] sound: distantStep
+[247.5s] sound: distantStep
+[247.9s] sound: distantStep
+[248.3s] sound: distantStep
+[248.6s] sound: distantStep
+[248.8s] sound: flicker
+[249.0s] sound: distantStep
+[249.4s] sound: distantStep
+[249.7s] sound: distantStep
+[252.1s] TEXT (after inspecting):
+    You crank the recorder. The reels turn. Hiss.
+    Margaret, whispering: "Day thirty. I'm recording it. It practises at night."
+    A man's voice. A woman's. A little boy laughing. All of them flat and careful, like someone reading.
+    Then Eli's voice: "Dare you to go in. I dare you."
+    Beside you, Eli has gone completely still.
+    Then one more voice. You know it better than any of them.
+[254.9s] sound: flicker
+[256.0s] INSPECT {"name":"Tape recorder","tapWorked":true}
+[256.7s] [screenshot 24-inspect-Tape-recorder.png: inspect-Tape recorder]
+[259.0s] [screenshot 25-inspect-Tape-recorder.png: inspect-Tape recorder]
+[259.8s] sound: flicker
+[263.8s] [screenshot 26-inspect-Tape-recorder.png: inspect-Tape recorder]
+[264.6s] sound: heartbeat
+[264.6s] sound: heartbeat
+[265.6s] TEXT (event):
+    Your voice: "Eli? Eli, it's me. We're getting out of here."
+    You've never been down here before. That tape is forty years old.
+[267.5s] sound: flicker
+[269.4s] sound: sting
+[271.9s] [screenshot 27-after-plan.png: after-plan]
+[280.6s] [screenshot 28-final.png: final]

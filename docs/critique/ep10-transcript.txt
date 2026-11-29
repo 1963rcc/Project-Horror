@@ -1,0 +1,211 @@
+EPISODE 10 PLAYTHROUGH
+Summary: {"completed":false,"catches":6,"objective":"Lead it to the nursery. Make noise. Don't get caught.","stuck":7,"teleported":0,"tapMissed":0,"missing":[],"errors":[],"minutes":5.3}
+
+[2.1s] TEXT (event):
+    You crawl out of the wall into the nursery with Thomas's hand in yours. He's light as paper.
+    He sits on the floor by the crib and holds the music box in his lap. He looks at you, and taps his own mouth, and shakes his head.
+    He can't sing it alone. You can't sing at all. The only voice that can finish the song is the one it stole from you.
+    Downstairs, in the foyer, it's waiting. It wants your voice. So let it come and use it.
+    For the first time in your life: make noise. Run. Knock on the walls. Throw things. Lead it up here. Just don't let it catch you.
+[7.1s] [screenshot 01-intro.png: intro]
+[7.8s] sound: flicker
+[10.9s] [screenshot 02-intro.png: intro]
+[12.4s] sound: flicker
+[14.5s] [screenshot 03-intro.png: intro]
+[17.6s] [screenshot 04-intro.png: intro]
+[18.1s] sound: flicker
+[19.1s] GOAL: Lead it to the nursery. Make noise. Don't get caught.
+[21.0s] [screenshot 05-intro.png: intro]
+[23.0s] sound: flicker
+[23.8s] [screenshot 06-start.png: start]
+[23.8s] INTRO-DONE {}
+[23.8s] TEXT (after inspecting):
+    Thomas holds the music box tight. He points down the hall, toward the stairs, toward the foyer.
+    Then he puts his hands over his ears and smiles at you.
+[27.8s] INSPECT {"name":"Thomas","tapWorked":true}
+[31.1s] sound: flicker
+[35.3s] sound: distantStep
+[35.7s] sound: distantStep
+[36.1s] sound: distantStep
+[36.4s] sound: distantStep
+[36.6s] sound: distantStep
+[36.8s] sound: distantStep
+[37.1s] sound: distantStep
+[37.3s] sound: distantStep
+[37.5s] CAUGHT {}
+[37.5s] sound: caught
+[37.6s] sound: distantStep
+[38.4s] sound: flicker
+[38.4s] TEXT (event):
+    It heard you.
+    You're back where you last felt safe. Move slower. Stay quiet.
+[38.6s] sound: flicker
+[42.5s] [screenshot 07-event.png: event]
+[44.3s] [screenshot 08-event.png: event]
+[45.8s] STUCK {"at":[18,5]}
+[46.1s] [screenshot 09-lure-0-foyer.png: lure-0-foyer]
+[46.3s] sound: flicker
+[47.1s] sound: distantStep
+[47.4s] sound: distantStep
+[47.6s] sound: distantStep
+[47.9s] sound: distantStep
+[48.2s] sound: distantStep
+[48.4s] sound: distantStep
+[48.7s] sound: distantStep
+[48.9s] sound: distantStep
+[49.2s] sound: distantStep
+[49.4s] sound: distantStep
+[49.6s] sound: distantStep
+[55.0s] sound: flicker
+[60.7s] sound: flicker
+[68.8s] sound: flicker
+[75.4s] sound: flicker
+[75.9s] sound: distantStep
+[76.3s] sound: distantStep
+[76.5s] sound: distantStep
+[76.7s] sound: distantStep
+[76.9s] sound: distantStep
+[77.1s] sound: distantStep
+[77.3s] sound: distantStep
+[77.6s] CAUGHT {}
+[77.6s] sound: caught
+[78.5s] sound: flicker
+[78.5s] TEXT (event):
+    It heard you.
+    You're back where you last felt safe. Move slower. Stay quiet.
+[80.2s] sound: flicker
+[82.5s] [screenshot 10-event.png: event]
+[84.0s] [screenshot 11-event.png: event]
+[85.3s] STUCK {"at":[18,5]}
+[85.4s] [screenshot 12-lure-1-foyer.png: lure-1-foyer]
+[86.4s] sound: distantStep
+[86.8s] sound: distantStep
+[87.0s] sound: distantStep
+[87.2s] sound: distantStep
+[87.4s] sound: distantStep
+[87.6s] sound: distantStep
+[88.2s] sound: flicker
+[93.9s] sound: flicker
+[101.6s] sound: flicker
+[110.4s] sound: flicker
+[113.7s] sound: distantStep
+[114.1s] sound: distantStep
+[114.3s] sound: distantStep
+[114.5s] sound: distantStep
+[114.7s] CAUGHT {}
+[114.7s] sound: caught
+[114.7s] sound: distantStep
+[115.6s] sound: flicker
+[115.6s] TEXT (event):
+    It heard you.
+    You're back where you last felt safe. Move slower. Stay quiet.
+[116.2s] sound: flicker
+[119.5s] [screenshot 13-event.png: event]
+[120.4s] sound: flicker
+[123.2s] STUCK {"at":[18,9]}
+[123.4s] sound: distantStep
+[123.4s] [screenshot 14-lure-2-foyer.png: lure-2-foyer]
+[123.8s] sound: distantStep
+[124.0s] sound: distantStep
+[124.3s] sound: distantStep
+[126.8s] sound: distantStep
+[127.4s] sound: flicker
+[132.9s] sound: flicker
+[137.0s] sound: flicker
+[138.6s] STUCK {"at":[17,4]}
+[144.4s] sound: flicker
+[149.6s] sound: flicker
+[154.7s] sound: flicker
+[156.4s] sound: distantStep
+[156.7s] sound: distantStep
+[157.0s] sound: distantStep
+[157.2s] sound: distantStep
+[157.4s] sound: distantStep
+[157.7s] sound: distantStep
+[157.9s] sound: distantStep
+[158.1s] sound: distantStep
+[158.4s] sound: distantStep
+[158.6s] sound: distantStep
+[158.8s] sound: distantStep
+[159.0s] sound: distantStep
+[159.3s] sound: distantStep
+[159.5s] sound: distantStep
+[159.7s] sound: distantStep
+[159.7s] CAUGHT {}
+[159.7s] sound: caught
+[160.6s] sound: flicker
+[160.6s] TEXT (event):
+    It heard you.
+    You're back where you last felt safe. Move slower. Stay quiet.
+[163.0s] sound: flicker
+[167.0s] STUCK {"at":[18,5]}
+[167.2s] [screenshot 15-lure-3-foyer.png: lure-3-foyer]
+[168.3s] sound: distantStep
+[168.6s] sound: distantStep
+[169.7s] sound: flicker
+[176.9s] sound: flicker
+[183.2s] sound: flicker
+[189.4s] sound: flicker
+[194.0s] sound: distantStep
+[194.4s] sound: distantStep
+[194.6s] sound: distantStep
+[194.8s] sound: distantStep
+[195.1s] sound: distantStep
+[195.1s] CAUGHT {}
+[195.1s] sound: caught
+[195.3s] sound: distantStep
+[196.0s] sound: flicker
+[196.0s] TEXT (event):
+    It heard you.
+    You're back where you last felt safe. Move slower. Stay quiet.
+[196.1s] sound: flicker
+[200.2s] sound: flicker
+[201.3s] [screenshot 16-event.png: event]
+[203.6s] STUCK {"at":[18,9]}
+[203.7s] sound: distantStep
+[203.8s] [screenshot 17-lure-4-foyer.png: lure-4-foyer]
+[204.0s] sound: distantStep
+[204.2s] sound: distantStep
+[204.4s] sound: distantStep
+[204.7s] sound: distantStep
+[204.9s] sound: distantStep
+[205.1s] sound: distantStep
+[205.3s] sound: distantStep
+[205.6s] sound: distantStep
+[205.8s] sound: distantStep
+[206.0s] sound: distantStep
+[208.6s] sound: flicker
+[215.7s] sound: flicker
+[220.3s] sound: flicker
+[224.8s] sound: flicker
+[231.5s] sound: flicker
+[233.2s] sound: distantStep
+[233.6s] sound: distantStep
+[233.8s] sound: distantStep
+[234.0s] sound: distantStep
+[234.3s] sound: distantStep
+[234.4s] CAUGHT {}
+[234.4s] sound: caught
+[235.3s] sound: flicker
+[235.3s] TEXT (event):
+    It heard you.
+    You're back where you last felt safe. Move slower. Stay quiet.
+[239.2s] [screenshot 18-event.png: event]
+[239.4s] sound: flicker
+[242.7s] STUCK {"at":[18,8]}
+[243.0s] [screenshot 19-lure-5-foyer.png: lure-5-foyer]
+[243.3s] sound: distantStep
+[243.5s] sound: distantStep
+[243.7s] sound: distantStep
+[243.9s] sound: flicker
+[249.8s] sound: flicker
+[257.6s] sound: flicker
+[263.9s] sound: flicker
+[270.8s] sound: flicker
+[278.3s] sound: flicker
+[283.8s] sound: flicker
+[291.5s] sound: flicker
+[299.0s] sound: flicker
+[306.4s] sound: flicker
+[310.9s] sound: flicker
+[316.8s] [screenshot 20-final.png: final]

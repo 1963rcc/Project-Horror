@@ -1,0 +1,353 @@
+EPISODE 6 PLAYTHROUGH
+Summary: {"completed":true,"catches":1,"objective":"Look inside the piano bench.","stuck":2,"teleported":2,"tapMissed":2,"missing":[],"errors":[],"minutes":3.1}
+
+[1.8s] sound: pickup
+[4.7s] sound: flicker
+[8.3s] sound: pickup
+[8.3s] TEXT (event):
+    Your school. You've walked these corridors a thousand times. Never like this.
+    The halls are full of people. Teachers. Neighbours. Standing completely still, facing nowhere, mouths slightly open.
+    Eli writes on your palm: D-O-N-T. T-O-U-C-H. T-H-E-M.
+[9.5s] sound: flicker
+[11.0s] [screenshot 01-letter.png: letter]
+[15.8s] GOAL: Find the sheet music in the music room.
+[15.9s] sound: flicker
+[18.2s] [screenshot 02-intro.png: intro]
+[20.1s] sound: distantStep
+[20.4s] [screenshot 03-start.png: start]
+[20.4s] INTRO-DONE {}
+[20.5s] sound: distantStep
+[20.7s] TEXT (event):
+    Trophies, and a photo of the 1985 school choir. One boy in the front row has his hand over his mouth.
+[20.7s] sound: flicker
+[20.9s] sound: distantStep
+[21.3s] sound: distantStep
+[21.7s] sound: distantStep
+[22.0s] sound: distantStep
+[22.4s] sound: distantStep
+[22.7s] sound: distantStep
+[23.1s] sound: distantStep
+[23.5s] sound: distantStep
+[23.9s] sound: distantStep
+[24.0s] INSPECT {"name":"Trophy case","tapWorked":false}
+[24.0s] TAP-MISSED {"name":"Trophy case"}
+[25.7s] [screenshot 04-inspect-Trophy-case.png: inspect-Trophy case]
+[27.9s] sound: flicker
+[28.5s] TEXT (after inspecting):
+    Someone has written on every locker door, in marker: SHHH.
+[30.9s] sound: distantStep
+[31.3s] sound: distantStep
+[31.6s] sound: distantStep
+[32.0s] sound: distantStep
+[32.4s] INSPECT {"name":"Lockers","tapWorked":true}
+[32.4s] sound: distantStep
+[32.8s] sound: distantStep
+[33.1s] sound: distantStep
+[33.1s] [screenshot 05-inspect-Lockers.png: inspect-Lockers]
+[33.5s] sound: distantStep
+[33.7s] sound: breath
+[33.7s] TEXT (event):
+    It walks between the sleepwalkers like a teacher between desks, bending down to listen to each one.
+[33.9s] sound: distantStep
+[34.0s] sound: flicker
+[34.3s] sound: distantStep
+[34.6s] sound: distantStep
+[35.0s] sound: distantStep
+[35.4s] sound: distantStep
+[35.8s] sound: distantStep
+[36.1s] sound: distantStep
+[36.6s] sound: distantStep
+[36.9s] sound: distantStep
+[37.3s] sound: distantStep
+[37.7s] sound: distantStep
+[38.1s] sound: distantStep
+[40.3s] sound: flicker
+[40.8s] sound: flicker
+[40.8s] sound: whisper
+[40.8s] sound: flicker
+[40.8s] TEXT (event):
+    The speakers in the ceiling crackle. A little boy laughs, once. Every sleepwalker turns its head toward the sound.
+[45.1s] sound: distantStep
+[45.5s] sound: distantStep
+[45.9s] sound: distantStep
+[46.3s] sound: distantStep
+[46.7s] sound: distantStep
+[47.0s] sound: distantStep
+[47.3s] sound: distantStep
+[47.8s] sound: distantStep
+[47.9s] sound: scream
+[47.9s] sound: flicker
+[47.9s] TEXT (event):
+    It screams, with someone else's voice.
+    Creep past them. Slowly.
+[48.1s] sound: distantStep
+[48.4s] sound: distantStep
+[48.6s] sound: distantStep
+[48.7s] sound: flicker
+[48.9s] sound: distantStep
+[49.2s] sound: distantStep
+[49.4s] sound: distantStep
+[49.7s] sound: distantStep
+[50.0s] sound: distantStep
+[51.0s] sound: distantStep
+[51.5s] sound: distantStep
+[51.8s] sound: distantStep
+[52.2s] sound: distantStep
+[52.3s] [screenshot 06-event.png: event]
+[52.5s] sound: distantStep
+[52.9s] sound: distantStep
+[53.3s] sound: distantStep
+[53.7s] sound: distantStep
+[53.8s] [screenshot 07-event.png: event]
+[54.1s] sound: distantStep
+[54.5s] sound: distantStep
+[55.0s] sound: distantStep
+[55.4s] sound: distantStep
+[55.9s] sound: distantStep
+[56.2s] sound: flicker
+[56.3s] sound: distantStep
+[56.7s] sound: distantStep
+[57.1s] sound: distantStep
+[57.6s] sound: distantStep
+[58.0s] sound: distantStep
+[58.4s] sound: distantStep
+[58.8s] sound: distantStep
+[59.2s] sound: distantStep
+[59.6s] sound: distantStep
+[60.1s] sound: distantStep
+[60.5s] sound: flicker
+[60.8s] TEXT (after inspecting):
+    Written on the board, a hundred times, in a child's writing: I WILL BE QUIET. I WILL BE QUIET.
+    You take four sticks of chalk from the tray. (Tap the floor away from you to throw one. The clatter draws it there.)
+[61.4s] sound: distantStep
+[61.8s] sound: distantStep
+[62.2s] sound: distantStep
+[62.5s] sound: distantStep
+[63.0s] sound: distantStep
+[63.3s] sound: distantStep
+[63.7s] sound: distantStep
+[64.1s] sound: distantStep
+[64.5s] sound: distantStep
+[64.8s] INSPECT {"name":"Chalkboard","tapWorked":true}
+[64.9s] sound: distantStep
+[65.3s] sound: distantStep
+[65.5s] sound: flicker
+[65.8s] sound: distantStep
+[66.2s] sound: distantStep
+[66.6s] sound: distantStep
+[69.2s] [screenshot 08-inspect-Chalkboard.png: inspect-Chalkboard]
+[73.3s] sound: flicker
+[75.4s] sound: locked
+[75.4s] TEXT (after inspecting):
+    The music room. Locked. A sign: KEY FROM THE OFFICE ONLY.
+    From inside, very faintly: someone picking out a few notes on the piano. Then nothing.
+[75.4s] GOAL: Get the music room key from the principal's office.
+[77.8s] STUCK {"at":[9,8]}
+[77.9s] TELEPORTED {"name":"Music room door"}
+[79.3s] INSPECT {"name":"Music room door","tapWorked":true}
+[80.2s] sound: flicker
+[82.1s] [screenshot 09-inspect-Music-room-door.png: inspect-Music room door]
+[82.3s] sound: scream
+[82.3s] sound: flicker
+[88.8s] sound: flicker
+[90.5s] sound: distantStep
+[90.9s] sound: distantStep
+[91.3s] sound: distantStep
+[91.8s] sound: distantStep
+[92.2s] sound: distantStep
+[92.6s] sound: distantStep
+[93.1s] sound: distantStep
+[93.4s] sound: distantStep
+[93.5s] sound: flicker
+[100.9s] TEXT (after inspecting):
+    Every book about the Hale house has been checked out. All by the same borrower: M. HALE.
+[101.5s] sound: flicker
+[104.7s] INSPECT {"name":"Bookshelf","tapWorked":true}
+[105.9s] [screenshot 10-inspect-Bookshelf.png: inspect-Bookshelf]
+[108.6s] sound: flicker
+[111.1s] sound: distantStep
+[111.5s] sound: distantStep
+[111.8s] sound: distantStep
+[112.2s] sound: distantStep
+[112.6s] sound: distantStep
+[112.9s] sound: distantStep
+[113.3s] sound: distantStep
+[113.7s] sound: distantStep
+[114.0s] sound: distantStep
+[114.4s] sound: distantStep
+[114.8s] sound: distantStep
+[115.2s] sound: distantStep
+[115.2s] sound: flicker
+[115.5s] sound: distantStep
+[115.9s] sound: distantStep
+[116.7s] sound: distantStep
+[117.0s] sound: distantStep
+[117.4s] sound: distantStep
+[117.5s] sound: pickup
+[117.5s] TEXT (after inspecting):
+    The principal is standing behind the desk, perfectly still, staring at the wall.
+    You ease the drawer open past her hip, a millimetre at a time. A key on a wooden tag: MUSIC.
+[117.8s] sound: distantStep
+[118.1s] sound: distantStep
+[118.5s] sound: distantStep
+[119.0s] sound: distantStep
+[119.4s] sound: distantStep
+[119.7s] sound: flicker
+[119.7s] sound: distantStep
+[120.2s] sound: distantStep
+[120.5s] sound: distantStep
+[121.4s] INSPECT {"name":"Principal's desk","tapWorked":true}
+[122.4s] [screenshot 11-inspect-Principal-s-desk.png: inspect-Principal's desk]
+[122.8s] GOAL: Unlock the music room.
+[124.0s] sound: scream
+[124.0s] sound: flicker
+[125.1s] sound: distantStep
+[125.3s] sound: distantStep
+[125.5s] sound: distantStep
+[125.7s] sound: distantStep
+[126.0s] sound: distantStep
+[126.0s] sound: flicker
+[126.2s] sound: distantStep
+[126.4s] sound: distantStep
+[126.6s] sound: distantStep
+[126.9s] sound: distantStep
+[127.1s] sound: distantStep
+[127.4s] sound: distantStep
+[127.7s] sound: distantStep
+[127.7s] CAUGHT {}
+[127.7s] sound: caught
+[128.7s] sound: flicker
+[128.7s] TEXT (event):
+    It heard you.
+    You're back where you last felt safe. Move slower. Stay quiet.
+[129.6s] sound: distantStep
+[130.1s] sound: distantStep
+[130.5s] sound: distantStep
+[130.8s] sound: distantStep
+[131.2s] sound: distantStep
+[131.6s] sound: distantStep
+[132.0s] sound: distantStep
+[132.4s] sound: distantStep
+[132.6s] sound: scream
+[132.6s] sound: flicker
+[132.7s] [screenshot 12-event.png: event]
+[132.8s] sound: distantStep
+[132.9s] sound: knock
+[132.9s] sound: knock
+[132.9s] sound: knock
+[132.9s] sound: knock
+[132.9s] sound: knock
+[132.9s] sound: knock
+[132.9s] sound: knock
+[132.9s] TEXT (event):
+    Somewhere in the dark gym, a basketball starts bouncing. Faster. Faster. Then it stops.
+[133.0s] sound: distantStep
+[133.3s] sound: distantStep
+[133.5s] sound: distantStep
+[133.7s] sound: flicker
+[133.8s] sound: distantStep
+[134.1s] sound: distantStep
+[134.3s] sound: distantStep
+[134.4s] TEXT (event):
+    The old scoreboard flickers. HOME 0. GUESTS 0. TIME: 00:00. It's counting down from nothing.
+[134.6s] sound: distantStep
+[134.7s] sound: distantStep
+[135.0s] sound: distantStep
+[135.3s] sound: distantStep
+[135.5s] sound: distantStep
+[135.7s] sound: distantStep
+[135.9s] sound: distantStep
+[136.1s] STUCK {"at":[25,10]}
+[136.2s] sound: distantStep
+[136.2s] TELEPORTED {"name":"Scoreboard"}
+[136.5s] sound: distantStep
+[136.7s] sound: distantStep
+[137.0s] sound: distantStep
+[137.7s] INSPECT {"name":"Scoreboard","tapWorked":false}
+[137.8s] TAP-MISSED {"name":"Scoreboard"}
+[138.1s] sound: distantStep
+[138.4s] sound: flicker
+[138.5s] sound: distantStep
+[138.9s] sound: distantStep
+[139.2s] sound: distantStep
+[139.6s] sound: distantStep
+[140.0s] sound: distantStep
+[140.4s] sound: distantStep
+[140.8s] sound: distantStep
+[140.8s] [screenshot 13-inspect-Scoreboard.png: inspect-Scoreboard]
+[141.2s] sound: distantStep
+[141.5s] sound: distantStep
+[142.0s] sound: distantStep
+[142.4s] sound: distantStep
+[142.8s] sound: distantStep
+[143.2s] sound: distantStep
+[143.5s] sound: distantStep
+[143.8s] sound: flicker
+[143.9s] sound: distantStep
+[144.3s] sound: distantStep
+[144.7s] sound: distantStep
+[145.0s] sound: distantStep
+[145.4s] sound: distantStep
+[145.8s] sound: distantStep
+[146.2s] sound: distantStep
+[146.6s] sound: distantStep
+[146.9s] sound: distantStep
+[147.3s] sound: distantStep
+[147.7s] sound: distantStep
+[148.0s] sound: distantStep
+[148.2s] sound: flicker
+[148.4s] sound: distantStep
+[148.8s] sound: distantStep
+[149.1s] sound: distantStep
+[149.6s] sound: distantStep
+[149.9s] sound: distantStep
+[150.3s] sound: distantStep
+[150.7s] sound: distantStep
+[151.0s] sound: distantStep
+[151.4s] sound: distantStep
+[151.8s] sound: distantStep
+[152.2s] sound: distantStep
+[152.9s] sound: flicker
+[153.3s] sound: distantStep
+[153.7s] sound: distantStep
+[154.1s] sound: distantStep
+[154.4s] sound: door
+[154.4s] TEXT (after inspecting):
+    The key turns. The room smells of old felt and dust.
+[154.5s] sound: distantStep
+[154.9s] sound: distantStep
+[155.3s] sound: distantStep
+[155.8s] sound: distantStep
+[156.1s] sound: distantStep
+[156.5s] sound: distantStep
+[156.6s] GOAL: Look inside the piano bench.
+[156.9s] sound: distantStep
+[157.3s] sound: distantStep
+[157.7s] sound: distantStep
+[158.1s] sound: distantStep
+[158.4s] INSPECT {"name":"Music room door","tapWorked":true}
+[158.5s] sound: distantStep
+[158.9s] sound: distantStep
+[159.1s] TEXT (after inspecting):
+    You lift the piano bench lid. Old sheet music, brown at the edges. On top: THOMAS'S SONG, in a mother's neat hand.
+    You take it. Something slides out from between the pages: a child's drawing, in crayon.
+    Three children holding hands. A girl in a dress: MARGARET. A small boy: THOMAS.
+    And a third child, taller than both of them. No face. Just a big round ear, drawn where the face should be.
+    Underneath, in a little boy's wobbly letters: MY FREND WHO LISENS.
+[159.1s] [screenshot 14-inspect-Music-room-door.png: inspect-Music room door]
+[160.8s] sound: flicker
+[163.0s] INSPECT {"name":"Piano","tapWorked":true}
+[164.3s] [screenshot 15-inspect-Piano.png: inspect-Piano]
+[167.1s] sound: flicker
+[169.8s] [screenshot 16-inspect-Piano.png: inspect-Piano]
+[171.7s] sound: flicker
+[172.7s] [screenshot 17-inspect-Piano.png: inspect-Piano]
+[173.0s] sound: pickup
+[173.0s] sound: breath
+[173.6s] TEXT (event):
+    Behind you, the piano plays one note. Then another. The first notes of Thomas's song.
+    Nobody is sitting at it.
+[175.4s] [screenshot 18-inspect-Piano.png: inspect-Piano]
+[177.2s] sound: sting
+[178.5s] [screenshot 19-after-plan.png: after-plan]
+[188.4s] [screenshot 20-final.png: final]

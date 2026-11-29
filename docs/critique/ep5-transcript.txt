@@ -1,0 +1,233 @@
+EPISODE 5 PLAYTHROUGH
+Summary: {"completed":true,"catches":2,"objective":"Talk to Margaret.","stuck":4,"teleported":4,"tapMissed":0,"missing":[],"errors":[],"minutes":3.3}
+
+[1.9s] TEXT (event):
+    You followed the Morse tapping to the edge of town, past the junkyard, to a shack wrapped in mattresses.
+    The woman who let you in is in her fifties, hair gone white. She locks the door behind you without a sound.
+[7.0s] [screenshot 01-intro.png: intro]
+[8.3s] GOAL: Talk to Margaret.
+[8.5s] sound: flicker
+[12.8s] [screenshot 02-start.png: start]
+[12.8s] INTRO-DONE {}
+[13.3s] TEXT (after inspecting):
+    Margaret looks at Eli for a long time. "It has his voice, doesn't it." Not a question.
+    "I've been running that radio for forty years. Static, on every frequency. Keeps it fed and stupid."
+    "But the generator's nearly dry, and if the static stops, it comes here. To the quietest place in town."
+    "There are fuel cans out in the junkyard and along the tracks. Bring them. Slowly. Then we'll talk properly."
+[14.9s] sound: flicker
+[17.2s] INSPECT {"name":"Margaret","tapWorked":true}
+[21.0s] [screenshot 03-inspect-Margaret.png: inspect-Margaret]
+[21.2s] sound: flicker
+[24.0s] [screenshot 04-inspect-Margaret.png: inspect-Margaret]
+[25.3s] GOAL: Bring fuel for the generator (0 of 3).
+[25.9s] sound: flicker
+[27.2s] [screenshot 05-inspect-Margaret.png: inspect-Margaret]
+[28.4s] sound: distantStep
+[28.8s] sound: distantStep
+[29.4s] sound: distantStep
+[29.8s] sound: distantStep
+[30.2s] sound: distantStep
+[30.9s] sound: distantStep
+[32.2s] sound: flicker
+[35.0s] TEXT (after inspecting):
+    A pirate radio, wired together from a dozen old sets.
+    It broadcasts static. Only static. On every frequency at once.
+[37.6s] sound: flicker
+[38.8s] INSPECT {"name":"Radio","tapWorked":true}
+[40.6s] sound: distantStep
+[41.0s] sound: distantStep
+[41.4s] sound: distantStep
+[41.7s] sound: distantStep
+[42.0s] sound: flicker
+[42.0s] TEXT (event):
+    Far off, the generator coughs and dies. The static stops. In the silence, footsteps turn toward the shack.
+[42.1s] sound: distantStep
+[42.3s] sound: distantStep
+[42.6s] sound: distantStep
+[42.8s] sound: distantStep
+[43.0s] sound: distantStep
+[43.3s] sound: distantStep
+[43.5s] sound: distantStep
+[43.7s] sound: distantStep
+[43.9s] sound: distantStep
+[44.2s] sound: distantStep
+[44.4s] sound: distantStep
+[44.7s] sound: distantStep
+[44.9s] sound: distantStep
+[45.1s] sound: distantStep
+[45.4s] sound: distantStep
+[45.7s] sound: distantStep
+[46.0s] sound: distantStep
+[46.2s] sound: flicker
+[46.2s] sound: distantStep
+[46.4s] sound: distantStep
+[46.7s] sound: distantStep
+[46.9s] sound: distantStep
+[47.2s] sound: distantStep
+[47.5s] sound: distantStep
+[47.6s] TEXT (after inspecting):
+    Every wall is padded with mattresses, egg boxes and old coats, layer on layer.
+    Inside here, you can hardly hear your own footsteps.
+[48.6s] sound: distantStep
+[49.0s] sound: distantStep
+[49.4s] sound: distantStep
+[49.8s] sound: distantStep
+[50.2s] sound: distantStep
+[50.5s] sound: distantStep
+[50.9s] sound: distantStep
+[51.3s] sound: distantStep
+[51.4s] sound: flicker
+[51.4s] INSPECT {"name":"Mattress walls","tapWorked":true}
+[51.7s] sound: distantStep
+[52.1s] sound: distantStep
+[52.4s] [screenshot 06-inspect-Mattress-walls.png: inspect-Mattress walls]
+[52.5s] sound: distantStep
+[52.9s] sound: distantStep
+[53.3s] sound: distantStep
+[53.7s] sound: distantStep
+[54.1s] sound: distantStep
+[54.5s] sound: distantStep
+[54.8s] [screenshot 07-inspect-Mattress-walls.png: inspect-Mattress walls]
+[54.9s] sound: distantStep
+[55.8s] sound: distantStep
+[56.1s] sound: distantStep
+[56.5s] sound: distantStep
+[58.8s] sound: flicker
+[60.1s] TEXT (after inspecting):
+    The generator is dead. It needs fuel.
+[63.7s] sound: flicker
+[64.0s] INSPECT {"name":"Generator","tapWorked":true}
+[69.1s] sound: flicker
+[75.4s] sound: pickup
+[75.4s] TEXT (after inspecting):
+    A jerry can, half full. It sloshes. Carry it slowly.
+[75.4s] GOAL: Pour the fuel into the generator.
+[76.8s] sound: flicker
+[77.5s] STUCK {"at":[17,19]}
+[77.8s] TELEPORTED {"name":"Fuel can"}
+[79.2s] INSPECT {"name":"Fuel can","tapWorked":true}
+[79.8s] [screenshot 08-inspect-Fuel-can.png: inspect-Fuel can]
+[81.3s] TEXT (after inspecting):
+    Tires, stacked in a ring. Inside the ring: a nest of torn-up telephone directories.
+[83.0s] sound: flicker
+[85.1s] INSPECT {"name":"Tire stack","tapWorked":true}
+[85.2s] sound: distantStep
+[85.6s] sound: distantStep
+[86.0s] sound: distantStep
+[86.3s] sound: distantStep
+[86.7s] sound: distantStep
+[87.1s] sound: distantStep
+[87.5s] CAUGHT {}
+[87.5s] sound: caught
+[87.5s] sound: distantStep
+[88.4s] sound: flicker
+[88.4s] TEXT (event):
+    It heard you.
+    You're back where you last felt safe. Move slower. Stay quiet.
+[88.5s] sound: flicker
+[93.5s] sound: pickup
+[93.5s] TEXT (after inspecting):
+    A fat old battery. You swap it into the flashlight. The beam steadies.
+[93.9s] [screenshot 09-event.png: event]
+[94.2s] sound: flicker
+[95.9s] STUCK {"at":[18,18]}
+[96.0s] TELEPORTED {"name":"Battery"}
+[97.2s] INSPECT {"name":"Battery","tapWorked":true}
+[98.1s] sound: distantStep
+[98.1s] [screenshot 10-inspect-Battery.png: inspect-Battery]
+[98.5s] sound: distantStep
+[98.9s] sound: distantStep
+[99.2s] sound: distantStep
+[99.6s] sound: distantStep
+[99.9s] sound: distantStep
+[100.3s] sound: distantStep
+[100.7s] sound: distantStep
+[101.1s] sound: distantStep
+[101.3s] sound: flicker
+[101.4s] sound: distantStep
+[101.8s] sound: distantStep
+[108.9s] sound: flicker
+[110.5s] sound: pickup
+[110.5s] TEXT (after inspecting):
+    Another can. It sloshes when you move.
+[110.5s] GOAL: Pour the fuel into the generator.
+[114.3s] INSPECT {"name":"Fuel can","tapWorked":true}
+[115.1s] sound: flicker
+[120.2s] sound: flicker
+[121.2s] sound: distantStep
+[121.6s] sound: distantStep
+[121.9s] sound: distantStep
+[122.3s] sound: distantStep
+[122.7s] sound: distantStep
+[123.1s] sound: distantStep
+[123.4s] sound: distantStep
+[123.8s] sound: distantStep
+[124.2s] sound: distantStep
+[124.4s] CAUGHT {}
+[124.4s] sound: caught
+[124.5s] sound: distantStep
+[124.9s] sound: distantStep
+[125.3s] sound: flicker
+[125.3s] TEXT (event):
+    It heard you.
+    You're back where you last felt safe. Move slower. Stay quiet.
+[125.6s] sound: flicker
+[130.3s] TEXT (after inspecting):
+    Split logs. On every one, a date, scratched with a knife. The first is from 1986.
+[132.6s] STUCK {"at":[17,15]}
+[132.8s] TELEPORTED {"name":"Woodpile"}
+[133.2s] sound: flicker
+[134.1s] INSPECT {"name":"Woodpile","tapWorked":true}
+[134.5s] sound: pickup
+[134.5s] TEXT (after inspecting):
+    Another can. It sloshes when you move.
+[134.5s] GOAL: Pour the fuel into the generator.
+[137.6s] sound: flicker
+[138.4s] INSPECT {"name":"Fuel can","tapWorked":true}
+[142.2s] sound: flicker
+[145.3s] sound: distantStep
+[147.1s] sound: distantStep
+[147.6s] sound: distantStep
+[148.0s] sound: distantStep
+[148.3s] sound: distantStep
+[149.1s] sound: flicker
+[149.3s] sound: pickup
+[149.3s] TEXT (after inspecting):
+    The generator coughs, catches, roars under its blankets. The static comes back.
+[149.3s] GOAL: Talk to Margaret.
+[149.3s] TEXT (after inspecting):
+    The tank is full. Margaret nods at you from across the shack.
+[151.6s] STUCK {"at":[9,23]}
+[151.7s] TELEPORTED {"name":"Generator"}
+[153.2s] INSPECT {"name":"Generator","tapWorked":true}
+[154.2s] [screenshot 11-inspect-Generator.png: inspect-Generator]
+[156.7s] [screenshot 12-inspect-Generator.png: inspect-Generator]
+[158.2s] sound: flicker
+[158.3s] sound: distantStep
+[158.7s] sound: distantStep
+[159.1s] sound: distantStep
+[159.4s] sound: distantStep
+[162.2s] TEXT (after inspecting):
+    Margaret sits on the floor by the radio, knees up like a little girl.
+    "It didn't take Thomas. It grew out of him. Mother made him so quiet that he made a friend who would listen."
+    "It learned to talk with our voices. Then it learned to want things."
+    "Your letter. It made Eli write it. It can take voices, but taking isn't enough to get out of this town."
+    "It needs one that's given. Chosen. Yours. That's why it knows your name."
+[166.0s] INSPECT {"name":"Margaret","tapWorked":true}
+[166.6s] sound: flicker
+[167.0s] [screenshot 13-inspect-Margaret.png: inspect-Margaret]
+[172.1s] [screenshot 14-inspect-Margaret.png: inspect-Margaret]
+[172.2s] sound: flicker
+[175.0s] [screenshot 15-inspect-Margaret.png: inspect-Margaret]
+[175.0s] sound: flicker
+[175.7s] TEXT (event):
+    The radio crackles. The static thins.
+    And Margaret's voice comes out of the speaker: "It's all right now. You can come out. Come outside. All of you."
+    Margaret is sitting right beside you. Her mouth is closed. She is staring at the radio.
+    Very slowly, she puts her hand over your mouth.
+[179.8s] [screenshot 16-after-plan.png: after-plan]
+[179.8s] sound: flicker
+[184.9s] sound: sting
+[185.2s] [screenshot 17-after-plan.png: after-plan]
+[187.3s] [screenshot 18-after-plan.png: after-plan]
+[196.0s] [screenshot 19-final.png: final]

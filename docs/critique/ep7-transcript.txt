@@ -1,0 +1,271 @@
+EPISODE 7 PLAYTHROUGH
+Summary: {"completed":true,"catches":1,"objective":"Cut the bell free and ring it. (The tower stairs have moved.)","stuck":1,"teleported":1,"tapMissed":0,"missing":[],"errors":[],"minutes":3.4}
+
+[2.0s] TEXT (event):
+    Margaret's note had one more line on the back: A SOUND LOUD ENOUGH WILL DRIVE IT BACK. THE BELL.
+    St. Agnes's. The bell tower is the loudest thing in town. It hasn't rung in a week.
+    Inside, the pews are full. Nobody turns around when the door shuts behind you.
+[5.9s] sound: flicker
+[7.3s] [screenshot 01-intro.png: intro]
+[10.1s] [screenshot 02-intro.png: intro]
+[10.4s] GOAL: Climb the bell tower and ring the bell.
+[12.7s] [screenshot 03-intro.png: intro]
+[13.7s] sound: flicker
+[15.0s] [screenshot 04-start.png: start]
+[15.0s] INTRO-DONE {}
+[16.0s] TEXT (after inspecting):
+    Rows of candles, each one with a name on a slip of paper. The newest one has yours.
+[19.9s] INSPECT {"name":"Votive candles","tapWorked":true}
+[20.2s] sound: flicker
+[27.7s] sound: flicker
+[28.7s] sound: distantStep
+[29.2s] sound: distantStep
+[29.6s] sound: distantStep
+[30.0s] sound: distantStep
+[30.4s] sound: distantStep
+[30.8s] sound: distantStep
+[32.1s] sound: distantStep
+[32.4s] sound: distantStep
+[33.0s] sound: distantStep
+[33.4s] sound: distantStep
+[34.0s] sound: distantStep
+[34.3s] sound: distantStep
+[34.8s] sound: distantStep
+[35.1s] sound: distantStep
+[35.5s] sound: distantStep
+[35.9s] sound: distantStep
+[36.3s] sound: distantStep
+[36.5s] sound: flicker
+[36.7s] sound: distantStep
+[37.2s] sound: distantStep
+[37.6s] sound: distantStep
+[37.9s] sound: distantStep
+[38.4s] sound: distantStep
+[38.9s] sound: distantStep
+[39.2s] sound: distantStep
+[39.6s] sound: distantStep
+[39.7s] sound: door
+[39.7s] sound: flicker
+[39.7s] TEXT (event):
+    Behind you, a long creak, and a soft thud. When you look back down the nave, the doors you came in by are gone. Just wall.
+[40.0s] sound: distantStep
+[40.3s] sound: distantStep
+[40.8s] sound: distantStep
+[41.2s] sound: distantStep
+[41.2s] sound: flicker
+[41.6s] sound: distantStep
+[42.0s] sound: distantStep
+[42.5s] sound: distantStep
+[42.6s] CAUGHT {}
+[42.6s] sound: caught
+[42.8s] sound: distantStep
+[43.5s] sound: flicker
+[43.5s] TEXT (event):
+    It heard you.
+    You're back where you last felt safe. Move slower. Stay quiet.
+[44.4s] sound: distantStep
+[44.8s] sound: distantStep
+[47.7s] TEXT (after inspecting):
+    The altar cloth is embroidered with one word, over and over: HUSH.
+    The candles on it are lit. All of them. Nobody has been up here in days.
+[47.7s] sound: distantStep
+[48.2s] sound: distantStep
+[48.6s] sound: distantStep
+[48.7s] sound: flicker
+[49.0s] sound: distantStep
+[49.5s] sound: distantStep
+[49.8s] sound: distantStep
+[50.1s] STUCK {"at":[17,10]}
+[50.2s] TELEPORTED {"name":"Altar"}
+[50.3s] sound: distantStep
+[50.6s] sound: distantStep
+[51.6s] INSPECT {"name":"Altar","tapWorked":true}
+[52.1s] sound: distantStep
+[52.4s] [screenshot 05-inspect-Altar.png: inspect-Altar]
+[52.5s] sound: distantStep
+[52.9s] sound: distantStep
+[53.2s] sound: distantStep
+[53.6s] sound: distantStep
+[54.0s] sound: distantStep
+[54.3s] sound: distantStep
+[54.6s] [screenshot 06-inspect-Altar.png: inspect-Altar]
+[54.8s] sound: distantStep
+[55.1s] sound: distantStep
+[55.5s] sound: distantStep
+[55.7s] sound: flicker
+[55.9s] sound: distantStep
+[56.3s] sound: distantStep
+[56.6s] sound: distantStep
+[57.0s] sound: distantStep
+[57.4s] sound: distantStep
+[57.7s] sound: distantStep
+[63.0s] sound: flicker
+[65.8s] TEXT (after inspecting):
+    The great bell is wrapped in blankets, bound with rope, knotted tight. Muffled.
+    You'd need something sharp.
+[65.8s] GOAL: Find something to cut the ropes.
+[69.3s] sound: flicker
+[69.7s] INSPECT {"name":"The bell","tapWorked":true}
+[74.3s] sound: flicker
+[75.2s] sound: distantStep
+[75.5s] sound: distantStep
+[76.7s] sound: distantStep
+[77.1s] sound: distantStep
+[77.4s] sound: distantStep
+[77.8s] sound: distantStep
+[78.1s] sound: distantStep
+[78.5s] sound: distantStep
+[78.9s] sound: distantStep
+[79.4s] sound: flicker
+[79.4s] sound: distantStep
+[79.7s] sound: distantStep
+[80.1s] sound: distantStep
+[80.6s] sound: distantStep
+[80.9s] sound: distantStep
+[81.2s] sound: distantStep
+[81.6s] sound: distantStep
+[82.0s] sound: distantStep
+[82.3s] sound: distantStep
+[82.7s] sound: distantStep
+[83.1s] sound: distantStep
+[83.4s] sound: distantStep
+[83.8s] sound: distantStep
+[84.2s] sound: distantStep
+[84.5s] sound: distantStep
+[84.9s] sound: distantStep
+[85.2s] sound: distantStep
+[85.6s] sound: distantStep
+[86.0s] sound: distantStep
+[86.0s] sound: flicker
+[86.4s] sound: distantStep
+[86.7s] sound: distantStep
+[87.2s] sound: distantStep
+[87.5s] sound: distantStep
+[87.9s] sound: distantStep
+[88.4s] sound: distantStep
+[88.7s] sound: distantStep
+[89.4s] sound: distantStep
+[89.8s] sound: distantStep
+[90.2s] sound: distantStep
+[90.6s] sound: distantStep
+[91.0s] sound: distantStep
+[91.3s] sound: distantStep
+[91.6s] sound: distantStep
+[92.0s] sound: distantStep
+[92.1s] sound: flicker
+[92.4s] sound: distantStep
+[92.8s] sound: distantStep
+[93.1s] sound: distantStep
+[93.4s] TEXT (after inspecting):
+    A small chapel. On the wall, a plaque: IN MEMORY OF THOMAS HALE, AGED 7.
+    Someone has scratched underneath: HE IS NOT GONE. HE IS LISTENING.
+[93.5s] sound: distantStep
+[93.9s] sound: distantStep
+[94.2s] sound: distantStep
+[94.6s] sound: distantStep
+[95.0s] sound: distantStep
+[95.3s] sound: distantStep
+[95.7s] sound: distantStep
+[96.1s] sound: distantStep
+[96.5s] sound: distantStep
+[97.3s] INSPECT {"name":"Chapel candles","tapWorked":true}
+[97.6s] sound: flicker
+[98.2s] [screenshot 07-inspect-Chapel-candles.png: inspect-Chapel candles]
+[100.5s] [screenshot 08-inspect-Chapel-candles.png: inspect-Chapel candles]
+[102.9s] sound: flicker
+[107.6s] sound: distantStep
+[108.0s] sound: flicker
+[108.0s] sound: distantStep
+[108.4s] sound: distantStep
+[108.7s] sound: distantStep
+[109.1s] sound: distantStep
+[109.5s] sound: distantStep
+[109.9s] sound: distantStep
+[110.3s] sound: distantStep
+[110.6s] sound: distantStep
+[111.0s] sound: distantStep
+[111.4s] sound: distantStep
+[111.8s] sound: distantStep
+[112.2s] sound: distantStep
+[112.6s] sound: distantStep
+[112.9s] sound: distantStep
+[114.9s] sound: flicker
+[120.6s] sound: flicker
+[121.7s] sound: creak
+[121.7s] TEXT (event):
+    Stone grinds on stone, somewhere out in the aisle. The church is moving.
+[126.5s] [screenshot 09-event.png: event]
+[128.6s] sound: pickup
+[128.6s] TEXT (after inspecting):
+    A heavy knife for trimming candle wicks. Sharp enough.
+[128.7s] sound: flicker
+[130.3s] GOAL: Cut the bell free and ring it.
+[130.3s] GOAL: Cut the bell free and ring it. (The tower stairs have moved.)
+[130.3s] sound: creak
+[130.3s] sound: flicker
+[132.2s] TEXT (after inspecting):
+    Baptisms, weddings, funerals. The last funeral listed is Thomas Hale, 1985. In the margin: "No body. Coffin buried empty at the mother's insistence."
+[132.4s] INSPECT {"name":"Vestment table","tapWorked":true}
+[134.7s] sound: flicker
+[136.0s] INSPECT {"name":"Parish records","tapWorked":true}
+[138.0s] [screenshot 10-inspect-Parish-records.png: inspect-Parish records]
+[141.1s] sound: flicker
+[143.8s] sound: distantStep
+[144.2s] sound: distantStep
+[144.6s] sound: distantStep
+[145.0s] sound: distantStep
+[145.4s] sound: distantStep
+[145.7s] sound: distantStep
+[146.7s] sound: flicker
+[147.0s] sound: distantStep
+[147.4s] sound: distantStep
+[147.8s] sound: distantStep
+[148.1s] sound: distantStep
+[153.9s] sound: flicker
+[155.5s] sound: distantStep
+[155.9s] sound: distantStep
+[156.2s] sound: distantStep
+[156.6s] sound: distantStep
+[157.0s] sound: distantStep
+[157.3s] sound: distantStep
+[157.7s] sound: distantStep
+[158.1s] sound: distantStep
+[158.4s] sound: distantStep
+[158.9s] sound: distantStep
+[159.3s] sound: distantStep
+[159.7s] sound: distantStep
+[160.0s] sound: distantStep
+[160.4s] sound: distantStep
+[160.8s] sound: distantStep
+[161.2s] sound: distantStep
+[161.6s] sound: distantStep
+[161.9s] sound: flicker
+[162.0s] sound: distantStep
+[162.4s] sound: distantStep
+[166.6s] sound: flicker
+[173.7s] sound: flicker
+[174.9s] TEXT (after inspecting):
+    You saw through the ropes. The blankets slump to the floor.
+    You take the bell rope in both hands and pull with everything you have.
+[178.8s] INSPECT {"name":"The bell","tapWorked":true}
+[178.9s] sound: slam
+[178.9s] sound: knock
+[178.9s] sound: slam
+[178.9s] sound: knock
+[178.9s] sound: slam
+[178.9s] sound: knock
+[179.4s] [screenshot 11-inspect-The-bell.png: inspect-The bell]
+[180.1s] sound: flicker
+[180.7s] TEXT (event):
+    The whole town wakes up screaming.
+    Every stolen voice comes back at once: hundreds of them, from every house, every street, crying and calling and laughing.
+    Then, in the space of a breath, silence. Total. Every voice gone again.
+[187.3s] sound: flicker
+[188.4s] TEXT (event):
+    You turn to Eli. You say his name.
+    Nothing comes out.
+    You try again. You scream it. Your mouth opens, and there is nothing. Not a breath.
+    Below you in the church, someone says "Eli?" in your voice.
+[190.0s] [screenshot 12-after-plan.png: after-plan]
+[197.7s] [screenshot 13-after-plan.png: after-plan]
+[206.0s] [screenshot 14-final.png: final]

@@ -1,0 +1,403 @@
+EPISODE 4 PLAYTHROUGH
+Summary: {"completed":true,"catches":5,"objective":"Throw the master switch at the big board.","stuck":5,"teleported":5,"tapMissed":1,"missing":[],"errors":[],"minutes":3.7}
+
+[2.0s] TEXT (event):
+    Dawn should have come an hour ago. It hasn't.
+    Main Street. Every window is dark. Behind every door, a phone is ringing.
+    Eli writes on your palm: E-X-C-H-A-N-G-E. C-U-T. T-H-E. L-I-N-E-S.
+[5.9s] [screenshot 01-intro.png: intro]
+[7.7s] sound: flicker
+[8.0s] [screenshot 02-intro.png: intro]
+[10.2s] GOAL: Get into the telephone exchange.
+[10.3s] [screenshot 03-intro.png: intro]
+[12.5s] [screenshot 04-intro.png: intro]
+[14.8s] [screenshot 05-start.png: start]
+[14.8s] INTRO-DONE {}
+[16.1s] sound: flicker
+[18.6s] sound: flicker
+[18.6s] TEXT (after inspecting):
+    The receiver is off the hook, swinging. From it, very small: your own breathing.
+    You hang it up. It starts ringing again at once.
+[22.5s] INSPECT {"name":"Phone booth","tapWorked":true}
+[22.9s] sound: flicker
+[23.4s] [screenshot 06-inspect-Phone-booth.png: inspect-Phone booth]
+[26.5s] sound: locked
+[26.5s] TEXT (after inspecting):
+    The exchange's front doors are locked. A card slot glows faintly beside them.
+    Somebody who works here would have a card.
+[26.5s] GOAL: Find someone with an exchange key card.
+[30.4s] INSPECT {"name":"Exchange doors","tapWorked":true}
+[30.9s] sound: flicker
+[31.3s] [screenshot 07-inspect-Exchange-doors.png: inspect-Exchange doors]
+[33.3s] [screenshot 08-inspect-Exchange-doors.png: inspect-Exchange doors]
+[37.7s] sound: breath
+[37.7s] sound: flicker
+[37.7s] TEXT (event):
+    There's no one in here. Just a phone. Behind you, in the street, footsteps turn toward the bakery door.
+[37.7s] sound: breath
+[37.7s] TEXT (event):
+    It walks the street like it owns it, stopping at every ringing door to listen.
+[37.8s] sound: distantStep
+[38.0s] sound: distantStep
+[38.2s] sound: distantStep
+[38.5s] sound: distantStep
+[38.7s] sound: distantStep
+[39.6s] sound: flicker
+[39.8s] sound: distantStep
+[40.2s] sound: distantStep
+[40.6s] sound: distantStep
+[41.0s] sound: distantStep
+[41.3s] sound: distantStep
+[41.7s] sound: distantStep
+[42.1s] sound: distantStep
+[42.5s] sound: distantStep
+[42.8s] sound: distantStep
+[43.0s] [screenshot 09-event.png: event]
+[43.2s] sound: distantStep
+[43.6s] sound: distantStep
+[43.9s] sound: distantStep
+[44.3s] sound: distantStep
+[44.7s] sound: distantStep
+[45.1s] sound: distantStep
+[45.4s] sound: distantStep
+[45.6s] sound: flicker
+[45.8s] TEXT (after inspecting):
+    A wall phone, its receiver hanging by the cord, slowly turning.
+    From the earpiece, your mother's voice, on a loop: "Sweetheart, in here. In here. In here."
+[48.1s] sound: distantStep
+[48.5s] sound: distantStep
+[49.1s] sound: distantStep
+[49.4s] sound: distantStep
+[49.7s] INSPECT {"name":"Dangling phone","tapWorked":true}
+[49.8s] sound: distantStep
+[50.2s] sound: distantStep
+[50.4s] sound: flicker
+[50.6s] sound: distantStep
+[51.0s] sound: distantStep
+[51.4s] sound: distantStep
+[51.7s] sound: distantStep
+[52.7s] sound: distantStep
+[52.9s] [screenshot 10-inspect-Dangling-phone.png: inspect-Dangling phone]
+[53.1s] sound: distantStep
+[53.4s] sound: distantStep
+[53.8s] sound: distantStep
+[54.8s] TEXT (after inspecting):
+    Bread, gone grey and hard. Every loaf has a single bite taken out of it.
+[56.1s] sound: flicker
+[58.6s] INSPECT {"name":"Display counter","tapWorked":true}
+[59.5s] [screenshot 11-inspect-Display-counter.png: inspect-Display counter]
+[60.8s] sound: flicker
+[64.9s] TEXT (after inspecting):
+    Every machine has a blanket stuffed inside the drum.
+[66.4s] sound: distantStep
+[66.7s] sound: distantStep
+[66.8s] sound: flicker
+[67.1s] sound: distantStep
+[67.2s] STUCK {"at":[8,27]}
+[67.3s] TELEPORTED {"name":"Washing machine"}
+[67.5s] sound: distantStep
+[67.9s] sound: distantStep
+[68.2s] sound: distantStep
+[68.8s] INSPECT {"name":"Washing machine","tapWorked":true}
+[69.4s] [screenshot 12-inspect-Washing-machine.png: inspect-Washing machine]
+[70.5s] TEXT (after inspecting):
+    The big dryer's door is open a crack. Inside, curled up, is a man in a janitor's jacket. His name tag says OKAFOR.
+    He whispers, barely moving his lips: "Don't answer them. Everyone who answered... it has their voice now."
+    "The exchange. Pull the line breakers, A and B. Then the master switch at the big board. Cut it out of the wires."
+    "And kid... the operators are still at their desks. Don't run past them."
+    He presses a key card into your hand and pulls the door shut.
+[73.5s] sound: flicker
+[74.3s] INSPECT {"name":"Big dryer","tapWorked":true}
+[75.9s] [screenshot 13-inspect-Big-dryer.png: inspect-Big dryer]
+[79.1s] [screenshot 14-inspect-Big-dryer.png: inspect-Big dryer]
+[82.2s] sound: flicker
+[82.2s] [screenshot 15-inspect-Big-dryer.png: inspect-Big dryer]
+[84.1s] sound: distantStep
+[84.6s] sound: distantStep
+[84.6s] sound: pickup
+[84.6s] GOAL: Open the exchange with the key card.
+[85.0s] sound: distantStep
+[85.0s] [screenshot 16-inspect-Big-dryer.png: inspect-Big dryer]
+[85.3s] sound: distantStep
+[89.1s] sound: flicker
+[89.8s] TEXT (event):
+    From the laundromat, a man's whisper, so quiet you almost miss it: "Psst. Kid. Quietly. Over here."
+[90.4s] sound: distantStep
+[90.7s] sound: distantStep
+[91.1s] sound: distantStep
+[91.5s] sound: distantStep
+[91.8s] sound: distantStep
+[92.2s] sound: distantStep
+[92.6s] sound: distantStep
+[93.0s] sound: distantStep
+[93.4s] sound: distantStep
+[93.7s] sound: distantStep
+[94.1s] sound: distantStep
+[94.4s] sound: distantStep
+[95.6s] sound: flicker
+[95.7s] sound: distantStep
+[96.1s] sound: distantStep
+[96.4s] sound: distantStep
+[96.8s] sound: distantStep
+[97.2s] sound: distantStep
+[97.5s] sound: distantStep
+[97.9s] sound: distantStep
+[98.3s] sound: distantStep
+[98.7s] sound: distantStep
+[99.1s] sound: distantStep
+[99.4s] sound: unlock
+[99.4s] TEXT (after inspecting):
+    The card slot clicks green. The doors slide apart with a long sigh.
+[99.4s] sound: distantStep
+[99.8s] sound: distantStep
+[100.6s] sound: distantStep
+[100.9s] sound: distantStep
+[101.3s] sound: distantStep
+[101.7s] sound: distantStep
+[101.9s] GOAL: Pull line breakers A and B.
+[102.1s] sound: distantStep
+[102.4s] sound: flicker
+[102.5s] sound: distantStep
+[102.8s] sound: distantStep
+[103.2s] sound: distantStep
+[103.3s] INSPECT {"name":"Exchange doors","tapWorked":true}
+[103.6s] sound: distantStep
+[104.0s] sound: distantStep
+[104.2s] [screenshot 17-inspect-Exchange-doors.png: inspect-Exchange doors]
+[104.4s] sound: distantStep
+[104.8s] sound: distantStep
+[105.1s] sound: distantStep
+[105.6s] sound: distantStep
+[105.9s] sound: distantStep
+[106.3s] sound: distantStep
+[106.7s] sound: distantStep
+[107.0s] sound: distantStep
+[111.2s] sound: flicker
+[114.8s] sound: distantStep
+[115.2s] sound: distantStep
+[115.5s] sound: distantStep
+[115.9s] sound: distantStep
+[116.2s] sound: distantStep
+[117.2s] TEXT (after inspecting):
+    A visitor book. The last name signed, a week ago, in shaky capitals: M. HALE.
+    In the "Purpose of visit" column: TO LISTEN.
+[117.4s] sound: flicker
+[117.4s] sound: distantStep
+[117.8s] sound: distantStep
+[118.2s] sound: distantStep
+[118.6s] sound: distantStep
+[118.9s] sound: distantStep
+[119.3s] sound: distantStep
+[119.5s] STUCK {"at":[15,24]}
+[119.7s] TELEPORTED {"name":"Reception desk"}
+[119.7s] sound: distantStep
+[120.1s] sound: distantStep
+[120.5s] sound: distantStep
+[120.8s] sound: distantStep
+[121.0s] INSPECT {"name":"Reception desk","tapWorked":true}
+[121.2s] sound: distantStep
+[121.6s] sound: distantStep
+[121.9s] sound: flicker
+[122.0s] [screenshot 18-inspect-Reception-desk.png: inspect-Reception desk]
+[122.0s] sound: distantStep
+[122.4s] sound: distantStep
+[122.8s] sound: distantStep
+[123.1s] sound: distantStep
+[123.4s] sound: distantStep
+[123.9s] sound: distantStep
+[124.2s] sound: distantStep
+[124.6s] sound: distantStep
+[125.7s] sound: distantStep
+[125.8s] sound: flicker
+[126.0s] sound: distantStep
+[126.3s] CAUGHT {}
+[126.3s] sound: caught
+[127.2s] sound: flicker
+[127.2s] TEXT (event):
+    It heard you.
+    You're back where you last felt safe. Move slower. Stay quiet.
+[129.1s] sound: flicker
+[131.2s] [screenshot 19-event.png: event]
+[132.1s] sound: distantStep
+[132.6s] sound: slam
+[132.6s] TEXT (after inspecting):
+    CLUNK. Line A goes dead. Somewhere, a hundred phones fall silent.
+    That was loud. Move.
+[132.6s] sound: distantStep
+[132.8s] sound: distantStep
+[133.1s] [screenshot 20-event.png: event]
+[133.1s] sound: distantStep
+[133.3s] sound: distantStep
+[133.6s] sound: distantStep
+[133.6s] CAUGHT {}
+[133.6s] sound: caught
+[133.9s] sound: distantStep
+[134.5s] sound: flicker
+[134.5s] TEXT (event):
+    It heard you.
+    You're back where you last felt safe. Move slower. Stay quiet.
+[135.0s] STUCK {"at":[18,26]}
+[135.1s] TELEPORTED {"name":"Line breaker A"}
+[135.7s] sound: flicker
+[136.0s] GOAL: Pull line breaker B.
+[136.5s] INSPECT {"name":"Line breaker A","tapWorked":true}
+[136.8s] sound: distantStep
+[137.1s] [screenshot 21-inspect-Line-breaker-A.png: inspect-Line breaker A]
+[137.2s] sound: distantStep
+[137.6s] sound: distantStep
+[137.9s] sound: distantStep
+[138.3s] sound: distantStep
+[138.7s] sound: distantStep
+[138.7s] [screenshot 22-inspect-Line-breaker-A.png: inspect-Line breaker A]
+[139.1s] sound: distantStep
+[139.4s] sound: distantStep
+[139.8s] sound: distantStep
+[139.9s] [screenshot 23-inspect-Line-breaker-A.png: inspect-Line breaker A]
+[141.2s] sound: distantStep
+[141.5s] sound: distantStep
+[141.9s] sound: distantStep
+[142.3s] sound: distantStep
+[142.8s] sound: distantStep
+[143.1s] sound: distantStep
+[143.3s] sound: flicker
+[143.5s] sound: distantStep
+[143.9s] sound: distantStep
+[144.3s] sound: distantStep
+[144.6s] sound: distantStep
+[144.7s] TEXT (after inspecting):
+    Cable reels. One has been chewed through. The marks are human-sized.
+[145.0s] sound: distantStep
+[145.5s] sound: distantStep
+[145.8s] sound: distantStep
+[148.5s] INSPECT {"name":"Cable crate","tapWorked":true}
+[151.0s] sound: flicker
+[152.2s] sound: flicker
+[153.5s] sound: distantStep
+[153.8s] sound: flicker
+[153.8s] sound: distantStep
+[154.2s] sound: distantStep
+[154.6s] sound: distantStep
+[155.0s] sound: distantStep
+[155.3s] sound: distantStep
+[155.6s] sound: flicker
+[155.8s] sound: distantStep
+[155.9s] CAUGHT {}
+[155.9s] sound: caught
+[156.2s] sound: distantStep
+[156.8s] sound: flicker
+[156.8s] TEXT (event):
+    It heard you.
+    You're back where you last felt safe. Move slower. Stay quiet.
+[158.8s] sound: distantStep
+[159.1s] sound: distantStep
+[159.4s] sound: flicker
+[159.5s] sound: distantStep
+[159.9s] sound: distantStep
+[160.3s] sound: distantStep
+[160.6s] sound: distantStep
+[161.0s] sound: distantStep
+[162.1s] sound: slam
+[162.1s] TEXT (after inspecting):
+    CLUNK. The last line breaker drops. Half the ringing in town stops at once.
+    The big board upstairs is still ringing. And something heard that.
+[162.2s] [screenshot 24-event.png: event]
+[164.4s] STUCK {"at":[6,10]}
+[164.5s] TELEPORTED {"name":"Line breaker B"}
+[165.0s] sound: distantStep
+[165.3s] sound: distantStep
+[165.5s] sound: distantStep
+[165.6s] sound: flicker
+[165.8s] sound: distantStep
+[165.9s] INSPECT {"name":"Line breaker B","tapWorked":true}
+[166.0s] sound: distantStep
+[166.2s] sound: distantStep
+[166.4s] sound: distantStep
+[166.7s] sound: distantStep
+[166.8s] GOAL: Throw the master switch at the big board.
+[166.8s] [screenshot 25-inspect-Line-breaker-B.png: inspect-Line breaker B]
+[166.9s] sound: distantStep
+[167.1s] sound: distantStep
+[167.3s] CAUGHT {}
+[167.3s] sound: caught
+[167.4s] sound: distantStep
+[168.2s] sound: flicker
+[168.2s] TEXT (event):
+    It heard you.
+    You're back where you last felt safe. Move slower. Stay quiet.
+[169.1s] [screenshot 26-inspect-Line-breaker-B.png: inspect-Line breaker B]
+[171.5s] sound: flicker
+[173.1s] sound: flicker
+[173.7s] [screenshot 27-event.png: event]
+[174.9s] sound: flicker
+[175.8s] sound: flicker
+[176.6s] sound: flicker
+[177.0s] sound: distantStep
+[177.5s] sound: distantStep
+[177.8s] sound: distantStep
+[178.3s] sound: distantStep
+[178.5s] sound: flicker
+[178.8s] sound: distantStep
+[179.2s] sound: distantStep
+[179.6s] sound: distantStep
+[179.7s] CAUGHT {}
+[179.7s] sound: caught
+[180.1s] sound: flicker
+[180.6s] sound: flicker
+[180.6s] TEXT (event):
+    It heard you.
+    You're back where you last felt safe. Move slower. Stay quiet.
+[183.0s] sound: flicker
+[184.6s] [screenshot 28-event.png: event]
+[185.2s] sound: distantStep
+[185.4s] sound: flicker
+[185.9s] TEXT (after inspecting):
+    Headset still on. The operator hasn't moved since you came in. Their lips are moving.
+[186.3s] [screenshot 29-event.png: event]
+[187.1s] sound: flicker
+[187.6s] sound: distantStep
+[188.0s] sound: distantStep
+[188.2s] STUCK {"at":[31,10]}
+[188.3s] TELEPORTED {"name":"Operator's desk"}
+[188.4s] sound: distantStep
+[188.8s] sound: distantStep
+[188.9s] sound: flicker
+[189.2s] sound: distantStep
+[189.5s] sound: distantStep
+[189.7s] sound: flicker
+[189.8s] INSPECT {"name":"Operator's desk","tapWorked":true}
+[190.0s] sound: distantStep
+[190.3s] sound: distantStep
+[190.6s] sound: flicker
+[190.7s] [screenshot 30-inspect-Operator-s-desk.png: inspect-Operator's desk]
+[190.7s] sound: distantStep
+[191.1s] sound: distantStep
+[191.5s] sound: distantStep
+[191.9s] sound: distantStep
+[192.2s] sound: distantStep
+[192.3s] sound: flicker
+[192.7s] sound: distantStep
+[193.1s] sound: distantStep
+[193.5s] sound: distantStep
+[193.8s] sound: distantStep
+[194.1s] sound: flicker
+[195.8s] sound: flicker
+[196.8s] TEXT (event):
+    You grab the master switch with both hands and haul it down.
+[197.2s] sound: flicker
+[198.7s] sound: slam
+[199.4s] sound: flicker
+[199.4s] TEXT (event):
+    Silence. Real silence. For the first time all night, not one phone in town is ringing.
+    Then: tap. Tap-tap. Tap.
+    Across the street, through the exchange window, a light. Someone is tapping on the glass. Short, long. Short, short.
+    Eli takes your hand and spells it out on your palm as the taps come: M... A... R... G... A... R... E... T.
+[200.1s] INSPECT {"name":"Switchboard","tapWorked":false}
+[200.2s] TAP-MISSED {"name":"Switchboard"}
+[202.4s] sound: flicker
+[204.3s] [screenshot 31-after-plan.png: after-plan]
+[208.7s] [screenshot 32-after-plan.png: after-plan]
+[209.6s] sound: flicker
+[209.8s] sound: heartbeat
+[211.9s] [screenshot 33-after-plan.png: after-plan]
+[214.6s] sound: flicker
+[220.5s] [screenshot 34-final.png: final]

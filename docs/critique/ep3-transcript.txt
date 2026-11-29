@@ -1,0 +1,338 @@
+EPISODE 3 PLAYTHROUGH
+Summary: {"completed":true,"catches":2,"objective":"Call for help on the gatehouse phone.","stuck":2,"teleported":2,"tapMissed":1,"missing":["Thick bush (hide)"],"errors":[],"minutes":3.9}
+
+[1.9s] TEXT (event):
+    You squeeze up through the coal chute into cold night air. Eli climbs out behind you.
+    The gardens. The hedges have grown into walls, taller than you, thick as brick.
+    Where the front gate should be, there's only more hedge.
+    Eli takes your hand and writes on your palm with one finger: G-A-T-E-H-O-U-S-E. P-H-O-N-E.
+[6.8s] [screenshot 01-intro.png: intro]
+[7.2s] sound: flicker
+[9.6s] [screenshot 02-intro.png: intro]
+[11.7s] GOAL: Reach the gatehouse and call for help.
+[12.2s] sound: flicker
+[12.4s] sound: distantStep
+[12.4s] sound: distantStep
+[12.4s] TEXT (event):
+    Behind you, under the house, something climbs the coal chute. Slowly. It followed you out.
+[16.3s] [screenshot 03-start.png: start]
+[16.3s] INTRO-DONE {}
+[19.9s] sound: flicker
+[20.1s] TEXT (event):
+    The chute you climbed out of. Something has left long black handprints around its edge.
+[23.5s] INSPECT {"name":"Coal chute","tapWorked":false}
+[23.5s] TAP-MISSED {"name":"Coal chute"}
+[25.1s] [screenshot 04-inspect-Coal-chute.png: inspect-Coal chute]
+[28.4s] sound: flicker
+[33.9s] sound: flicker
+[36.4s] sound: breath
+[36.4s] sound: flicker
+[37.5s] sound: distantStep
+[37.8s] sound: distantStep
+[38.2s] sound: distantStep
+[38.6s] sound: distantStep
+[38.6s] sound: breath
+[38.6s] TEXT (event):
+    It's out here with you, tall against the hedges. Its head turns at every sound.
+[39.0s] sound: distantStep
+[39.1s] sound: flicker
+[39.3s] sound: distantStep
+[39.7s] sound: distantStep
+[40.1s] sound: distantStep
+[40.5s] sound: distantStep
+[40.9s] sound: distantStep
+[41.2s] sound: distantStep
+[41.7s] sound: distantStep
+[42.0s] sound: distantStep
+[42.4s] sound: distantStep
+[42.8s] sound: distantStep
+[43.1s] sound: distantStep
+[43.3s] [screenshot 05-event.png: event]
+[43.5s] sound: distantStep
+[43.8s] sound: distantStep
+[44.2s] sound: distantStep
+[46.8s] sound: flicker
+[51.4s] sound: locked
+[51.4s] TEXT (after inspecting):
+    The gatehouse door is padlocked. An old, heavy lock.
+    Through the window: a desk, and a telephone on the wall.
+[51.4s] GOAL: Find the gatehouse key. Someone must have kept a spare.
+[55.1s] sound: flicker
+[55.3s] INSPECT {"name":"Gatehouse door","tapWorked":true}
+[57.8s] [screenshot 06-inspect-Gatehouse-door.png: inspect-Gatehouse door]
+[59.4s] sound: flicker
+[67.3s] sound: flicker
+[68.8s] TEXT (after inspecting):
+    Dead plants in clay pots. Every pot has been stuffed with moss so it won't ring if knocked.
+[72.7s] INSPECT {"name":"Potting bench","tapWorked":true}
+[73.4s] sound: distantStep
+[73.9s] [screenshot 07-inspect-Potting-bench.png: inspect-Potting bench]
+[74.2s] sound: distantStep
+[74.6s] sound: distantStep
+[75.2s] TEXT (after inspecting):
+    A note tucked under a pot, in a careful old hand:
+    "Spare gatehouse key in the well bucket, where the Mrs. won't find it. Mind the chain. It's loud. G."
+[75.4s] sound: flicker
+[75.8s] sound: distantStep
+[76.2s] sound: distantStep
+[76.6s] sound: distantStep
+[76.9s] sound: distantStep
+[77.3s] sound: distantStep
+[77.7s] sound: distantStep
+[79.1s] INSPECT {"name":"Gardener's note","tapWorked":true}
+[79.7s] [screenshot 08-inspect-Gardener-s-note.png: inspect-Gardener's note]
+[80.2s] GOAL: Get the key from the well bucket.
+[82.4s] [screenshot 09-inspect-Gardener-s-note.png: inspect-Gardener's note]
+[83.2s] sound: flicker
+[90.1s] sound: flicker
+[92.6s] sound: pickup
+[92.6s] TEXT (after inspecting):
+    A spool of copper wire, the kind for fixing fences. You wind off a long coil.
+[95.2s] sound: flicker
+[96.6s] INSPECT {"name":"Wire spool","tapWorked":true}
+[97.5s] [screenshot 10-inspect-Wire-spool.png: inspect-Wire spool]
+[99.0s] sound: distantStep
+[99.4s] sound: distantStep
+[99.4s] sound: flicker
+[100.1s] sound: distantStep
+[105.1s] sound: distantStep
+[105.5s] sound: distantStep
+[105.9s] sound: distantStep
+[106.3s] sound: distantStep
+[106.6s] sound: distantStep
+[107.0s] sound: distantStep
+[107.4s] sound: flicker
+[107.4s] sound: distantStep
+[107.7s] sound: distantStep
+[107.9s] CAUGHT {}
+[107.9s] sound: caught
+[108.1s] sound: distantStep
+[108.8s] sound: flicker
+[108.8s] TEXT (event):
+    It heard you.
+    You're back where you last felt safe. Move slower. Stay quiet.
+[112.8s] [screenshot 11-event.png: event]
+[113.0s] sound: distantStep
+[113.0s] sound: distantStep
+[113.0s] sound: distantStep
+[113.0s] sound: distantStep
+[113.0s] sound: distantStep
+[113.8s] TEXT (after inspecting):
+    ARTHUR HALE. 1941 - 1986.
+    Under the name, scratched in by hand: HE TRIED TO SING IT TO SLEEP.
+[116.3s] STUCK {"at":[8,28]}
+[116.3s] sound: flicker
+[116.4s] TELEPORTED {"name":"Grave"}
+[117.7s] INSPECT {"name":"Grave","tapWorked":true}
+[119.9s] TEXT (after inspecting):
+    THOMAS HALE. 1978 - 1985.
+    The grave is tiny. The grass on it is completely dead, in the shape of a boy.
+[121.7s] sound: distantStep
+[122.1s] sound: distantStep
+[122.5s] sound: distantStep
+[122.8s] sound: distantStep
+[123.2s] sound: distantStep
+[123.8s] INSPECT {"name":"Small grave","tapWorked":true}
+[124.2s] [screenshot 12-inspect-Small-grave.png: inspect-Small grave]
+[124.3s] sound: distantStep
+[124.4s] sound: flicker
+[124.6s] sound: distantStep
+[125.0s] sound: distantStep
+[125.4s] sound: distantStep
+[125.8s] sound: distantStep
+[126.1s] sound: distantStep
+[126.3s] [screenshot 13-inspect-Small-grave.png: inspect-Small grave]
+[126.6s] sound: distantStep
+[127.0s] sound: distantStep
+[127.3s] sound: distantStep
+[127.7s] sound: distantStep
+[128.1s] sound: distantStep
+[128.4s] sound: distantStep
+[128.8s] sound: distantStep
+[129.3s] TEXT (after inspecting):
+    A new stone, pale and clean. No name yet.
+    The earth in front of it hasn't been dug. Yet.
+[129.7s] sound: distantStep
+[130.1s] sound: distantStep
+[130.5s] sound: distantStep
+[130.8s] sound: distantStep
+[131.2s] sound: distantStep
+[131.6s] sound: distantStep
+[131.9s] sound: distantStep
+[132.3s] sound: distantStep
+[132.7s] sound: distantStep
+[132.7s] sound: flicker
+[133.3s] INSPECT {"name":"New stone","tapWorked":true}
+[133.7s] [screenshot 14-inspect-New-stone.png: inspect-New stone]
+[134.2s] sound: distantStep
+[134.6s] sound: distantStep
+[134.9s] sound: distantStep
+[135.3s] sound: distantStep
+[135.7s] sound: distantStep
+[136.1s] sound: distantStep
+[136.4s] sound: distantStep
+[136.8s] sound: distantStep
+[137.2s] sound: distantStep
+[137.6s] sound: distantStep
+[137.9s] sound: distantStep
+[138.3s] sound: distantStep
+[138.7s] sound: distantStep
+[139.1s] sound: distantStep
+[139.5s] sound: distantStep
+[139.6s] sound: flicker
+[139.9s] sound: distantStep
+[140.2s] sound: distantStep
+[140.6s] sound: distantStep
+[141.0s] sound: distantStep
+[141.3s] sound: distantStep
+[141.7s] sound: distantStep
+[142.1s] sound: distantStep
+[142.5s] sound: distantStep
+[144.1s] sound: distantStep
+[144.5s] sound: distantStep
+[144.9s] sound: distantStep
+[145.3s] sound: distantStep
+[145.7s] sound: distantStep
+[146.1s] sound: distantStep
+[146.5s] sound: distantStep
+[146.6s] sound: flicker
+[146.8s] sound: distantStep
+[151.7s] sound: flicker
+[152.8s] TEXT (after inspecting):
+    You wind the handle. The chain rattles up out of the dark, link by link. Loud. So loud.
+[155.5s] sound: clatter
+[155.5s] sound: clatter
+[155.5s] sound: clatter
+[155.5s] sound: clatter
+[155.5s] sound: clatter
+[155.5s] sound: clatter
+[156.4s] sound: pickup
+[156.4s] TEXT (event):
+    In the bucket: an iron key, wrapped in a wet cloth.
+    Footsteps on the path. Coming fast. Hide.
+[156.4s] sound: distantStep
+[156.6s] INSPECT {"name":"Well","tapWorked":true}
+[156.6s] sound: distantStep
+[156.8s] sound: distantStep
+[157.1s] sound: distantStep
+[157.3s] sound: distantStep
+[157.6s] sound: distantStep
+[157.8s] sound: distantStep
+[157.8s] [screenshot 15-inspect-Well.png: inspect-Well]
+[158.0s] sound: distantStep
+[158.2s] sound: distantStep
+[158.4s] sound: distantStep
+[158.7s] sound: distantStep
+[158.9s] sound: distantStep
+[159.2s] sound: distantStep
+[159.4s] sound: distantStep
+[159.6s] sound: distantStep
+[159.6s] MISSING {"name":"Thick bush (hide)"}
+[159.8s] GOAL: Hide. Then open the gatehouse.
+[160.1s] sound: flicker
+[160.6s] [screenshot 16-event.png: event]
+[160.7s] sound: distantStep
+[161.1s] sound: distantStep
+[161.1s] CAUGHT {}
+[161.1s] sound: caught
+[162.0s] sound: flicker
+[162.0s] TEXT (event):
+    It heard you.
+    You're back where you last felt safe. Move slower. Stay quiet.
+[162.4s] [screenshot 17-event.png: event]
+[162.5s] sound: distantStep
+[162.8s] sound: distantStep
+[163.2s] sound: distantStep
+[163.7s] sound: distantStep
+[164.0s] sound: distantStep
+[164.4s] sound: distantStep
+[164.8s] sound: distantStep
+[165.2s] sound: distantStep
+[165.6s] sound: distantStep
+[165.9s] sound: distantStep
+[166.1s] [screenshot 18-event.png: event]
+[166.3s] sound: distantStep
+[167.3s] TEXT (after inspecting):
+    The stone angel. Its hands are over its ears.
+    It was facing the house before. Now it's facing you.
+[167.3s] sound: flicker
+[167.9s] [screenshot 19-event.png: event]
+[169.7s] STUCK {"at":[24,19]}
+[169.9s] TELEPORTED {"name":"Stone angel"}
+[171.2s] INSPECT {"name":"Stone angel","tapWorked":true}
+[171.5s] sound: flicker
+[171.8s] [screenshot 20-inspect-Stone-angel.png: inspect-Stone angel]
+[172.8s] sound: distantStep
+[173.1s] sound: distantStep
+[173.5s] sound: distantStep
+[173.8s] sound: distantStep
+[174.3s] sound: distantStep
+[174.6s] sound: distantStep
+[174.9s] sound: distantStep
+[175.3s] sound: distantStep
+[175.7s] sound: distantStep
+[175.8s] sound: flicker
+[176.1s] sound: distantStep
+[176.5s] sound: distantStep
+[182.4s] sound: flicker
+[183.9s] sound: distantStep
+[184.3s] sound: distantStep
+[184.7s] sound: distantStep
+[185.1s] sound: distantStep
+[185.4s] sound: distantStep
+[185.9s] sound: distantStep
+[186.2s] sound: distantStep
+[186.6s] sound: distantStep
+[186.9s] sound: distantStep
+[187.3s] sound: distantStep
+[187.7s] sound: distantStep
+[187.9s] sound: flicker
+[188.1s] sound: distantStep
+[188.5s] sound: distantStep
+[188.7s] sound: door
+[188.7s] TEXT (after inspecting):
+    The padlock opens with a dry click. You slip inside.
+[188.8s] sound: distantStep
+[189.2s] sound: distantStep
+[189.6s] sound: distantStep
+[190.0s] sound: distantStep
+[190.4s] sound: distantStep
+[190.7s] sound: distantStep
+[190.8s] GOAL: Call for help on the gatehouse phone.
+[191.1s] sound: distantStep
+[191.5s] sound: distantStep
+[191.8s] sound: distantStep
+[192.1s] sound: distantStep
+[192.6s] INSPECT {"name":"Gatehouse door","tapWorked":true}
+[193.3s] [screenshot 21-inspect-Gatehouse-door.png: inspect-Gatehouse door]
+[194.8s] sound: flicker
+[197.7s] TEXT (after inspecting):
+    A logbook. The last entry: "Mrs. H says do not let anyone in. Or out. Whatever they sound like."
+[199.3s] sound: flicker
+[201.7s] INSPECT {"name":"Gatekeeper's desk","tapWorked":true}
+[203.0s] [screenshot 22-inspect-Gatekeeper-s-desk.png: inspect-Gatekeeper's desk]
+[204.0s] TEXT (after inspecting):
+    You twist the copper wire across the cut ends with shaking fingers. The receiver hums.
+[206.8s] TEXT (event):
+    You dial 9-1-1. It rings once. Twice.
+    Eli grabs your arm and shakes his head, hard. Too late.
+    A calm voice answers: "Nine-one-one, what is your emergency?"
+    It's your mother's voice.
+    "Sweetheart? Is that you? Stay on the line. Keep talking. Keep talking to me."
+[207.9s] INSPECT {"name":"Gatehouse phone","tapWorked":true}
+[207.9s] sound: flicker
+[209.1s] [screenshot 23-inspect-Gatehouse-phone.png: inspect-Gatehouse phone]
+[211.1s] [screenshot 24-inspect-Gatehouse-phone.png: inspect-Gatehouse phone]
+[212.7s] sound: flicker
+[213.1s] [screenshot 25-inspect-Gatehouse-phone.png: inspect-Gatehouse phone]
+[215.3s] [screenshot 26-inspect-Gatehouse-phone.png: inspect-Gatehouse phone]
+[216.5s] sound: heartbeat
+[217.3s] sound: slam
+[217.8s] TEXT (event):
+    Every light in town goes out at once.
+    Far away, then nearer, then everywhere, a hundred telephones start to ring.
+    Eli scratches into the desk: WE LET IT OUT.
+[218.9s] [screenshot 27-inspect-Gatehouse-phone.png: inspect-Gatehouse phone]
+[222.3s] [screenshot 28-after-plan.png: after-plan]
+[224.5s] [screenshot 29-after-plan.png: after-plan]
+[234.4s] [screenshot 30-final.png: final]

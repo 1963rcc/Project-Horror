@@ -1,0 +1,292 @@
+EPISODE 8 PLAYTHROUGH
+Summary: {"completed":true,"catches":1,"objective":"Lead Mom out the front door.","stuck":2,"teleported":2,"tapMissed":1,"missing":[],"errors":[],"minutes":4.2}
+
+[0.6s] sound: whisper
+[0.6s] TEXT (event):
+    From the kitchen, Mom's voice, bright and normal: "Dinner's ready, sweetheart! Come and sit down!"
+[2.0s] TEXT (event):
+    You walk home through a town where nobody makes a sound. Not you. Not Eli. Not anyone.
+    Your house. Every light is on. Through the kitchen window: your mother, setting out three plates.
+    And upstairs, through your bedroom window, something small on your bed. A little house-shaped box.
+    You open your mouth to call her. Nothing comes out. You go inside.
+[5.8s] [screenshot 01-intro.png: intro]
+[8.6s] [screenshot 02-intro.png: intro]
+[8.7s] sound: flicker
+[13.8s] sound: flicker
+[14.0s] [screenshot 03-intro.png: intro]
+[14.3s] GOAL: Find Mom.
+[16.7s] [screenshot 04-intro.png: intro]
+[17.9s] TEXT (after inspecting):
+    Your coat. Mom's coat. And a third coat you've never seen, the exact size of you.
+[18.8s] [screenshot 05-start.png: start]
+[18.8s] INTRO-DONE {}
+[20.6s] sound: flicker
+[21.7s] INSPECT {"name":"Coat hooks","tapWorked":true}
+[22.9s] [screenshot 06-inspect-Coat-hooks.png: inspect-Coat hooks]
+[23.7s] sound: locked
+[23.7s] TEXT (after inspecting):
+    You're not leaving without her.
+[25.0s] sound: flicker
+[27.6s] INSPECT {"name":"Front door","tapWorked":true}
+[28.0s] [screenshot 07-inspect-Front-door.png: inspect-Front door]
+[33.2s] sound: flicker
+[34.1s] TEXT (after inspecting):
+    The TV is on, no sound. On the screen: your living room, from where the TV is. You, standing in it. Eli behind you. And behind Eli, very tall, something leaning down to listen.
+[37.9s] INSPECT {"name":"TV","tapWorked":true}
+[39.8s] sound: flicker
+[40.3s] [screenshot 08-inspect-TV.png: inspect-TV]
+[43.7s] TEXT (event):
+    A photo of you and Mom at the beach. Your face has been scratched out. Carefully. Nothing else is damaged.
+[45.2s] sound: flicker
+[47.0s] INSPECT {"name":"Family photo","tapWorked":false}
+[47.1s] TAP-MISSED {"name":"Family photo"}
+[48.9s] [screenshot 09-inspect-Family-photo.png: inspect-Family photo]
+[53.6s] sound: flicker
+[58.6s] sound: flicker
+[61.5s] TEXT (after inspecting):
+    Mom is standing at the counter with her back to you, humming. Thomas's song.
+    You reach out to touch her shoulder.
+    She turns around. Her face is smooth, like a thumb pressed into clay. Where her mouth should be, there's an ear.
+[65.3s] INSPECT {"name":"Mom?","tapWorked":true}
+[67.6s] sound: flicker
+[68.4s] sound: caught
+[68.9s] sound: flicker
+[68.9s] TEXT (event):
+    Gone. The kitchen is empty. Somewhere in the house, footsteps.
+    Upstairs, faintly, someone is crying with their hand over their mouth. The real Mom.
+[70.1s] sound: distantStep
+[70.3s] [screenshot 10-inspect-Mom-.png: inspect-Mom?]
+[70.5s] sound: distantStep
+[70.9s] sound: distantStep
+[71.3s] sound: distantStep
+[71.6s] sound: distantStep
+[72.0s] sound: distantStep
+[72.3s] sound: distantStep
+[72.7s] sound: distantStep
+[73.1s] sound: distantStep
+[73.4s] [screenshot 11-event.png: event]
+[73.5s] sound: distantStep
+[73.7s] GOAL: Find the real Mom. Upstairs.
+[73.8s] sound: distantStep
+[74.2s] sound: distantStep
+[74.2s] sound: breath
+[74.2s] TEXT (event):
+    It has to stoop to fit under your ceilings. It knows every creaky board in this house. It's lived here for weeks.
+[74.6s] sound: distantStep
+[74.9s] sound: distantStep
+[75.3s] sound: distantStep
+[75.9s] [screenshot 12-event.png: event]
+[76.2s] sound: flicker
+[76.5s] sound: distantStep
+[76.9s] sound: distantStep
+[77.3s] sound: distantStep
+[77.6s] sound: distantStep
+[78.0s] sound: distantStep
+[78.5s] sound: distantStep
+[78.8s] sound: distantStep
+[79.2s] sound: distantStep
+[79.5s] sound: distantStep
+[79.9s] sound: distantStep
+[80.3s] sound: distantStep
+[80.7s] sound: distantStep
+[81.1s] sound: distantStep
+[81.4s] sound: distantStep
+[81.9s] sound: distantStep
+[82.2s] sound: distantStep
+[82.6s] sound: distantStep
+[83.0s] sound: distantStep
+[83.0s] sound: flicker
+[83.3s] sound: distantStep
+[83.8s] sound: distantStep
+[84.7s] sound: distantStep
+[85.0s] sound: distantStep
+[85.4s] sound: distantStep
+[85.8s] sound: distantStep
+[86.2s] sound: distantStep
+[86.5s] sound: distantStep
+[86.9s] sound: distantStep
+[87.3s] sound: distantStep
+[87.7s] sound: flicker
+[87.7s] sound: distantStep
+[88.2s] sound: distantStep
+[88.5s] sound: distantStep
+[88.9s] sound: distantStep
+[89.3s] sound: distantStep
+[89.7s] sound: distantStep
+[90.1s] sound: distantStep
+[90.5s] sound: distantStep
+[90.8s] sound: distantStep
+[91.2s] sound: distantStep
+[91.6s] sound: distantStep
+[92.7s] sound: distantStep
+[94.0s] TEXT (after inspecting):
+    The phone is ringing. You lift it. On the line, your own voice: "Hello? Who is this? Hello?"
+    You hang up. Your hands are shaking.
+[95.0s] sound: flicker
+[97.9s] INSPECT {"name":"Phone","tapWorked":true}
+[99.2s] [screenshot 13-inspect-Phone.png: inspect-Phone]
+[101.3s] [screenshot 14-inspect-Phone.png: inspect-Phone]
+[101.6s] sound: distantStep
+[102.1s] sound: distantStep
+[102.4s] sound: distantStep
+[102.9s] sound: distantStep
+[103.2s] sound: distantStep
+[103.5s] sound: flicker
+[103.6s] sound: distantStep
+[103.8s] CAUGHT {}
+[103.8s] sound: caught
+[104.8s] sound: flicker
+[104.8s] TEXT (event):
+    It heard you.
+    You're back where you last felt safe. Move slower. Stay quiet.
+[105.3s] sound: distantStep
+[105.8s] sound: distantStep
+[106.1s] sound: distantStep
+[106.5s] sound: distantStep
+[106.9s] sound: distantStep
+[107.2s] sound: distantStep
+[107.6s] sound: distantStep
+[107.9s] sound: distantStep
+[108.2s] sound: flicker
+[108.3s] sound: distantStep
+[108.7s] [screenshot 15-event.png: event]
+[108.7s] sound: distantStep
+[109.8s] TEXT (after inspecting):
+    Every letter you've ever written to Eli is pinned to your bedroom wall. Dozens of them.
+    Some of the words have been circled. Your name, over and over. And: HOUSE. TOGETHER. SECRET. QUIET.
+[112.1s] STUCK {"at":[18,31]}
+[112.2s] TELEPORTED {"name":"Pinned letters"}
+[113.1s] sound: flicker
+[113.7s] INSPECT {"name":"Pinned letters","tapWorked":true}
+[117.4s] [screenshot 16-inspect-Pinned-letters.png: inspect-Pinned letters]
+[118.9s] sound: flicker
+[119.5s] TEXT (after inspecting):
+    Your closet. You always hide in here. Everybody knows that.
+    You stop with your hand on the door. It knows that too. You don't open it.
+[123.3s] INSPECT {"name":"Your closet","tapWorked":true}
+[124.0s] [screenshot 17-inspect-Your-closet.png: inspect-Your closet]
+[124.2s] sound: flicker
+[129.2s] sound: flicker
+[129.2s] sound: whisper
+[129.2s] TEXT (event):
+    From your bedroom, Mom's voice: "In here, sweetheart." From the bathroom, someone trying very hard not to cry.
+[129.4s] sound: distantStep
+[129.8s] sound: distantStep
+[131.3s] sound: flicker
+[134.4s] [screenshot 18-event.png: event]
+[135.6s] sound: flicker
+[140.7s] sound: flicker
+[141.6s] sound: distantStep
+[142.0s] sound: distantStep
+[143.2s] sound: distantStep
+[143.5s] sound: distantStep
+[143.9s] sound: distantStep
+[144.2s] TEXT (after inspecting):
+    Mom is curled up in the dry bathtub, hands pressed over her ears, eyes squeezed shut.
+    You touch her arm. She opens her eyes and looks straight through you, at the wall.
+    She can't see you. She can't hear you. But when your flashlight crosses her face, she follows it. Like a moth.
+[144.3s] sound: distantStep
+[144.7s] sound: distantStep
+[145.4s] sound: distantStep
+[145.7s] sound: distantStep
+[146.0s] sound: flicker
+[146.1s] sound: distantStep
+[146.5s] sound: distantStep
+[146.8s] sound: distantStep
+[147.3s] sound: distantStep
+[147.6s] sound: distantStep
+[148.0s] sound: distantStep
+[148.0s] INSPECT {"name":"Bathtub","tapWorked":true}
+[148.4s] sound: distantStep
+[148.7s] sound: distantStep
+[149.1s] sound: distantStep
+[149.2s] [screenshot 19-inspect-Bathtub.png: inspect-Bathtub]
+[149.5s] sound: distantStep
+[149.9s] sound: distantStep
+[150.2s] sound: distantStep
+[150.6s] sound: distantStep
+[151.8s] [screenshot 20-inspect-Bathtub.png: inspect-Bathtub]
+[152.9s] GOAL: Get the music box from your room.
+[153.0s] sound: flicker
+[153.4s] sound: distantStep
+[153.7s] sound: distantStep
+[154.1s] sound: distantStep
+[154.5s] sound: distantStep
+[154.9s] [screenshot 21-inspect-Bathtub.png: inspect-Bathtub]
+[154.9s] sound: distantStep
+[155.3s] sound: distantStep
+[155.7s] sound: distantStep
+[156.1s] sound: distantStep
+[156.4s] sound: distantStep
+[156.8s] sound: distantStep
+[157.0s] TEXT (after inspecting):
+    In the mirror: the bathroom, the tub, Eli. You are not in it.
+[157.2s] sound: distantStep
+[157.3s] sound: flicker
+[157.5s] sound: distantStep
+[157.9s] sound: distantStep
+[158.3s] sound: distantStep
+[158.7s] sound: distantStep
+[159.1s] sound: distantStep
+[159.5s] sound: distantStep
+[159.8s] sound: distantStep
+[160.2s] sound: distantStep
+[160.6s] sound: distantStep
+[160.9s] INSPECT {"name":"Mirror","tapWorked":true}
+[161.0s] sound: distantStep
+[161.3s] sound: distantStep
+[161.5s] [screenshot 22-inspect-Mirror.png: inspect-Mirror]
+[161.7s] sound: distantStep
+[162.1s] sound: distantStep
+[162.5s] sound: distantStep
+[162.9s] sound: distantStep
+[163.2s] sound: distantStep
+[163.4s] sound: flicker
+[169.7s] sound: flicker
+[176.5s] sound: pickup
+[176.5s] TEXT (after inspecting):
+    On your pillow: Thomas's music box. The house-shaped one from the parlor. Its key is back in the side.
+    Under it, a note in your own handwriting. You never wrote it: COME BACK TO THE HOUSE. BRING IT. KEEP QUIET.
+[176.8s] sound: flicker
+[180.3s] INSPECT {"name":"Your bed","tapWorked":true}
+[181.5s] [screenshot 23-inspect-Your-bed.png: inspect-Your bed]
+[182.2s] GOAL: Lead Mom out the front door.
+[185.4s] sound: flicker
+[192.1s] sound: flicker
+[196.7s] sound: flicker
+[201.6s] sound: flicker
+[205.1s] TEXT (after inspecting):
+    Mom's bed. The pillow is soaked. She's been crying with her hands over her ears.
+[209.0s] INSPECT {"name":"Mom's bed","tapWorked":true}
+[209.9s] [screenshot 24-inspect-Mom-s-bed.png: inspect-Mom's bed]
+[210.6s] sound: flicker
+[215.4s] sound: flicker
+[218.8s] sound: distantStep
+[219.1s] sound: distantStep
+[219.9s] sound: distantStep
+[220.2s] sound: distantStep
+[222.1s] sound: flicker
+[223.6s] sound: distantStep
+[224.0s] sound: distantStep
+[224.4s] sound: distantStep
+[224.8s] sound: distantStep
+[225.2s] sound: distantStep
+[226.2s] sound: door
+[226.2s] TEXT (after inspecting):
+    The front door swings open by itself. Cold night air.
+    Mom walks past you, out into the street, following the moonlight now instead of your torch. She doesn't look back. She doesn't know you were ever there.
+    Across the street, a neighbour opens their door for her. She's safe. She just can't see you.
+    Eli takes your hand. He writes one word on your palm, slowly: T-O-G-E-T-H-E-R.
+    You both turn and look up the hill, toward the Hale house. Every window is lit.
+[228.5s] STUCK {"at":[18,12]}
+[228.6s] TELEPORTED {"name":"Front door"}
+[229.3s] sound: flicker
+[230.0s] INSPECT {"name":"Front door","tapWorked":true}
+[230.5s] [screenshot 25-inspect-Front-door.png: inspect-Front door]
+[233.8s] [screenshot 26-inspect-Front-door.png: inspect-Front door]
+[235.8s] sound: flicker
+[237.3s] [screenshot 27-inspect-Front-door.png: inspect-Front door]
+[240.0s] sound: heartbeat
+[242.2s] [screenshot 28-inspect-Front-door.png: inspect-Front door]
+[244.0s] sound: flicker
+[250.6s] [screenshot 29-final.png: final]

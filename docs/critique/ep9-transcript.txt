@@ -1,0 +1,366 @@
+EPISODE 9 PLAYTHROUGH
+Summary: {"completed":true,"catches":5,"objective":"Follow Margaret's chalk arrows to the heart of the walls.","stuck":5,"teleported":5,"tapMissed":1,"missing":[],"errors":[],"minutes":3.5}
+
+[2.2s] TEXT (event):
+    The Hale house is loud now. Every quilt has been torn down, every cotton plug pulled out. It wants to hear.
+    Behind the nursery wallpaper there's a hole, just big enough to crawl through. Margaret's map leads in.
+    Inside the walls the passages are so narrow you have to turn sideways. The plaster is warm. It moves, slowly. In. Out.
+    (Tap a wall near you to knock on it. The sound draws it there, instead of to you.)
+[4.4s] sound: breath
+[4.4s] sound: flicker
+[7.4s] [screenshot 01-intro.png: intro]
+[8.3s] sound: flicker
+[8.9s] sound: breath
+[8.9s] sound: flicker
+[10.6s] [screenshot 02-intro.png: intro]
+[13.5s] sound: breath
+[13.5s] sound: flicker
+[14.3s] GOAL: Follow Margaret's chalk arrows to the heart of the walls.
+[14.8s] sound: flicker
+[16.7s] [screenshot 03-intro.png: intro]
+[17.9s] sound: breath
+[17.9s] sound: flicker
+[18.9s] [screenshot 04-start.png: start]
+[18.9s] INTRO-DONE {}
+[20.6s] sound: distantStep
+[22.4s] sound: breath
+[22.4s] sound: flicker
+[23.7s] sound: flicker
+[24.3s] TEXT (after inspecting):
+    A chalk arrow on the floorboards, pointing on. Beside it, a tiny M.
+[27.0s] sound: breath
+[27.0s] sound: flicker
+[28.1s] INSPECT {"name":"Chalk arrow","tapWorked":true}
+[29.7s] sound: flicker
+[31.4s] sound: breath
+[31.4s] sound: flicker
+[33.5s] TEXT (after inspecting):
+    A chalk arrow. Under it, Margaret has written: KEEP GOING.
+[34.2s] sound: flicker
+[35.4s] sound: distantStep
+[35.8s] sound: distantStep
+[35.9s] sound: breath
+[35.9s] sound: flicker
+[36.2s] sound: distantStep
+[36.5s] sound: distantStep
+[36.9s] sound: distantStep
+[37.4s] sound: distantStep
+[37.5s] INSPECT {"name":"Chalk arrow","tapWorked":true}
+[37.8s] sound: distantStep
+[38.2s] [screenshot 05-inspect-Chalk-arrow.png: inspect-Chalk arrow]
+[38.4s] sound: flicker
+[40.4s] sound: breath
+[40.4s] sound: flicker
+[42.4s] sound: flicker
+[45.0s] sound: breath
+[45.0s] sound: flicker
+[47.8s] sound: flicker
+[49.4s] sound: breath
+[49.4s] sound: flicker
+[50.1s] sound: distantStep
+[50.4s] sound: distantStep
+[50.8s] sound: distantStep
+[51.2s] sound: distantStep
+[51.5s] sound: distantStep
+[51.9s] sound: distantStep
+[52.3s] sound: distantStep
+[52.7s] sound: distantStep
+[52.8s] sound: breath
+[52.8s] TEXT (event):
+    In here it has to fold itself almost in half. It doesn't mind. This is its home.
+[53.0s] sound: distantStep
+[53.3s] sound: flicker
+[53.5s] sound: distantStep
+[53.7s] CAUGHT {}
+[53.7s] sound: caught
+[53.9s] sound: distantStep
+[54.0s] sound: breath
+[54.0s] sound: flicker
+[54.6s] sound: flicker
+[54.6s] TEXT (event):
+    It heard you.
+    You're back where you last felt safe. Move slower. Stay quiet.
+[58.5s] sound: breath
+[58.5s] sound: flicker
+[59.3s] sound: distantStep
+[59.3s] sound: flicker
+[59.7s] sound: distantStep
+[59.9s] TEXT (after inspecting):
+    A tin soldier and three marbles, lined up very neatly.
+[60.1s] sound: distantStep
+[60.4s] sound: distantStep
+[60.8s] sound: distantStep
+[61.0s] [screenshot 06-event.png: event]
+[61.3s] sound: distantStep
+[61.7s] sound: distantStep
+[62.0s] sound: distantStep
+[62.3s] STUCK {"at":[5,30]}
+[62.4s] TELEPORTED {"name":"Thomas's things"}
+[62.4s] sound: distantStep
+[62.8s] sound: distantStep
+[62.9s] sound: breath
+[62.9s] sound: flicker
+[63.1s] sound: distantStep
+[63.5s] sound: distantStep
+[63.9s] INSPECT {"name":"Thomas's things","tapWorked":true}
+[64.0s] sound: distantStep
+[64.4s] sound: distantStep
+[64.7s] sound: distantStep
+[65.0s] sound: distantStep
+[65.4s] sound: distantStep
+[65.8s] sound: distantStep
+[66.2s] sound: distantStep
+[66.6s] sound: distantStep
+[67.0s] sound: distantStep
+[67.4s] sound: flicker
+[67.4s] sound: distantStep
+[67.5s] sound: breath
+[67.5s] sound: flicker
+[67.9s] sound: distantStep
+[68.3s] sound: distantStep
+[68.7s] sound: distantStep
+[69.1s] sound: distantStep
+[69.5s] sound: distantStep
+[69.9s] sound: distantStep
+[70.3s] sound: distantStep
+[70.7s] sound: distantStep
+[71.1s] sound: distantStep
+[71.5s] sound: distantStep
+[72.0s] sound: distantStep
+[72.0s] sound: breath
+[72.0s] sound: flicker
+[72.3s] sound: distantStep
+[72.7s] sound: distantStep
+[73.1s] sound: distantStep
+[73.5s] sound: distantStep
+[74.0s] sound: distantStep
+[74.2s] sound: whisper
+[74.2s] TEXT (event):
+    From somewhere close, a child humming. Thomas's song. Off-key. Patient.
+[74.3s] sound: distantStep
+[74.6s] sound: flicker
+[74.8s] sound: distantStep
+[75.1s] sound: distantStep
+[75.6s] sound: distantStep
+[76.0s] sound: distantStep
+[76.5s] sound: breath
+[76.5s] sound: flicker
+[76.5s] sound: distantStep
+[76.9s] sound: distantStep
+[77.3s] sound: distantStep
+[77.7s] sound: distantStep
+[78.0s] sound: distantStep
+[78.4s] sound: distantStep
+[78.8s] sound: distantStep
+[79.2s] sound: distantStep
+[79.5s] sound: distantStep
+[79.9s] sound: distantStep
+[80.3s] sound: distantStep
+[80.6s] sound: distantStep
+[81.0s] sound: breath
+[81.0s] sound: flicker
+[81.0s] sound: distantStep
+[81.4s] sound: distantStep
+[81.7s] sound: distantStep
+[82.2s] sound: distantStep
+[82.5s] sound: flicker
+[82.6s] sound: distantStep
+[82.6s] CAUGHT {}
+[82.6s] sound: caught
+[83.5s] sound: flicker
+[83.5s] TEXT (event):
+    It heard you.
+    You're back where you last felt safe. Move slower. Stay quiet.
+[85.4s] sound: breath
+[85.4s] sound: flicker
+[88.7s] TEXT (after inspecting):
+    A chalk arrow. Under it, Margaret has written: NEARLY.
+[90.0s] sound: breath
+[90.0s] sound: flicker
+[91.0s] STUCK {"at":[6,28]}
+[91.0s] sound: flicker
+[91.2s] TELEPORTED {"name":"Chalk arrow"}
+[92.6s] INSPECT {"name":"Chalk arrow","tapWorked":true}
+[93.3s] [screenshot 07-inspect-Chalk-arrow.png: inspect-Chalk arrow]
+[94.4s] sound: breath
+[94.4s] sound: flicker
+[97.9s] sound: flicker
+[99.0s] sound: breath
+[99.0s] sound: flicker
+[103.5s] sound: breath
+[103.5s] sound: flicker
+[104.2s] sound: flicker
+[107.9s] sound: breath
+[107.9s] sound: flicker
+[109.7s] sound: distantStep
+[109.8s] sound: flicker
+[110.2s] sound: distantStep
+[110.5s] sound: distantStep
+[110.8s] sound: distantStep
+[111.2s] sound: distantStep
+[111.6s] sound: distantStep
+[112.0s] sound: distantStep
+[112.4s] sound: distantStep
+[112.4s] sound: breath
+[112.4s] sound: flicker
+[112.7s] sound: distantStep
+[113.1s] sound: distantStep
+[113.5s] sound: distantStep
+[113.8s] sound: distantStep
+[114.2s] sound: distantStep
+[114.5s] sound: distantStep
+[115.3s] sound: distantStep
+[115.7s] sound: distantStep
+[115.8s] CAUGHT {}
+[115.8s] sound: caught
+[116.1s] sound: distantStep
+[116.7s] sound: flicker
+[116.7s] TEXT (event):
+    It heard you.
+    You're back where you last felt safe. Move slower. Stay quiet.
+[116.9s] sound: breath
+[116.9s] sound: flicker
+[120.8s] [screenshot 08-event.png: event]
+[121.0s] sound: distantStep
+[121.4s] sound: distantStep
+[121.4s] sound: breath
+[121.4s] sound: flicker
+[121.6s] sound: flicker
+[121.8s] sound: distantStep
+[122.0s] TEXT (after inspecting):
+    Through a crack in the plaster: the dining room. Four places set. Someone is sitting in every chair, perfectly still.
+[122.2s] sound: distantStep
+[122.5s] sound: distantStep
+[122.9s] sound: distantStep
+[123.3s] sound: distantStep
+[123.7s] sound: distantStep
+[124.1s] sound: distantStep
+[124.3s] STUCK {"at":[6,29]}
+[124.5s] TELEPORTED {"name":"Crack in the plaster"}
+[124.5s] sound: distantStep
+[124.9s] sound: distantStep
+[125.2s] sound: distantStep
+[125.6s] sound: distantStep
+[126.0s] INSPECT {"name":"Crack in the plaster","tapWorked":true}
+[126.0s] sound: breath
+[126.0s] sound: flicker
+[126.0s] sound: distantStep
+[126.4s] sound: distantStep
+[126.8s] sound: distantStep
+[127.2s] sound: distantStep
+[127.6s] sound: distantStep
+[127.8s] CAUGHT {}
+[127.8s] sound: caught
+[127.9s] sound: distantStep
+[128.3s] sound: distantStep
+[128.7s] sound: flicker
+[128.7s] TEXT (event):
+    It heard you.
+    You're back where you last felt safe. Move slower. Stay quiet.
+[130.4s] sound: breath
+[130.4s] sound: flicker
+[133.1s] sound: flicker
+[133.5s] TEXT (after inspecting):
+    A chalk arrow. Under it, Margaret has written: DON'T ANSWER HIM.
+[134.1s] [screenshot 09-event.png: event]
+[134.9s] sound: breath
+[134.9s] sound: flicker
+[135.8s] STUCK {"at":[5,29]}
+[135.9s] TELEPORTED {"name":"Chalk arrow"}
+[137.4s] INSPECT {"name":"Chalk arrow","tapWorked":true}
+[138.0s] [screenshot 10-inspect-Chalk-arrow.png: inspect-Chalk arrow]
+[138.3s] sound: flicker
+[139.4s] sound: breath
+[139.4s] sound: flicker
+[143.6s] TEXT (after inspecting):
+    A chalk arrow. Under it, Margaret has written: HE IS STILL LITTLE.
+[144.0s] sound: breath
+[144.0s] sound: flicker
+[145.0s] sound: flicker
+[147.5s] INSPECT {"name":"Chalk arrow","tapWorked":true}
+[148.4s] sound: breath
+[148.4s] sound: flicker
+[149.9s] sound: flicker
+[153.0s] sound: breath
+[153.0s] sound: flicker
+[153.5s] TEXT (after inspecting):
+    Through a crack: the parlor. The music box table is empty. The sheeted armchair is empty too. The sheet is on the floor.
+[155.0s] sound: flicker
+[157.4s] sound: breath
+[157.4s] sound: flicker
+[157.5s] INSPECT {"name":"Crack in the plaster","tapWorked":true}
+[158.3s] sound: distantStep
+[158.6s] sound: distantStep
+[159.0s] [screenshot 11-inspect-Crack-in-the-plaster.png: inspect-Crack in the plaster]
+[159.0s] sound: distantStep
+[159.4s] sound: distantStep
+[159.7s] sound: distantStep
+[160.1s] sound: distantStep
+[160.5s] sound: distantStep
+[160.6s] TEXT (after inspecting):
+    A chalk arrow. Under it, Margaret has written: HE DOESN'T KNOW.
+[160.6s] sound: flicker
+[161.4s] sound: distantStep
+[161.9s] sound: distantStep
+[162.0s] sound: breath
+[162.0s] sound: flicker
+[162.2s] sound: distantStep
+[162.6s] sound: distantStep
+[163.0s] sound: distantStep
+[163.3s] sound: distantStep
+[163.7s] CAUGHT {}
+[163.7s] sound: caught
+[163.8s] sound: distantStep
+[164.5s] INSPECT {"name":"Chalk arrow","tapWorked":true}
+[164.6s] sound: flicker
+[164.6s] TEXT (event):
+    It heard you.
+    You're back where you last felt safe. Move slower. Stay quiet.
+[166.4s] sound: breath
+[166.4s] sound: flicker
+[168.4s] sound: flicker
+[168.6s] [screenshot 12-event.png: event]
+[169.6s] TEXT (after inspecting):
+    A chalk arrow. Under it, Margaret has written: BE KIND TO HIM.
+[170.3s] [screenshot 13-event.png: event]
+[170.9s] sound: breath
+[170.9s] sound: flicker
+[172.0s] STUCK {"at":[5,29]}
+[172.1s] TELEPORTED {"name":"Chalk arrow"}
+[173.5s] INSPECT {"name":"Chalk arrow","tapWorked":true}
+[174.6s] sound: distantStep
+[174.9s] sound: distantStep
+[175.3s] sound: distantStep
+[175.5s] sound: breath
+[175.5s] sound: flicker
+[175.7s] sound: distantStep
+[176.0s] sound: distantStep
+[176.3s] sound: flicker
+[180.0s] sound: breath
+[180.0s] sound: flicker
+[181.2s] sound: distantStep
+[182.1s] TEXT (event):
+    The heart of the walls is a little room made of plaster and forty years of dust.
+    In the middle of it sits a small boy, cross-legged, seven years old. His pyjamas are from 1985. His feet are bare.
+    Thomas Hale looks up at you. Then at Eli. Then at the music box in your hands.
+    He holds out his hands for it. You give it to him.
+    He turns the key, just one click. One note.
+    And Thomas laughs.
+[183.2s] sound: flicker
+[185.4s] INSPECT {"name":"A little boy","tapWorked":false}
+[185.5s] TAP-MISSED {"name":"A little boy"}
+[188.4s] sound: flicker
+[192.7s] [screenshot 14-inspect-A-little-boy.png: inspect-A little boy]
+[194.1s] sound: flicker
+[194.7s] [screenshot 15-inspect-A-little-boy.png: inspect-A little boy]
+[195.3s] sound: heartbeat
+[195.7s] TEXT (event):
+    It's the first real laugh anyone has made in this house in forty years.
+    Every wall in the house screams back.
+[196.6s] [screenshot 16-inspect-A-little-boy.png: inspect-A little boy]
+[198.1s] [screenshot 17-inspect-A-little-boy.png: inspect-A little boy]
+[199.2s] sound: flicker
+[199.2s] sound: scream
+[199.2s] sound: scream
+[199.2s] sound: slam
+[210.5s] [screenshot 18-final.png: final]

@@ -1,0 +1,252 @@
+EPISODE 1 PLAYTHROUGH
+Summary: {"completed":true,"catches":0,"objective":"Find Eli.","stuck":2,"teleported":2,"tapMissed":3,"missing":[],"errors":[],"minutes":6.5}
+
+[1.8s] sound: pickup
+[4.5s] [screenshot 01-home-screen.png: home-screen]
+[6.0s] sound: flicker
+[7.3s] [screenshot 02-level-select.png: level-select]
+[8.3s] sound: pickup
+[8.3s] GOAL: Find the nursery at the end of the long hall.
+[8.3s] TEXT (event):
+    The Hale house. Eli's bike is still lying in the weeds by the gate.
+[10.2s] sound: door
+[10.4s] sound: flicker
+[11.0s] TEXT (event):
+    Behind you, the front door eases shut. Click.
+    (Tap things close to you to look at them. Tap the letter to read it again.)
+[15.2s] [screenshot 03-letter.png: letter]
+[16.0s] sound: flicker
+[19.0s] [screenshot 04-start.png: start]
+[19.0s] INTRO-DONE {}
+[19.6s] [screenshot 05-event.png: event]
+[21.0s] sound: flicker
+[25.8s] TEXT (after inspecting):
+    A stitched sampler, framed by the door:
+    A QUIET HOUSE IS A SAFE HOUSE.
+    Underneath, in newer, shakier thread: so please. please. keep quiet.
+[29.2s] sound: flicker
+[33.9s] INSPECT {"name":"Sampler","tapWorked":true}
+[34.1s] TEXT (after inspecting):
+    Four coats on the hooks. One is small enough for a child.
+    All of the pockets are stuffed with cotton wool.
+[34.4s] [screenshot 06-inspect-Sampler.png: inspect-Sampler]
+[36.5s] sound: flicker
+[41.8s] sound: flicker
+[42.1s] INSPECT {"name":"Coat rack","tapWorked":true}
+[42.6s] [screenshot 07-inspect-Coat-rack.png: inspect-Coat rack]
+[46.3s] sound: whisper
+[46.7s] sound: flicker
+[48.5s] sound: flicker
+[51.6s] TEXT (event):
+    A grandfather clock. Its pendulum has been pulled out and laid at its feet.
+    Someone wanted the ticking to stop.
+[56.4s] sound: flicker
+[59.1s] INSPECT {"name":"Grandfather clock","tapWorked":false}
+[59.2s] TAP-MISSED {"name":"Grandfather clock"}
+[60.7s] [screenshot 08-inspect-Grandfather-clock.png: inspect-Grandfather clock]
+[63.0s] sound: flicker
+[67.0s] TEXT (after inspecting):
+    Pencil lines on the wallpaper, at a child's height.
+    THOMAS, age 5. THOMAS, age 6. THOMAS, age 7.
+    The marks stop at seven.
+[70.7s] sound: flicker
+[75.0s] INSPECT {"name":"Pencil marks","tapWorked":true}
+[76.1s] sound: flicker
+[76.5s] sound: locked
+[76.5s] TEXT (after inspecting):
+    A door at the end of the hall. A child's name is painted on it: THOMAS.
+    It's locked. The keyhole is stuffed with cotton, and someone has scratched into the paint:
+    DON'T LET HIM OUT.
+[76.5s] GOAL: Find Mrs. Hale's diary. It says where the key is.
+[77.2s] [screenshot 09-inspect-Pencil-marks.png: inspect-Pencil marks]
+[78.7s] [screenshot 10-inspect-Pencil-marks.png: inspect-Pencil marks]
+[84.6s] INSPECT {"name":"Nursery door","tapWorked":true}
+[84.8s] sound: flicker
+[85.6s] [screenshot 11-inspect-Nursery-door.png: inspect-Nursery door]
+[88.2s] [screenshot 12-inspect-Nursery-door.png: inspect-Nursery door]
+[93.2s] sound: flicker
+[98.4s] TEXT (after inspecting):
+    A family portrait. A mother, a father, a girl, and a little boy.
+    The boy's face has been scratched out. Carefully. Nothing else is damaged.
+[99.1s] sound: flicker
+[105.0s] STUCK {"at":[13,25]}
+[105.2s] TELEPORTED {"name":"Family portrait"}
+[106.3s] sound: flicker
+[106.5s] INSPECT {"name":"Family portrait","tapWorked":true}
+[107.4s] TEXT (event):
+    Cold ashes and half-burnt paper.
+    One scrap survived the fire: "...it only comes when it hears you..."
+[107.5s] [screenshot 13-inspect-Family-portrait.png: inspect-Family portrait]
+[112.5s] sound: flicker
+[115.0s] INSPECT {"name":"Fireplace","tapWorked":false}
+[115.0s] TAP-MISSED {"name":"Fireplace"}
+[115.2s] TEXT (after inspecting):
+    A little music box, shaped like a house. THOMAS is painted over the door.
+    There's a hole in the side for a winding key, but the key is missing.
+[115.9s] [screenshot 14-inspect-Fireplace.png: inspect-Fireplace]
+[117.3s] sound: flicker
+[123.4s] INSPECT {"name":"Music box","tapWorked":true}
+[123.5s] TEXT (after inspecting):
+    Dust sheets over the furniture.
+    Under this one, the shape of someone sitting very, very still.
+[124.9s] sound: flicker
+[126.4s] [screenshot 15-inspect-Music-box.png: inspect-Music box]
+[131.3s] sound: flicker
+[131.6s] INSPECT {"name":"Sheeted armchair","tapWorked":true}
+[132.0s] [screenshot 16-inspect-Sheeted-armchair.png: inspect-Sheeted armchair]
+[133.9s] [screenshot 17-inspect-Sheeted-armchair.png: inspect-Sheeted armchair]
+[138.3s] sound: flicker
+[147.1s] sound: flicker
+[154.2s] sound: flicker
+[157.0s] TEXT (event):
+    A diary lies open on the desk. Mrs. Hale's handwriting.
+    "Day 40. Thomas laughed at supper. Only once. That night the knocking started inside the walls."
+    "Day 46. It copies us now. Last night it called Margaret down to the cellar. In my voice."
+    "Day 51. I have locked the nursery and hidden the key in Thomas's music box. Only his song will open it."
+    The rest of the pages have been torn out.
+[162.6s] sound: flicker
+[164.5s] INSPECT {"name":"Diary","tapWorked":false}
+[164.6s] TAP-MISSED {"name":"Diary"}
+[165.7s] [screenshot 18-inspect-Diary.png: inspect-Diary]
+[168.1s] sound: flicker
+[169.4s] GOAL: Find Thomas's music box.
+[171.0s] [screenshot 19-inspect-Diary.png: inspect-Diary]
+[171.5s] TEXT (after inspecting):
+    Cotton wool is stuffed between the pages of every book. Even the books have been made quiet.
+[173.9s] [screenshot 20-inspect-Diary.png: inspect-Diary]
+[176.1s] sound: flicker
+[176.2s] [screenshot 21-inspect-Diary.png: inspect-Diary]
+[179.6s] INSPECT {"name":"Bookshelf","tapWorked":true}
+[180.8s] [screenshot 22-inspect-Bookshelf.png: inspect-Bookshelf]
+[183.0s] sound: flicker
+[187.2s] sound: flicker
+[193.9s] sound: distantStep
+[193.9s] sound: distantStep
+[193.9s] sound: distantStep
+[193.9s] sound: distantStep
+[193.9s] sound: distantStep
+[193.9s] sound: distantStep
+[195.8s] TEXT (event):
+    Footsteps, somewhere above you. Slow. Then nothing.
+[196.0s] sound: flicker
+[199.4s] TEXT (after inspecting):
+    The table is set for four.
+    Every fork and knife is wrapped in a napkin, so nothing can clink.
+[201.8s] sound: flicker
+[207.4s] sound: flicker
+[207.4s] INSPECT {"name":"Dining table","tapWorked":true}
+[207.8s] [screenshot 23-inspect-Dining-table.png: inspect-Dining table]
+[209.7s] [screenshot 24-inspect-Dining-table.png: inspect-Dining table]
+[210.1s] TEXT (after inspecting):
+    The sideboard drawer. Silverware, every piece wrapped in felt.
+    Underneath it all: a tiny brass winding key. The kind for a toy, or a music box.
+[214.6s] sound: pickup
+[214.6s] GOAL: Wind Thomas's music box.
+[215.5s] sound: flicker
+[218.3s] INSPECT {"name":"Sideboard","tapWorked":true}
+[220.5s] sound: flicker
+[221.1s] [screenshot 25-inspect-Sideboard.png: inspect-Sideboard]
+[222.0s] sound: creak
+[226.6s] sound: flicker
+[229.5s] TEXT (after inspecting):
+    A telephone on the wall. The cord has been cut.
+    Beside it, pencilled on the plaster: DON'T CALL FOR HELP. IT ANSWERS.
+[233.3s] sound: flicker
+[237.6s] INSPECT {"name":"Telephone","tapWorked":true}
+[237.7s] TEXT (after inspecting):
+    A shopping list is pinned to the icebox.
+    "cotton wool. felt. nails. more cotton wool."
+    At the bottom, in a child's writing: "and pleese can I sing on my birthday"
+[239.5s] sound: flicker
+[239.8s] [screenshot 26-inspect-Telephone.png: inspect-Telephone]
+[245.8s] INSPECT {"name":"Icebox","tapWorked":true}
+[247.2s] sound: flicker
+[249.5s] [screenshot 27-inspect-Icebox.png: inspect-Icebox]
+[252.4s] TEXT (after inspecting):
+    Eli's phone, face down on the floor. The screen is cracked. 1% battery.
+    An unsent message: "theres someone else in here. it keeps telling me to keep qu"
+[253.7s] sound: flicker
+[257.0s] sound: flicker
+[257.0s] TEXT (event):
+    The screen goes dark.
+[258.9s] STUCK {"at":[28,15]}
+[259.1s] TELEPORTED {"name":"Eli's phone"}
+[260.5s] INSPECT {"name":"Eli's phone","tapWorked":true}
+[261.9s] sound: flicker
+[263.5s] [screenshot 28-inspect-Eli-s-phone.png: inspect-Eli's phone]
+[267.7s] sound: flicker
+[271.8s] sound: flicker
+[278.8s] sound: flicker
+[280.0s] TEXT (after inspecting):
+    You fit the tiny key into the music box and wind it. Click. Click. Click.
+[282.1s] sound: musicBox
+[283.4s] sound: flicker
+[284.2s] sound: flicker
+[284.7s] sound: flicker
+[286.4s] sound: unlock
+[286.4s] TEXT (event):
+    The song winds down. Something clicks inside the little house, and a tiny drawer slides out.
+[288.1s] INSPECT {"name":"Music box","tapWorked":true}
+[288.3s] sound: flicker
+[289.5s] sound: knock
+[290.0s] sound: knock
+[290.3s] sound: knock
+[290.8s] sound: slam
+[291.7s] sound: flicker
+[291.7s] TEXT (event):
+    Somewhere above you, a door slams. Then silence.
+    In the drawer: a small brass key, tied to a child's hair ribbon. It's warm.
+[293.2s] sound: flicker
+[295.6s] [screenshot 29-event.png: event]
+[295.7s] sound: pickup
+[295.7s] GOAL: Open the nursery.
+[300.5s] sound: flicker
+[307.5s] sound: flicker
+[314.4s] sound: flicker
+[321.1s] sound: unlock
+[321.1s] TEXT (after inspecting):
+    You push the cotton out of the keyhole. The little brass key turns.
+[323.3s] sound: door
+[323.3s] GOAL: Find Eli.
+[323.4s] sound: flicker
+[325.1s] sound: creak
+[325.6s] sound: creak
+[329.3s] INSPECT {"name":"Nursery door","tapWorked":true}
+[329.9s] [screenshot 30-inspect-Nursery-door.png: inspect-Nursery door]
+[331.4s] sound: flicker
+[335.7s] TEXT (after inspecting):
+    A crib, packed tight with cotton wool.
+    There's a dent in the middle, as if someone was lying in it a moment ago.
+[337.2s] sound: flicker
+[343.8s] INSPECT {"name":"Crib","tapWorked":true}
+[344.1s] [screenshot 31-inspect-Crib.png: inspect-Crib]
+[345.1s] TEXT (after inspecting):
+    A rocking horse.
+    It's still rocking. Just slightly. As if someone just climbed off.
+[345.4s] sound: flicker
+[353.1s] sound: flicker
+[353.2s] INSPECT {"name":"Rocking horse","tapWorked":true}
+[359.2s] sound: flicker
+[361.7s] TEXT (after inspecting):
+    Eli is sitting on the floor in the corner, facing the wall.
+    "Eli? Eli, it's me. Come on. We're getting out of here."
+    He doesn't turn around. Slowly, he lifts one finger to his lips.
+[363.6s] sound: flicker
+[368.2s] sound: whisper
+[368.2s] sound: flicker
+[369.4s] sound: distantStep
+[369.4s] sound: distantStep
+[369.4s] sound: distantStep
+[369.4s] sound: distantStep
+[369.4s] TEXT (event):
+    Then, from the hallway behind you, someone calls out.
+    "Hey! Is somebody in there? It's me, it's Eli! I found a way out!"
+[369.8s] INSPECT {"name":"Eli?","tapWorked":true}
+[370.4s] [screenshot 32-inspect-Eli-.png: inspect-Eli?]
+[371.2s] sound: flicker
+[372.6s] [screenshot 33-inspect-Eli-.png: inspect-Eli?]
+[372.8s] sound: heartbeat
+[372.8s] sound: heartbeat
+[373.7s] sound: sting
+[374.8s] [screenshot 34-inspect-Eli-.png: inspect-Eli?]
+[388.8s] [screenshot 35-final.png: final]
