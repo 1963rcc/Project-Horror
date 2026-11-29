@@ -1,4 +1,4 @@
-import { measureDisplay } from './core/display.js';
+import { measureDisplay, fitContainer, requestRelayout } from './core/display.js';
 import { SplashScene } from './scenes/SplashScene.js';
 import { BackgroundScene } from './scenes/BackgroundScene.js';
 import { HomeScene } from './scenes/HomeScene.js';
@@ -21,6 +21,8 @@ async function start() {
     /* fall back to Georgia */
   }
 
+  const container = document.getElementById('game');
+  fitContainer(container);
   const d = measureDisplay();
   const game = new Phaser.Game({
     type: Phaser.AUTO,
@@ -41,6 +43,25 @@ async function start() {
     scene: scenes,
   });
   window.__game = game; // handy for debugging in the console
+
+  // Keep the game pinned to the visible area as Safari's toolbars
+  // collapse/expand or the phone rotates.
+  let timer = null;
+  const onChange = () => {
+    fitContainer(container);
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      fitContainer(container);
+      game.scale.refresh();
+      requestRelayout(game);
+    }, 250);
+  };
+  window.addEventListener('resize', onChange);
+  window.addEventListener('orientationchange', onChange);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', onChange);
+    window.visualViewport.addEventListener('scroll', onChange);
+  }
 }
 
 start();

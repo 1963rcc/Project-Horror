@@ -1,5 +1,5 @@
 import { CONTROLS, TILE } from '../config.js';
-import { getDisplay, useDesignUnits, DESIGN_WIDTH, WORLD_VIEW_WIDTH } from '../core/display.js';
+import { getDisplay, useDesignUnits, DESIGN_WIDTH, WORLD_VIEW_WIDTH, relayoutIfPending } from '../core/display.js';
 import { TileMap } from '../world/TileMap.js';
 import { Player } from '../entities/Player.js';
 import { TouchControls } from '../input/TouchControls.js';
@@ -25,6 +25,10 @@ const STEP_DISTANCE = 13;   // world px walked per footstep sound
 // triggers and the ending. A level subclasses this and implements
 // buildLevel() (see Level1Scene).
 export class LevelScene extends Phaser.Scene {
+  get isLevel() {
+    return true;
+  }
+
   create() {
     const d = getDisplay();
     this.levelNumber = this.levelNumber || 1;
@@ -515,6 +519,7 @@ export class LevelScene extends Phaser.Scene {
     this.uiCam.once('camerafadeoutcomplete', () => {
       this.scene.wake('Background');
       this.scene.start(key);
+      relayoutIfPending(this.game);
     });
   }
 

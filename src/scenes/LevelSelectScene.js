@@ -1,5 +1,5 @@
 import { getDisplay, useDesignUnits, DESIGN_WIDTH } from '../core/display.js';
-import { makeButton, makeText, icons, wiggle } from '../ui/widgets.js';
+import { makeButton, makeText, icons, wiggle, addCanvasImage } from '../ui/widgets.js';
 import { isLevelComplete } from '../core/storage.js';
 import { haptic } from '../core/haptics.js';
 import { Sound } from '../audio/Sound.js';
@@ -28,11 +28,13 @@ export class LevelSelectScene extends Phaser.Scene {
     const bottom = H - safe.bottom - 90;
     const gap = 96;
     const needed = gap * (COUNT - 1);
-    const contentH = Math.max(bottom - top, needed);
+    // Anchored to the bottom: level 1 always starts on screen. If the
+    // path is taller than the space, the higher levels start above the
+    // top and you drag down to bring them into view.
     this.scrollMax = Math.max(0, needed - (bottom - top));
     const pos = (i) => ({
       x: W / 2 + (i % 2 === 0 ? 62 : -62),
-      y: top + contentH - i * gap - (contentH - needed),
+      y: bottom - i * gap,
     });
 
     this.content = this.add.container(0, 0);
@@ -105,6 +107,18 @@ export class LevelSelectScene extends Phaser.Scene {
       });
     }
 
+    // Soft dark band behind the header so scrolled buttons fade under it.
+    const bandH = safe.top + 104;
+    this.header = addCanvasImage(this, W / 2, bandH / 2, W, bandH, (ctx) => {
+      const g = ctx.createLinearGradient(0, 0, 0, bandH);
+      g.addColorStop(0, 'rgba(0,0,0,1)');
+      g.addColorStop(0.62, 'rgba(0,0,0,0.92)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, bandH);
+    });
+    this.header.setVisible(this.scrollMax > 0);
+
     // Back to Home (fixed, top-left).
     this.back = makeButton(this, safe.left + 22 + 24, safe.top + 22 + 24, {
       width: 48,
@@ -114,7 +128,7 @@ export class LevelSelectScene extends Phaser.Scene {
 
     this.title = makeText(this, W / 2, safe.top + 46, 'Choose a night', 26, { color: '#bdbdbd' }).setOrigin(0.5);
 
-    this.all = [this.content, this.back, this.title];
+    this.all = [this.content, this.header, this.back, this.title];
     this.all.forEach((o) => o.setAlpha(0));
     this.tweens.add({ targets: this.all, alpha: 1, duration: 420, ease: 'Sine.easeOut' });
     this.buttons.forEach((b, i) => !LEVELS[i + 1] && b.setAlpha(0.55));
