@@ -1,6 +1,6 @@
-import { DESIGN_WIDTH } from '../core/display.js?v=20261129093426';
-import { makeText } from './widgets.js?v=20261129093426';
-import { Sound } from '../audio/Sound.js?v=20261129093426';
+import { DESIGN_WIDTH } from '../core/display.js?v=20261129094148';
+import { makeText } from './widgets.js?v=20261129094148';
+import { Sound } from '../audio/Sound.js?v=20261129094148';
 
 // Typewriter text box at the top of the screen (never over the controls).
 // show(lines, onDone): types each line; a tap finishes the line or moves on.
@@ -24,7 +24,7 @@ export class TextBox {
     this.more = makeText(scene, x + w - 22, h - 26, '▾', 18, { color: '#8a8a8a' });
     this.container.add([bg, this.text, this.more]);
     layer.add(this.container);
-    this.queue = [];
+    this.batches = [];
     this.active = false;
     this.blink = 0;
   }
@@ -33,9 +33,13 @@ export class TextBox {
     return this.active;
   }
 
+  // Queue some lines. If something is already showing, these play after
+  // it; each batch runs its own onDone when its last line is dismissed.
   show(lines, onDone) {
-    this.queue = Array.isArray(lines) ? [...lines] : [lines];
-    this.onDone = onDone;
+    const batch = { lines: Array.isArray(lines) ? [...lines] : [lines], onDone };
+    this.batches = this.batches || [];
+    this.batches.push(batch);
+    if (this.active) return;
     this.active = true;
     this.scene.tweens.killTweensOf(this.container);
     this.scene.tweens.add({ targets: this.container, alpha: 1, duration: 160 });
@@ -43,11 +47,16 @@ export class TextBox {
   }
 
   next() {
-    if (!this.queue.length) {
+    // Finished the current batch? Run its callback, move to the next one.
+    while (this.batches.length && !this.batches[0].lines.length) {
+      const done = this.batches.shift();
+      if (done.onDone) done.onDone();
+    }
+    if (!this.batches.length) {
       this.hide();
       return;
     }
-    this.full = this.queue.shift();
+    this.full = this.batches[0].lines.shift();
     this.shown = 0;
     this.typing = true;
     this.text.setText('');
@@ -67,11 +76,13 @@ export class TextBox {
   }
 
   hide() {
+    // A callback may have queued more text; if so, keep going.
+    if (this.batches && this.batches.length) {
+      this.next();
+      return;
+    }
     this.active = false;
     this.scene.tweens.add({ targets: this.container, alpha: 0, duration: 200 });
-    const cb = this.onDone;
-    this.onDone = null;
-    if (cb) cb();
   }
 
   update(dt) {

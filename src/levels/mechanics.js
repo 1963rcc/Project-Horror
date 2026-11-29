@@ -1,10 +1,10 @@
-import { TILE, PLAYER } from '../config.js?v=20261129093426';
-import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261129093426';
-import { Listener } from '../entities/Listener.js?v=20261129093426';
-import { Follower } from '../entities/Follower.js?v=20261129093426';
-import { makeText } from '../ui/widgets.js?v=20261129093426';
-import { Sound } from '../audio/Sound.js?v=20261129093426';
-import { haptic } from '../core/haptics.js?v=20261129093426';
+import { TILE, PLAYER } from '../config.js?v=20261129094148';
+import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261129094148';
+import { Listener } from '../entities/Listener.js?v=20261129094148';
+import { Follower } from '../entities/Follower.js?v=20261129094148';
+import { makeText } from '../ui/widgets.js?v=20261129094148';
+import { Sound } from '../audio/Sound.js?v=20261129094148';
+import { haptic } from '../core/haptics.js?v=20261129094148';
 
 // Optional mechanics for levels (Episode 2 onwards). Each is switched on
 // by the level calling the matching add*/enable* method in buildLevel().
@@ -64,8 +64,9 @@ const mechanics = {
     return l;
   },
 
-  addFollower() {
-    const f = new Follower(this, this.player.x, this.player.y + 10);
+  // opts: { prefix: 'eli' | 'mom', gap }
+  addFollower(opts = {}) {
+    const f = new Follower(this, this.player.x, this.player.y + 10, opts);
     f.sprite.setDepth(199);
     this.world.add(f.sprite);
     this.followers.push(f);

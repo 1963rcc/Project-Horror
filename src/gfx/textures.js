@@ -1,4 +1,4 @@
-import { COLORS } from '../config.js?v=20261129093426';
+import { COLORS } from '../config.js?v=20261129094148';
 
 // The player as filled 16x16 silhouettes; only the outline is drawn
 // (see makeOutlineTexture). Front/back frames alternate legs and arms;
@@ -186,12 +186,14 @@ export function createTextures(scene, view) {
     scene.textures.get(k).setFilter(Phaser.Textures.FilterMode.NEAREST);
   });
   makePanelTexture(scene, 'panel', view.width, view.fadeHeight, view.zoneHeight);
-  // Eli: same body as the player, a step dimmer.
-  Object.entries(PLAYER_FRAMES).forEach(([k, rows]) => {
-    const key = k.replace('player', 'eli');
-    if (scene.textures.exists(key)) scene.textures.remove(key);
-    makeOutlineTexture(scene, key, rows, 0x8c8c8c);
-    scene.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);
+  // Eli (a step dimmer) and Mom (warmer): same walk cycle as the player.
+  [['eli', 0x8c8c8c], ['mom', 0xc4b8a4]].forEach(([prefix, color]) => {
+    Object.entries(PLAYER_FRAMES).forEach(([k, rows]) => {
+      const key = k.replace('player', prefix);
+      if (scene.textures.exists(key)) scene.textures.remove(key);
+      makeOutlineTexture(scene, key, rows, color);
+      scene.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);
+    });
   });
   [['listener', LISTENER, 0xa4a4a4], ['sleeper', SLEEPER, 0x7a7a7a], ['margaret', MARGARET, 0xb0a890]].forEach(([k, rows, c]) => {
     if (scene.textures.exists(k)) scene.textures.remove(k);

@@ -6,12 +6,13 @@ export class Follower {
     this.x = x;
     this.y = y;
     this.gap = opts.gap || 16;   // pixels behind you along your trail
+    this.prefix = opts.prefix || 'eli';
     this.trail = [{ x, y }];
     this.stride = 0;
     this.facing = 'down';
     this.walking = false;
     this.active = true;
-    this.sprite = scene.add.image(x, y, 'eli-idle');
+    this.sprite = scene.add.image(x, y, `${this.prefix}-idle`);
   }
 
   teleport(x, y) {
@@ -52,9 +53,9 @@ export class Follower {
 
   frame() {
     const side = this.facing === 'left' || this.facing === 'right';
-    if (!this.walking) return 'eli-idle';
+    if (!this.walking) return `${this.prefix}-idle`;
     const step = Math.floor(this.stride / 6) % 2;
-    return side ? `eli-side${step}` : `eli-walk${step}`;
+    return side ? `${this.prefix}-side${step}` : `${this.prefix}-walk${step}`;
   }
 
   draw(camX, camY, scrollX, scrollY) {
