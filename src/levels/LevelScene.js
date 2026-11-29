@@ -11,7 +11,7 @@ import { Minimap } from '../ui/Minimap.js';
 import { makeButton, makeText, icons } from '../ui/widgets.js';
 import { Sound } from '../audio/Sound.js';
 import { haptic } from '../core/haptics.js';
-import { markLevelComplete } from '../core/storage.js';
+import { markLevelComplete, load } from '../core/storage.js';
 
 // Draw order inside the world.
 export const DEPTH = { walls: 0, props: 100, player: 200, figures: 210, light: 500, flicker: 510, panel: 1000 };
@@ -33,6 +33,8 @@ export class LevelScene extends Phaser.Scene {
   create() {
     const d = getDisplay();
     this.levelNumber = this.levelNumber || 1;
+    // Dev mode (Settings): levels skip their story so you can roam.
+    this.devMode = load('devMode', false);
 
     // ---- cameras: world in pixel-art units, UI in design units ----
     const zoom = d.canvasW / WORLD_VIEW_WIDTH;
@@ -89,6 +91,10 @@ export class LevelScene extends Phaser.Scene {
     this.input.on('pointerdown', (p) => this.onTap(p));
 
     this.buildLevel();
+    if (this.devMode) {
+      const tag = makeText(this, DESIGN_WIDTH / 2, d.designH - d.safe.bottom - 14, 'DEV MODE', 14, { color: '#b05050' });
+      this.uiLayer.add(tag.setOrigin(0.5, 1));
+    }
     this.drawPlayer();
 
     main.fadeIn(900, 0, 0, 0);

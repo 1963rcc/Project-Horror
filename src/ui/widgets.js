@@ -261,7 +261,8 @@ export const icons = {
 };
 
 // A dark modal panel with a title and a close button (settings placeholder).
-export function makePanel(scene, { title, body, onClose }) {
+// build(layer, cx, cy): optional, adds custom content centred on (cx, cy).
+export function makePanel(scene, { title, body, build, onClose }) {
   const d = getDisplay();
   const W = 440;
   const H = d.designH;
@@ -288,6 +289,7 @@ export function makePanel(scene, { title, body, onClose }) {
       makeText(scene, W / 2, H / 2 + 6, body, 19, { color: '#555555', align: 'center' }).setOrigin(0.5)
     );
   }
+  if (build) build(layer, W / 2, H / 2 + 10);
   const close = makeButton(scene, W / 2 + pw / 2 - 30, H / 2 - ph / 2 + 30, {
     width: 36,
     icon: icons.close,

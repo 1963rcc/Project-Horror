@@ -66,12 +66,22 @@ export class Level1Scene extends LevelScene {
     this.placeBathroom();
     this.placeCloset();
     this.placeNursery();
-    this.placeScares();
     this.time.addEvent({
       delay: 1700,
       loop: true,
       callback: () => !this.flags.musicBoxDone && this.musicNotes(),
     });
+    if (this.devMode) {
+      // Roam freely: no letter, no intro, no scares, nursery open.
+      this.map.openDoor(17, 7);
+      this.map.openDoor(18, 7);
+      this.nurseryDoor.destroy();
+      this.removeProp(this.doorProp);
+      this.flags.nurseryOpen = true;
+      this.setObjective('Dev mode: roam freely.');
+      return;
+    }
+    this.placeScares();
 
     // The letter that brought you here. It sets the goal and, read
     // again after the ending, it may not have been written by Eli at all.
