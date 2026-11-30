@@ -1,6 +1,6 @@
-import { CONTROLS } from '../config.js?v=20261129235954';
-import { DropletIndicator } from './DropletIndicator.js?v=20261129235954';
-import { easeToward } from '../util/smooth.js?v=20261129235954';
+import { CONTROLS } from '../config.js?v=20261130023013';
+import { DropletIndicator } from './DropletIndicator.js?v=20261130023013';
+import { easeToward } from '../util/smooth.js?v=20261130023013';
 
 // Analog drag control in the bottom part of the screen.
 //

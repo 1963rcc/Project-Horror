@@ -1,4 +1,4 @@
-import { makeOutlineTexture } from './textures.js?v=20261129235954';
+import { makeOutlineTexture } from './textures.js?v=20261130023013';
 
 // Furniture and story objects as small shaded pixel art.
 //

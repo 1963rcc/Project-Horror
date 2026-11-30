@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129235954';
-import { LEVEL1_MAP } from './map.js?v=20261129235954';
-import { Sound } from '../../audio/Sound.js?v=20261129235954';
-import { TILE } from '../../config.js?v=20261129235954';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130023013';
+import { LEVEL1_MAP } from './map.js?v=20261130023013';
+import { Sound } from '../../audio/Sound.js?v=20261130023013';
+import { TILE } from '../../config.js?v=20261130023013';
 
 // Episode 1: "The Hale House"
 //
@@ -494,13 +494,26 @@ export class Level1Scene extends LevelScene {
   placeScares() {
     // 1. Subtle: a figure at the edge of the light, far up the hall.
     this.addTrigger(16, 22, 4, 2, () => {
-      const fig = this.add.image(18 * TILE, this.player.y - 50, 'figure').setDepth(DEPTH.figures);
+      const fig = this.add.image(18 * TILE, this.player.y - 72, 'figure').setDepth(DEPTH.figures);
       this.world.add(fig);
       Sound.play('whisper', { volume: 0.35, length: 1.1 });
-      this.wait(650, () => {
+      // It's gone before you can ever reach it: after a moment, or at
+      // once if you get within a few steps, whichever comes first.
+      let gone = false;
+      const vanish = () => {
+        if (gone) return;
+        gone = true;
         this.flicker(0.9, 1);
         this.wait(60, () => fig.destroy());
+      };
+      const check = this.time.addEvent({
+        delay: 16, loop: true,
+        callback: () => {
+          if (gone) { check.remove(); return; }
+          if (Math.hypot(fig.x - this.player.x, fig.y - this.player.y) < 48) vanish();
+        },
       });
+      this.wait(650, vanish);
     });
 
     // 2. Subtle: footsteps upstairs that stop when you notice them.

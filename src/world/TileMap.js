@@ -1,4 +1,4 @@
-import { TILE, COLORS } from '../config.js?v=20261129235954';
+import { TILE, COLORS } from '../config.js?v=20261130023013';
 
 // Holds the maze grid: answers "is this solid?" and draws the walls.
 //
