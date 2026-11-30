@@ -3,7 +3,7 @@
 // button in the game follows.
 //
 // style: 'light' (normal tap), 'soft' (locked / disabled), 'heavy' (scares)
-import { load } from './storage.js?v=20261130113123';
+import { load } from './storage.js?v=20261130113220';
 
 const DURATION = { light: 12, soft: 6, heavy: 30 };
 

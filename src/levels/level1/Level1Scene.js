@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130113123';
-import { LEVEL1_MAP } from './map.js?v=20261130113123';
-import { Sound } from '../../audio/Sound.js?v=20261130113123';
-import { TILE } from '../../config.js?v=20261130113123';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130113220';
+import { LEVEL1_MAP } from './map.js?v=20261130113220';
+import { Sound } from '../../audio/Sound.js?v=20261130113220';
+import { TILE } from '../../config.js?v=20261130113220';
 
 // Episode 1: "The Hale House"
 //
@@ -115,7 +115,8 @@ export class Level1Scene extends LevelScene {
               this.lock(false);
               // Teach the noise meter here, where nothing is listening yet.
               this.buildNoiseMeter();
-              this.onUpdate = () => {
+              this.onUpdate = (dt) => {
+                this.updateWalker(dt);
                 if (this.flags.noiseTaught || this.textBox.busy || this.locked || this.noiseLevel < 58) return;
                 this.flags.noiseTaught = true;
                 this.say([
@@ -323,6 +324,7 @@ export class Level1Scene extends LevelScene {
       onInspect: (p) => {
         this.flags.readDiary = true;
         this.say(p.text, () => {
+          this.wait(2500, () => this.startWalker());
           if (!this.hasItem('nurseryKey') && !this.flags.nurseryOpen) {
             this.setObjective(this.hasItem('windingKey') && this.flags.sawMusicBox ? 'Wind Thomas\'s music box.' : this.hasItem('windingKey') ? 'Find Thomas\'s music box and wind it.' : 'Find Thomas\'s music box.', { tx: 5, ty: 24 });
           }
@@ -498,6 +500,71 @@ export class Level1Scene extends LevelScene {
         });
       });
     });
+  }
+
+  // ---------------- the walker ----------------
+  // After the diary: something walks down the long hall, past the study
+  // door. It can't hurt you here. It's a rehearsal for what's coming.
+  startWalker() {
+    if (this.flags.walker || this.ending) return;
+    this.flags.walker = true;
+    const img = this.add.image(17.5 * TILE, 8.5 * TILE, 'listener').setOrigin(0.5, 0.85).setDepth(DEPTH.figures);
+    this.world.add(img);
+    // It walks to where an imaginary listener would: a fake for the threat chevron.
+    this.walker = { img, x: img.x, y: img.y, stepT: 0, pause: 0, stoppedOnce: false, l: null };
+    this.walker.l = { active: true, state: 'wander', get x() { return img.x; }, get y() { return img.y; },
+      touches: () => false, update() {}, draw() {}, hear: () => false, placeFar() {} };
+    this.listeners.push(this.walker.l);
+    Sound.play('distantStep', { volume: 0.5 });
+    this.say([
+      'Footsteps. In the hall. Slow, and heavy, and coming this way.',
+      'Something is walking down the long hall from the nursery end. Stay still. Stay quiet. Let it pass.',
+    ]);
+  }
+
+  updateWalker(dt) {
+    const w = this.walker;
+    if (!w || w.done) return;
+    const p = this.player;
+    const dist = Math.hypot(w.img.x - p.x, w.img.y - p.y);
+    // Noise near it: it stops and listens, once. Then it moves on.
+    if (!w.stoppedOnce && this.noiseLevel >= 40 && dist < 110) {
+      w.stoppedOnce = true;
+      w.pause = 2.5;
+      w.l.state = 'hunt';
+      Sound.play('breath', { volume: 0.7 });
+      this.flicker(0.5, 1);
+      if (!this.textBox.busy) this.say('It stops. Its head turns, slowly, toward the sound you made. It listens for a long, long moment.');
+    }
+    if (w.pause > 0) {
+      w.pause -= dt;
+      if (w.pause <= 0) w.l.state = 'wander';
+      return;
+    }
+    // Brushes past if you stand in its way.
+    if (dist < 10 && !w.brushed) {
+      w.brushed = true;
+      this.flicker(0.6, 1);
+      if (!this.textBox.busy) this.say('Something cold brushes your arm. It walks straight past you, as if you weren\'t there.');
+    }
+    w.img.y += 14 * dt;
+    w.stepT -= dt;
+    if (w.stepT <= 0) {
+      w.stepT = 0.8;
+      if (dist < 130) {
+        Sound.play('distantStep', { volume: Math.max(0.2, 1.1 - dist / 130) });
+        this.footRipple(w.img.x, w.img.y, Math.max(0.2, 1 - dist / 130));
+      }
+    }
+    // Down to the foyer, and gone.
+    if (w.img.y > 31 * TILE) {
+      w.done = true;
+      this.listeners = this.listeners.filter((l) => l !== w.l);
+      this.tweens.add({ targets: w.img, alpha: 0, duration: 900, onComplete: () => w.img.destroy() });
+      this.wait(1200, () => {
+        if (!this.textBox.busy) this.say('The footsteps reach the foyer and stop. When you look, there\'s nothing there. Just the front door, shut tight.');
+      });
+    }
   }
 
   // ---------------- scares ----------------

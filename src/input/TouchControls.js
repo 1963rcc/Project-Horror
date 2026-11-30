@@ -1,6 +1,6 @@
-import { CONTROLS } from '../config.js?v=20261130113123';
-import { JoystickIndicator } from './JoystickIndicator.js?v=20261130113123';
-import { easeToward } from '../util/smooth.js?v=20261130113123';
+import { CONTROLS } from '../config.js?v=20261130113220';
+import { JoystickIndicator } from './JoystickIndicator.js?v=20261130113220';
+import { easeToward } from '../util/smooth.js?v=20261130113220';
 
 // Analog drag control in the bottom part of the screen.
 //
