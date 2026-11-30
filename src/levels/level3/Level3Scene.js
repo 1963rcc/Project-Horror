@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129215944';
-import { LEVEL3_MAP } from './map.js?v=20261129215944';
-import { Sound } from '../../audio/Sound.js?v=20261129215944';
-import { TILE } from '../../config.js?v=20261129215944';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129235954';
+import { LEVEL3_MAP } from './map.js?v=20261129235954';
+import { Sound } from '../../audio/Sound.js?v=20261129235954';
+import { TILE } from '../../config.js?v=20261129235954';
 
 // Episode 3: "The Grounds"
 //
@@ -26,10 +26,10 @@ export class Level3Scene extends LevelScene {
     return [
       { name: 'Coal yard', x: 3, y: 26, w: 8, h: 6 },
       { name: 'Garden path', x: 17, y: 2, w: 2, h: 28 },
-      { name: 'Greenhouse', x: 3, y: 12, w: 9, h: 8 },
+      { name: 'Greenhouse', x: 3, y: 12, w: 9, h: 8, floor: 'tile' },
       { name: 'Well courtyard', x: 22, y: 14, w: 9, h: 8 },
-      { name: 'Family plot', x: 3, y: 2, w: 10, h: 7 },
-      { name: 'Gatehouse', x: 24, y: 2, w: 8, h: 6 },
+      { name: 'Family plot', x: 3, y: 2, w: 10, h: 7, floor: 'stone' },
+      { name: 'Gatehouse', x: 24, y: 2, w: 8, h: 6, floor: 'boards' },
       { name: 'Overgrown path', x: 25, y: 24, w: 7, h: 6 },
     ];
   }

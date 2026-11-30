@@ -1,4 +1,4 @@
-import { TILE, COLORS } from '../config.js?v=20261129215944';
+import { TILE, COLORS } from '../config.js?v=20261129235954';
 
 // Holds the maze grid: answers "is this solid?" and draws the walls.
 //
@@ -105,17 +105,23 @@ export class TileMap {
   }
 
   // Faint floor texture, so rooms have shape inside the flashlight.
-  // style: 'boards' (houses), 'stone' (cellars, churches), 'grass' (outside)
-  drawFloor(scene, style = 'boards') {
+  // style: 'boards' (wood), 'tile', 'stone', 'grass'. rooms can override
+  // the level's style per room: [{ x, y, w, h, floor }] in tiles.
+  drawFloor(scene, style = 'boards', rooms = []) {
     const g = scene.add.graphics();
     let seed = 1;
     const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const styleAt = (tx, ty) => {
+      const r = rooms.find((q) => q.floor && tx >= q.x && tx < q.x + q.w && ty >= q.y && ty < q.y + q.h);
+      return r ? r.floor : style;
+    };
     for (let ty = 0; ty < this.height; ty++) {
       for (let tx = 0; tx < this.width; tx++) {
         if (this.isWallTile(tx, ty)) continue;
         const x = tx * TILE;
         const y = ty * TILE;
-        if (style === 'grass') {
+        const st = styleAt(tx, ty);
+        if (st === 'grass') {
           g.fillStyle(0x0b0c0b, 1);
           g.fillRect(x, y, TILE, TILE);
           g.fillStyle(0x1b1d1b, 1);
@@ -125,24 +131,35 @@ export class TileMap {
             g.fillRect(gx, gy, 1, 2);
             if (rnd() < 0.5) g.fillRect(gx + 1, gy + 1, 1, 1);
           }
-        } else if (style === 'stone') {
+        } else if (st === 'stone') {
+          // Big irregular flagstones.
           g.fillStyle(0x0f0f0f, 1);
           g.fillRect(x, y, TILE, TILE);
-          g.fillStyle(0x1a1a1a, 1);
-          const off = (ty % 2) * 4;
+          g.fillStyle(0x1b1b1b, 1);
+          const off = (ty % 2) * 6;
           g.fillRect(x, y, TILE, 1);
-          g.fillRect(x, y + 8, TILE, 1);
-          g.fillRect(x + off, y, 1, 8);
-          g.fillRect(x + ((off + 8) % 16), y + 8, 1, 8);
-        } else {
-          g.fillStyle(0x0e0e0e, 1);
-          g.fillRect(x, y, TILE, TILE);
-          g.fillStyle(0x191919, 1);
+          g.fillRect(x + off + 2, y + 1, 1, 15);
+          if (rnd() < 0.3) g.fillRect(x + 3 + Math.floor(rnd() * 9), y + 5 + Math.floor(rnd() * 8), 2, 1);
+        } else if (st === 'tile') {
+          // Small checkered tiles (kitchens, bathrooms, school halls).
           for (let j = 0; j < TILE; j += 4) {
+            for (let i = 0; i < TILE; i += 4) {
+              g.fillStyle(((i + j) / 4 + tx + ty) % 2 ? 0x121212 : 0x0c0c0c, 1);
+              g.fillRect(x + i, y + j, 4, 4);
+            }
+          }
+        } else {
+          // Long wooden planks running across the room.
+          g.fillStyle(0x0d0d0d, 1);
+          g.fillRect(x, y, TILE, TILE);
+          for (let j = 0; j < TILE; j += 4) {
+            const row = ty * 4 + j / 4;
+            g.fillStyle(row % 3 === 0 ? 0x111111 : 0x0e0e0e, 1);
+            g.fillRect(x, y + j + 1, TILE, 3);
+            g.fillStyle(0x1a1a1a, 1);
             g.fillRect(x, y + j, TILE, 1);
-            // Staggered board ends.
-            const off = ((ty * 4 + j / 4 + tx * 3) % 4) * 4;
-            g.fillRect(x + off, y + j, 1, 4);
+            // A plank end only every few tiles, staggered per row.
+            if ((tx + row * 3) % 5 === 0) g.fillRect(x + ((row * 7) % 12), y + j, 1, 4);
           }
         }
       }

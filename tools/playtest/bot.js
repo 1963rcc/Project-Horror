@@ -226,11 +226,12 @@ async function shot(page, label) {
     }
     await page.waitForTimeout(300);
     const [sx, sy] = await toScreen(plan.px, plan.py);
+    const usedBefore = await ev('return window.__botTarget.used || 0;');
     await page.evaluate(() => (window.__botInspecting = true));
     await tap(sx, sy);
     await page.waitForTimeout(250);
     await page.evaluate(() => (window.__botInspecting = false));
-    const used = await ev('return window.__botTarget.used;');
+    const used = (await ev('return window.__botTarget.used || 0;')) - usedBefore;
     record('inspect', { name, tapWorked: used > 0 });
     if (!used) {
       await ev('s.inspect(window.__botTarget);');
@@ -246,7 +247,12 @@ async function shot(page, label) {
         if (safe && w >= 3) break;
       }
       await shot(page, 'hiding');
-      await tap(VIEW.width / 2, VIEW.height * 0.35);
+      // A tap may only dismiss the message first; keep tapping until out.
+      for (let k = 0; k < 4 && await ev('return !!(s.hiddenIn);'); k++) {
+        await readText('hidden');
+        await tap(VIEW.width / 2, VIEW.height * 0.35);
+        await page.waitForTimeout(300);
+      }
       await readText('unhide');
     }
     // Objects can be re-used later in the plan (doors, the music box).

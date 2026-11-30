@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129215944';
-import { LEVEL1_MAP } from './map.js?v=20261129215944';
-import { Sound } from '../../audio/Sound.js?v=20261129215944';
-import { TILE } from '../../config.js?v=20261129215944';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129235954';
+import { LEVEL1_MAP } from './map.js?v=20261129235954';
+import { Sound } from '../../audio/Sound.js?v=20261129235954';
+import { TILE } from '../../config.js?v=20261129235954';
 
 // Episode 1: "The Hale House"
 //
@@ -32,9 +32,9 @@ export class Level1Scene extends LevelScene {
       { name: 'Main hall', x: 16, y: 8, w: 4, h: 25 },
       { name: 'Parlor', x: 3, y: 23, w: 10, h: 8 },
       { name: 'Dining room', x: 24, y: 23, w: 9, h: 8 },
-      { name: 'Kitchen', x: 24, y: 12, w: 9, h: 7 },
+      { name: 'Kitchen', x: 24, y: 12, w: 9, h: 7, floor: 'tile' },
       { name: 'Study', x: 3, y: 11, w: 10, h: 7 },
-      { name: 'Bathroom', x: 5, y: 34, w: 5, h: 4 },
+      { name: 'Bathroom', x: 5, y: 34, w: 5, h: 4, floor: 'tile' },
       { name: 'Linen closet', x: 20, y: 9, w: 6, h: 2 },
       { name: 'Nursery', x: 11, y: 1, w: 13, h: 6 },
     ];
@@ -111,7 +111,21 @@ export class Level1Scene extends LevelScene {
             this.say([
               'Behind you, the front door eases shut. Click.',
               '(Tap things close to you to look at them. Tap the letter to read it again.)',
-            ], () => this.lock(false));
+            ], () => {
+              this.lock(false);
+              // An early, small beat so the first minutes aren't empty.
+              // If something else is on screen, try again a little later.
+              const beat = () => {
+                if (this.flags.earlyBeat || this.ending) return;
+                if (this.textBox.busy || this.locked) { this.wait(3000, beat); return; }
+                this.flags.earlyBeat = true;
+                Sound.play('clatter', { volume: 0.5 });
+                Sound.play('clatter', { volume: 0.35, delay: 0.5 });
+                Sound.play('clatter', { volume: 0.2, delay: 1.1 });
+                this.say('Above you, something small rolls slowly across the floorboards. A marble. It stops, right over your head.');
+              };
+              this.wait(35000, beat);
+            });
           });
         });
       });

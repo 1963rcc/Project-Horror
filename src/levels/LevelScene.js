@@ -1,18 +1,18 @@
-import { CONTROLS, TILE } from '../config.js?v=20261129215944';
-import { getDisplay, useDesignUnits, DESIGN_WIDTH, WORLD_VIEW_WIDTH, relayoutIfPending } from '../core/display.js?v=20261129215944';
-import { TileMap } from '../world/TileMap.js?v=20261129215944';
-import { Player } from '../entities/Player.js?v=20261129215944';
-import { TouchControls } from '../input/TouchControls.js?v=20261129215944';
-import { FloatCamera } from '../world/FloatCamera.js?v=20261129215944';
-import { createTextures } from '../gfx/textures.js?v=20261129215944';
-import { buildPropTextures } from '../gfx/props.js?v=20261129215944';
-import { TextBox, smartQuotes } from '../ui/TextBox.js?v=20261129215944';
-import { Minimap } from '../ui/Minimap.js?v=20261129215944';
-import { makeButton, makeText, icons } from '../ui/widgets.js?v=20261129215944';
-import { Sound } from '../audio/Sound.js?v=20261129215944';
-import { haptic } from '../core/haptics.js?v=20261129215944';
-import { installMechanics } from './mechanics.js?v=20261129215944';
-import { markLevelComplete, load } from '../core/storage.js?v=20261129215944';
+import { CONTROLS, TILE } from '../config.js?v=20261129235954';
+import { getDisplay, useDesignUnits, DESIGN_WIDTH, WORLD_VIEW_WIDTH, relayoutIfPending } from '../core/display.js?v=20261129235954';
+import { TileMap } from '../world/TileMap.js?v=20261129235954';
+import { Player } from '../entities/Player.js?v=20261129235954';
+import { TouchControls } from '../input/TouchControls.js?v=20261129235954';
+import { FloatCamera } from '../world/FloatCamera.js?v=20261129235954';
+import { createTextures } from '../gfx/textures.js?v=20261129235954';
+import { buildPropTextures } from '../gfx/props.js?v=20261129235954';
+import { TextBox, smartQuotes } from '../ui/TextBox.js?v=20261129235954';
+import { Minimap } from '../ui/Minimap.js?v=20261129235954';
+import { makeButton, makeText, icons } from '../ui/widgets.js?v=20261129235954';
+import { Sound } from '../audio/Sound.js?v=20261129235954';
+import { haptic } from '../core/haptics.js?v=20261129235954';
+import { installMechanics } from './mechanics.js?v=20261129235954';
+import { markLevelComplete, load } from '../core/storage.js?v=20261129235954';
 
 // Draw order inside the world.
 export const DEPTH = { walls: 0, props: 100, player: 200, figures: 210, light: 500, flicker: 510, panel: 1000 };
@@ -70,7 +70,7 @@ export class LevelScene extends Phaser.Scene {
 
     // ---- the level itself ----
     this.map = new TileMap(this.mapRows());
-    this.floorGfx = this.map.drawFloor(this, this.floorStyle).setDepth(DEPTH.walls - 1);
+    this.floorGfx = this.map.drawFloor(this, this.floorStyle, this.levelRooms()).setDepth(DEPTH.walls - 1);
     this.wallGfx = this.map.draw(this).setDepth(DEPTH.walls);
     this.world.add([this.floorGfx, this.wallGfx]);
     this.player = new Player(this, this.map, this.map.start.x, this.map.start.y);

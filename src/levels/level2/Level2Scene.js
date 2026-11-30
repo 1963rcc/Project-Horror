@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129215944';
-import { LEVEL2_MAP } from './map.js?v=20261129215944';
-import { Sound } from '../../audio/Sound.js?v=20261129215944';
-import { TILE } from '../../config.js?v=20261129215944';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261129235954';
+import { LEVEL2_MAP } from './map.js?v=20261129235954';
+import { Sound } from '../../audio/Sound.js?v=20261129235954';
+import { TILE } from '../../config.js?v=20261129235954';
 
 // Episode 2: "The Cellar"
 //
@@ -198,6 +198,21 @@ export class Level2Scene extends LevelScene {
         'Moonlight leaks through the cracks. You\'d need something to pry it with.',
       ]);
       this.setObjective('Find something to pry the chute open.', { tx: 29, ty: 21 });
+      // It takes up a post in the workshop doorway, and won't move until
+      // something draws it away: the stones are no longer optional.
+      if (!this.flags.guardSet && !this.hasItem('crowbar')) {
+        this.flags.guardSet = true;
+        const l = this.listener;
+        l.x = 25 * TILE;
+        l.y = 22.5 * TILE + 8;
+        l.path = [];
+        l.state = 'wander';
+        l.linger = 9999;
+        this.wait(2500, () => this.say([
+          'Down the passage, something shifts its weight. It has gone to stand in the workshop doorway.',
+          'It isn\'t wandering any more. It\'s waiting there, listening. You\'ll have to draw it away. (Throw a stone far from you.)',
+        ]));
+      }
       return;
     }
     // Loud. Every inch of the cellar hears it.
