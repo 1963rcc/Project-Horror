@@ -1,6 +1,6 @@
-import { DESIGN_WIDTH } from '../core/display.js?v=20261130023013';
-import { makeText } from './widgets.js?v=20261130023013';
-import { Sound } from '../audio/Sound.js?v=20261130023013';
+import { DESIGN_WIDTH } from '../core/display.js?v=20261130043548';
+import { makeText } from './widgets.js?v=20261130043548';
+import { Sound } from '../audio/Sound.js?v=20261130043548';
 
 // Typewriter text box at the top of the screen (never over the controls).
 // show(lines, onDone): types each line; a tap finishes the line or moves on.

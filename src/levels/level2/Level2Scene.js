@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130023013';
-import { LEVEL2_MAP } from './map.js?v=20261130023013';
-import { Sound } from '../../audio/Sound.js?v=20261130023013';
-import { TILE } from '../../config.js?v=20261130023013';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130043548';
+import { LEVEL2_MAP } from './map.js?v=20261130043548';
+import { Sound } from '../../audio/Sound.js?v=20261130043548';
+import { TILE } from '../../config.js?v=20261130043548';
 
 // Episode 2: "The Cellar"
 //
@@ -88,7 +88,8 @@ export class Level2Scene extends LevelScene {
     this.prop(14, 4, 0, 0, 'rubble', {
       name: 'Loose stones',
       onInspect: (p) => {
-        if (p.used === 1) {
+        // Refills whenever you've run out: the stones are needed later.
+        if (this.stones === 0) {
           this.addStones(3);
           this.say([
             'Chunks of brick from the collapse. You pocket three.',
@@ -210,7 +211,10 @@ export class Level2Scene extends LevelScene {
         l.linger = 9999;
         this.wait(2500, () => this.say([
           'Down the passage, something shifts its weight. It has gone to stand in the workshop doorway.',
-          'It isn\'t wandering any more. It\'s waiting there, listening. You\'ll have to draw it away. (Throw a stone far from you.)',
+          'It isn\'t wandering any more. It\'s waiting there, listening. You\'ll have to draw it away.',
+          this.stones > 0
+            ? '(Throw a stone: tap the floor far away from you. It will go to the sound.)'
+            : '(You need something to throw. The loose stones where you fell, by the hole in the ceiling. Then tap the floor far away from you to throw one.)',
         ]));
       }
       return;
