@@ -1,10 +1,10 @@
-import { TILE, PLAYER } from '../config.js?v=20261130043548';
-import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261130043548';
-import { Listener } from '../entities/Listener.js?v=20261130043548';
-import { Follower } from '../entities/Follower.js?v=20261130043548';
-import { makeText } from '../ui/widgets.js?v=20261130043548';
-import { Sound } from '../audio/Sound.js?v=20261130043548';
-import { haptic } from '../core/haptics.js?v=20261130043548';
+import { TILE, PLAYER } from '../config.js?v=20261130073949';
+import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261130073949';
+import { Listener } from '../entities/Listener.js?v=20261130073949';
+import { Follower } from '../entities/Follower.js?v=20261130073949';
+import { makeText } from '../ui/widgets.js?v=20261130073949';
+import { Sound } from '../audio/Sound.js?v=20261130073949';
+import { haptic } from '../core/haptics.js?v=20261130073949';
 
 // Optional mechanics for levels (Episode 2 onwards). Each is switched on
 // by the level calling the matching add*/enable* method in buildLevel().
@@ -20,7 +20,7 @@ import { haptic } from '../core/haptics.js?v=20261130043548';
 //
 // Noise: walking fast is loud, creeping (a light drag) is almost silent.
 
-const NOISE = { creep: 0.42, walk: 0.78 };   // speed fractions
+const NOISE = { creep: 0.58, walk: 0.86 };   // speed fractions
 const RADIUS = { creep: 14, walk: 58, run: 135 };
 const DEPTH_FIG = 210;
 
@@ -183,35 +183,69 @@ const mechanics = {
     this.world.add(loom);
     this.tweens.add({ targets: loom, alpha: 1, scale: 7, y: loom.y + 60, duration: 650, ease: 'Cubic.easeIn' });
 
+    const lines = this.caughtText || [
+      ['Its fingers close over your mouth. Your own voice whispers, right in your ear: "Found you."', 'You were caught. You\'re back where you last felt safe.'],
+      ['It leans down until its face is against yours. It listens to your heart for a long, long moment.', 'You were caught. You\'re back where you last felt safe.'],
+      ['"Shhh," it says, in Eli\'s voice.', 'You were caught. You\'re back where you last felt safe. It\'s further away now. Creep, and use the dark.'],
+    ];
+    const pick = Array.isArray(lines[0]) ? lines[(this.catches - 1) % lines.length] : lines;
+    const first = pick.slice(0, -1);
+    const last = pick[pick.length - 1];
+
     this.wait(700, () => {
       loom.destroy();
       this.blackout = true;
       this.dimmer.setAlpha(1);
       Sound.play('whisper', { volume: 1, length: 1.2 });
-    });
-    this.wait(1900, () => {
-      this.player.x = this.checkpoint.x;
-      this.player.y = this.checkpoint.y;
-      this.player.vx = this.player.vy = 0;
-      this.followers.forEach((f) => f.teleport(this.player.x - 10, this.player.y + 14));
-      // It goes far away and can't hear for a moment: a fair restart.
-      this.listeners.forEach((l) => l.placeFar(this.player.x, this.player.y));
-      if (this.battery) this.battery.level = Math.max(this.battery.level, 0.45);
-      this.cam.snapTo(this.player);
-      this.wait(500, () => {
-        this.blackout = false;
-        this.flicker(0.9, 2);
-        const lines = this.caughtText || [
-          ['Its fingers close over your mouth. Your own voice whispers, right in your ear: "Found you."', 'You\'re back where you last felt safe.'],
-          ['It leans down until its face is against yours. It listens to your heart for a long, long moment.', 'Then darkness. You\'re back where you last felt safe.'],
-          ['"Shhh," it says, in Eli\'s voice.', 'You\'re back where you last felt safe. It\'s further away now. Creep, and use the dark.'],
-        ];
-        const pick = Array.isArray(lines[0]) ? lines[(this.catches - 1) % lines.length] : lines;
-        this.say(pick, () => {
-          this.catching = false;
-          this.lock(false);
+      // What happened, said in the dark, before you're moved anywhere.
+      const respawn = () => {
+        this.player.x = this.checkpoint.x;
+        this.player.y = this.checkpoint.y;
+        this.player.vx = this.player.vy = 0;
+        this.followers.forEach((f) => f.teleport(...this.followerSpot()));
+        // It goes far away and can't hear for a moment: a fair restart.
+        this.listeners.forEach((l) => l.placeFar(this.player.x, this.player.y));
+        if (this.battery) this.battery.level = Math.max(this.battery.level, 0.45);
+        this.cam.snapTo(this.player);
+        this.wait(400, () => {
+          this.blackout = false;
+          this.flicker(0.9, 2);
+          this.say(last, () => {
+            this.catching = false;
+            this.lock(false);
+          });
         });
-      });
+      };
+      this.wait(500, () => (first.length ? this.say(first, respawn) : respawn()));
+    });
+  },
+
+  // A free spot next to you for followers (never inside a wall or prop).
+  followerSpot() {
+    const p = this.player;
+    for (const [dx, dy] of [[-10, 14], [10, 14], [0, 16], [-14, 0], [14, 0], [0, -16]]) {
+      const x = p.x + dx, y = p.y + dy;
+      if (!p.hitsWall(x, y) && !this.props.some((q) => q.img && Math.abs(q.x - x) < 8 && Math.abs(q.y - y) < 8)) return [x, y];
+    }
+    return [p.x, p.y + 1];
+  },
+
+  // A ring at its feet when you can hear it walking: you can tell where
+  // it is in the dark, with or without sound.
+  footRipple(x, y, strength) {
+    const g = this.add.graphics().setDepth(505);
+    this.world.add(g);
+    const o = { r: 2, a: 0.25 + 0.45 * strength };
+    this.tweens.add({
+      targets: o, r: 11, a: 0, duration: 650,
+      onUpdate: () => {
+        g.clear();
+        g.lineStyle(1, 0xb4b4b4, o.a);
+        const c = this.cameras.main;
+        const sx = c.scrollX + Math.round(x - this.cam.x), sy = c.scrollY + Math.round(y - this.cam.y);
+        g.strokeEllipse(sx, sy + 1, o.r * 2, o.r);
+      },
+      onComplete: () => g.destroy(),
     });
   },
 
@@ -234,6 +268,7 @@ const mechanics = {
     radius *= this.noiseScale;
     this.noiseLevel = radius;
     this.noiseTimer -= dt;
+    if (radius) this.lastNoiseAt = this.time.now;
     if (radius && this.noiseTimer <= 0) {
       this.noiseTimer = 0.25;
       this.makeNoise(p.x, p.y, radius, 0);
@@ -246,12 +281,32 @@ const mechanics = {
       // It has to actually get hold of you (a moment of contact), not
       // just brush past.
       if (!this.hiddenIn && !this.locked && !this.catching && l.touches(p)) {
-        this.catchTimer += dt;
-        if (this.catchTimer > 0.3) this.caught();
+        // It can't see. If you've been still and silent, it doesn't
+        // know you're there: it brushes past you.
+        const silentFor = (this.time.now - (this.lastNoiseAt || -1e9)) / 1000;
+        if (silentFor > 1.2) {
+          if (!this.brushedPast) {
+            this.brushedPast = true;
+            haptic('soft');
+            this.flicker(0.6, 1);
+            if (!this.textBox.busy) {
+              this.say(this.flags.brushTold
+                ? 'It brushes past you. Don\'t move.'
+                : ['Something cold brushes your arm. It\'s right here. It walks straight past you.', 'It can\'t see you. As long as you stay still and silent, it doesn\'t know you\'re there.']);
+              this.flags.brushTold = true;
+            }
+          }
+        } else {
+          this.catchTimer += dt;
+          if (this.catchTimer > 0.3) this.caught();
+        }
       }
     });
 
-    if (!this.listeners.some((l) => l.touches(p))) this.catchTimer = 0;
+    if (!this.listeners.some((l) => l.touches(p))) {
+      this.catchTimer = 0;
+      if (!this.listeners.some((l) => Math.hypot(l.x - p.x, l.y - p.y) < 20)) this.brushedPast = false;
+    }
 
     // While you hide: once it's gone, say so, so you know it's safe.
     if (this.hiddenIn) {

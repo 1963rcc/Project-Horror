@@ -1,10 +1,10 @@
-import { DESIGN_WIDTH } from '../core/display.js?v=20261130043548';
-import { makeText } from './widgets.js?v=20261130043548';
-import { Sound } from '../audio/Sound.js?v=20261130043548';
+import { DESIGN_WIDTH } from '../core/display.js?v=20261130073949';
+import { makeText } from './widgets.js?v=20261130073949';
+import { Sound } from '../audio/Sound.js?v=20261130073949';
 
 // Typewriter text box at the top of the screen (never over the controls).
 // show(lines, onDone): types each line; a tap finishes the line or moves on.
-const CHARS_PER_SEC = 38;
+const CHARS_PER_SEC = 48;
 
 // Proper curly quotation marks (straight ones render oddly in IM Fell).
 export function smartQuotes(str) {
@@ -87,7 +87,9 @@ export class TextBox {
       this.shown = this.full.length;
       this.text.setText(this.full);
       this.typing = false;
-    } else {
+      this.readyAt = this.scene.time.now;
+    } else if (this.scene.time.now - (this.readyAt || 0) > 350) {
+      // (A tap just as a line finishes typing doesn't skip the next one.)
       this.next();
     }
   }
@@ -113,7 +115,10 @@ export class TextBox {
         const ch = this.full[now - 1];
         if (ch && ch !== ' ' && now % 2 === 0) Sound.play('type');
       }
-      if (now >= this.full.length) this.typing = false;
+      if (now >= this.full.length) {
+        this.typing = false;
+        this.readyAt = this.scene.time.now;
+      }
     } else {
       this.blink += dt;
       this.more.setVisible(Math.floor(this.blink * 2) % 2 === 0);

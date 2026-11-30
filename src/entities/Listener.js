@@ -1,5 +1,5 @@
-import { TILE } from '../config.js?v=20261130043548';
-import { Sound } from '../audio/Sound.js?v=20261130043548';
+import { TILE } from '../config.js?v=20261130073949';
+import { Sound } from '../audio/Sound.js?v=20261130073949';
 
 // The Listener. It can't see. It wanders between patrol points, and when
 // it hears a noise loud enough to reach it, it walks to where the noise
@@ -164,10 +164,11 @@ export class Listener {
     // steps when it's hunting nearby, softer ones when it wanders past.
     const dist = Math.hypot(player.x - this.x, player.y - this.y);
     this.stepTimer -= dt;
-    const audible = this.state === 'hunt' ? dist < 150 : dist < 90;
-    if (this.stepTimer <= 0 && this.path.length && audible) {
+    const range = this.state === 'hunt' ? 170 : 110;
+    if (this.stepTimer <= 0 && this.path.length && dist < range) {
       this.stepTimer = this.state === 'hunt' ? 0.45 : 0.8;
       Sound.play('distantStep', { volume: Math.max(0.2, 1.2 - dist / 130) });
+      if (this.scene.footRipple) this.scene.footRipple(this.x, this.y, 1 - dist / range);
     }
   }
 

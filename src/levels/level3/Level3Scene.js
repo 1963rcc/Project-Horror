@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130043548';
-import { LEVEL3_MAP } from './map.js?v=20261130043548';
-import { Sound } from '../../audio/Sound.js?v=20261130043548';
-import { TILE } from '../../config.js?v=20261130043548';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130073949';
+import { LEVEL3_MAP } from './map.js?v=20261130073949';
+import { Sound } from '../../audio/Sound.js?v=20261130073949';
+import { TILE } from '../../config.js?v=20261130073949';
 
 // Episode 3: "The Grounds"
 //
@@ -46,8 +46,14 @@ export class Level3Scene extends LevelScene {
     this.eli = this.addFollower();
     this.placeProps();
     this.listener = this.addListener(26, 17, [
-      [26, 17], [17, 22], [17, 6], [8, 4], [7, 15], [14, 28], [28, 28], [17, 14],
+      [26, 17], [8, 4], [7, 15], [14, 28], [28, 28], [10, 4],
     ], { wanderSpeed: 18, huntSpeed: 39 });
+    // Places along the way that save your progress (when it's not close).
+    [[12, 14, 6, 3], [17, 8, 2, 3], [20, 14, 4, 6], [4, 2, 9, 7]].forEach(([x, y, w, h]) => {
+      this.addTrigger(x, y, w, h, () => {
+        if (Math.hypot(this.listener.x - this.player.x, this.listener.y - this.player.y) > 110) this.setCheckpoint();
+      });
+    });
 
     if (this.devMode) {
       this.openGatehouse(true);
@@ -201,6 +207,8 @@ export class Level3Scene extends LevelScene {
           'Footsteps on the path. Coming fast. Hide.',
         ], () => {
           this.setObjective('Hide. Then open the gatehouse.', { tx: 23, ty: 4 });
+          // Time to reach the bush just south of the well.
+          this.listener.wait = Math.max(this.listener.wait, 3);
           this.lock(false);
           this.flags.angelTurned = true;
           this.angel.img.setFlipX(true);

@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130043548';
-import { LEVEL1_MAP } from './map.js?v=20261130043548';
-import { Sound } from '../../audio/Sound.js?v=20261130043548';
-import { TILE } from '../../config.js?v=20261130043548';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130073949';
+import { LEVEL1_MAP } from './map.js?v=20261130073949';
+import { Sound } from '../../audio/Sound.js?v=20261130073949';
+import { TILE } from '../../config.js?v=20261130073949';
 
 // Episode 1: "The Hale House"
 //
@@ -113,6 +113,16 @@ export class Level1Scene extends LevelScene {
               '(Tap things close to you to look at them. Tap the letter to read it again.)',
             ], () => {
               this.lock(false);
+              // Teach the noise meter here, where nothing is listening yet.
+              this.buildNoiseMeter();
+              this.onUpdate = () => {
+                if (this.flags.noiseTaught || this.textBox.busy || this.locked || this.noiseLevel < 58) return;
+                this.flags.noiseTaught = true;
+                this.say([
+                  'Your footsteps boom on the bare boards. In a house this quiet, it feels like shouting.',
+                  '(The meter bottom-left shows how loud you are. Drag a little to creep quietly; drag far to hurry, loudly.)',
+                ]);
+              };
               // An early, small beat so the first minutes aren't empty.
               // If something else is on screen, try again a little later.
               const beat = () => {
@@ -266,7 +276,7 @@ export class Level1Scene extends LevelScene {
             'Underneath it all: a tiny brass winding key. The kind for a toy, or a music box.',
           ], () => {
             this.giveItem('windingKey', 'winding key');
-            if (this.flags.readDiary) this.setObjective('Wind Thomas\'s music box.', { tx: 5, ty: 24 });
+            if (this.flags.readDiary) this.setObjective(this.flags.sawMusicBox ? 'Wind Thomas\'s music box.' : 'Find Thomas\'s music box and wind it.', { tx: 5, ty: 24 });
           });
         } else {
           this.say('Felt and silverware. Nothing else.');
@@ -314,7 +324,7 @@ export class Level1Scene extends LevelScene {
         this.flags.readDiary = true;
         this.say(p.text, () => {
           if (!this.hasItem('nurseryKey') && !this.flags.nurseryOpen) {
-            this.setObjective(this.hasItem('windingKey') ? 'Wind Thomas\'s music box.' : 'Find Thomas\'s music box.', { tx: 5, ty: 24 });
+            this.setObjective(this.hasItem('windingKey') && this.flags.sawMusicBox ? 'Wind Thomas\'s music box.' : this.hasItem('windingKey') ? 'Find Thomas\'s music box and wind it.' : 'Find Thomas\'s music box.', { tx: 5, ty: 24 });
           }
         });
       },
@@ -442,6 +452,7 @@ export class Level1Scene extends LevelScene {
       this.say('The little drawer is empty now. The music box is silent.');
       return;
     }
+    this.flags.sawMusicBox = true;
     if (!this.hasItem('windingKey')) {
       this.say([
         'A little music box, shaped like a house. THOMAS is painted over the door.',

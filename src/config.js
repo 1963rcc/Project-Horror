@@ -35,7 +35,7 @@ export const CONTROLS = {
   // on every phone, whatever the game scale or pixel ratio.
   deadZone: 6,            // drag less than this and he doesn't move
   maxDrag: 72,            // drag distance for full speed (= droplet's reach)
-  minSpeedFraction: 0.2,  // speed just past the dead zone (1 = full speed)
+  minSpeedFraction: 0.3,  // speed just past the dead zone (1 = full speed)
   inputSmoothing: 0.08,   // seconds for the drag to (nearly) catch up
 };
 
