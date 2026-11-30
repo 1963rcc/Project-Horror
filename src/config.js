@@ -33,8 +33,8 @@ export const CONTROLS = {
 
   // Sizes below are in SCREEN POINTS (CSS pixels) - the same physical size
   // on every phone, whatever the game scale or pixel ratio.
-  deadZone: 6,            // drag less than this and he doesn't move
-  maxDrag: 56,            // drag distance for full speed (= joystick radius)
+  deadZone: 3,            // drag less than this and he doesn't move
+  maxDrag: 24,            // drag for full speed (= knob travel: ring radius - knob radius)
   minSpeedFraction: 0.3,  // speed just past the dead zone (1 = full speed)
   inputSmoothing: 0.08,   // seconds for the drag to (nearly) catch up
 };
@@ -42,8 +42,8 @@ export const CONTROLS = {
 // The joystick: a ring where you touch, and a knob that follows your
 // finger. Sizes in screen points.
 export const JOYSTICK = {
-  baseRadius: 56,       // = CONTROLS.maxDrag: the knob's reach
-  knobRadius: 22,
+  baseRadius: 42,       // the knob stays fully inside: travel = 42 - 18 = CONTROLS.maxDrag
+  knobRadius: 18,
   color: '255, 255, 255',
   baseFill: 0.05,
   baseStroke: 0.4,

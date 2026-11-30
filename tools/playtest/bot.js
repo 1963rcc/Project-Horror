@@ -197,7 +197,7 @@ async function shot(page, label) {
         }
         // Creep when it's close; walk normally otherwise; run for the lure.
         const near = st.la && Math.hypot(st.lx - st.x, st.ly - st.y) < 120;
-        const mag = run ? 70 : near ? 16 : 40;
+        const mag = run ? 40 : near ? 7 : 18;   // joystick travel is 24pt
         const fx = ox + (dx / d) * mag;
         const fy = oy + (dy / d) * mag;
         if (!held) { await touch('touchStart', ox, oy); held = true; await page.waitForTimeout(40); }
