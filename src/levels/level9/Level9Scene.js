@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130081133';
-import { LEVEL9_MAP, HEART, ARROWS } from './map.js?v=20261130081133';
-import { Sound } from '../../audio/Sound.js?v=20261130081133';
-import { TILE } from '../../config.js?v=20261130081133';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130081425';
+import { LEVEL9_MAP, HEART, ARROWS } from './map.js?v=20261130081425';
+import { Sound } from '../../audio/Sound.js?v=20261130081425';
+import { TILE } from '../../config.js?v=20261130081425';
 
 // Episode 9: "Inside the Walls"
 //
@@ -54,13 +54,21 @@ export class Level9Scene extends LevelScene {
         'The Hale house is loud now. Every quilt has been torn down, every cotton plug pulled out. It wants to hear.',
         'Behind the nursery wallpaper there\'s a hole, just big enough to crawl through. Margaret\'s map leads in.',
         'Inside the walls the passages are so narrow you have to turn sideways. The plaster is warm. It moves, slowly. In. Out.',
-        '(Tap a wall near you to knock on it. The sound draws it there, instead of to you.)',
+        'Before you go further, you want to know: is anything in here with you?',
       ], () => {
-        this.setObjective('Follow Margaret\'s chalk arrows to the heart of the walls.', HEART);
-        this.listener.active = true;
+        // A safe first knock, before it's hunting.
+        this.setObjective('Knock on the wall beside you. (Tap the wall.)');
         this.lock(false);
+        this.wait(30000, () => this.startHunt());
       });
     });
+  }
+
+  startHunt() {
+    if (this.flags.hunting) return;
+    this.flags.hunting = true;
+    this.setObjective('Follow Margaret\'s chalk arrows to the heart of the walls.', HEART);
+    this.listener.active = true;
   }
 
   placeProps() {
@@ -117,7 +125,11 @@ export class Level9Scene extends LevelScene {
       this.wait(1600, () => {
         Sound.play('knock', { volume: 0.7 });
         Sound.play('knock', { volume: 0.7, delay: 0.4 });
-        if (!this.textBox.busy) this.say('Two knocks answer yours. From inside the wall you\'re standing in.');
+        this.say([
+          'Two knocks answer yours. From inside the wall you\'re standing in.',
+          'Then footsteps, somewhere ahead in the dark, turning toward where you knocked. It goes to the sound.',
+          '(Knocking draws it to that wall. Knock, then slip away from the sound.)',
+        ], () => this.startHunt());
       });
     };
     // Near the heart: humming.

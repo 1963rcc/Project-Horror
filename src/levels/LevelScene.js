@@ -1,19 +1,19 @@
-import { CONTROLS, TILE } from '../config.js?v=20261130081133';
-import { getDisplay, useDesignUnits, DESIGN_WIDTH, WORLD_VIEW_WIDTH, relayoutIfPending } from '../core/display.js?v=20261130081133';
-import { TileMap } from '../world/TileMap.js?v=20261130081133';
-import { Player } from '../entities/Player.js?v=20261130081133';
-import { TouchControls } from '../input/TouchControls.js?v=20261130081133';
-import { FloatCamera } from '../world/FloatCamera.js?v=20261130081133';
-import { createTextures } from '../gfx/textures.js?v=20261130081133';
-import { buildPropTextures } from '../gfx/props.js?v=20261130081133';
-import { TextBox, smartQuotes } from '../ui/TextBox.js?v=20261130081133';
-import { Minimap } from '../ui/Minimap.js?v=20261130081133';
-import { Captions } from '../ui/Captions.js?v=20261130081133';
-import { makeButton, makeText, icons } from '../ui/widgets.js?v=20261130081133';
-import { Sound } from '../audio/Sound.js?v=20261130081133';
-import { haptic } from '../core/haptics.js?v=20261130081133';
-import { installMechanics } from './mechanics.js?v=20261130081133';
-import { markLevelComplete, load } from '../core/storage.js?v=20261130081133';
+import { CONTROLS, TILE } from '../config.js?v=20261130081425';
+import { getDisplay, useDesignUnits, DESIGN_WIDTH, WORLD_VIEW_WIDTH, relayoutIfPending } from '../core/display.js?v=20261130081425';
+import { TileMap } from '../world/TileMap.js?v=20261130081425';
+import { Player } from '../entities/Player.js?v=20261130081425';
+import { TouchControls } from '../input/TouchControls.js?v=20261130081425';
+import { FloatCamera } from '../world/FloatCamera.js?v=20261130081425';
+import { createTextures } from '../gfx/textures.js?v=20261130081425';
+import { buildPropTextures } from '../gfx/props.js?v=20261130081425';
+import { TextBox, smartQuotes } from '../ui/TextBox.js?v=20261130081425';
+import { Minimap } from '../ui/Minimap.js?v=20261130081425';
+import { Captions } from '../ui/Captions.js?v=20261130081425';
+import { makeButton, makeText, icons } from '../ui/widgets.js?v=20261130081425';
+import { Sound } from '../audio/Sound.js?v=20261130081425';
+import { haptic } from '../core/haptics.js?v=20261130081425';
+import { installMechanics } from './mechanics.js?v=20261130081425';
+import { markLevelComplete, load } from '../core/storage.js?v=20261130081425';
 
 // Draw order inside the world.
 export const DEPTH = { walls: 0, props: 100, player: 200, figures: 210, light: 500, flicker: 510, panel: 1000 };

@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130081133';
-import { LEVEL4_MAP } from './map.js?v=20261130081133';
-import { Sound } from '../../audio/Sound.js?v=20261130081133';
-import { TILE } from '../../config.js?v=20261130081133';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130081425';
+import { LEVEL4_MAP } from './map.js?v=20261130081425';
+import { Sound } from '../../audio/Sound.js?v=20261130081425';
+import { TILE } from '../../config.js?v=20261130081425';
 
 // Episode 4: "The Switchboard"
 //
@@ -242,6 +242,17 @@ export class Level4Scene extends LevelScene {
     this.addTrigger(5, 32, 5, 5, () => {
       Sound.play('whisper', { volume: 0.8, length: 1.6 });
       this.say('From the dark bakery, your mother\'s voice: "Sweetheart? In here. Quickly."');
+      // Then, from the other side of the street, a second voice: one of
+      // them is real. You have to choose.
+      this.wait(5500, () => {
+        if (this.flags.metJanitor || this.flags.heardPsst) return;
+        this.flags.heardPsst = true;
+        Sound.play('whisper', { volume: 0.35, length: 0.9 });
+        this.say([
+          'And from the other end of the street, from the laundromat, a man\'s whisper, so quiet you almost miss it: "Psst. Kid. Don\'t go to her. Over here."',
+          'Two voices. One of them is lying.',
+        ]);
+      });
     });
     this.addTrigger(3, 24, 8, 6, () => {
       // It was waiting just outside.
@@ -254,7 +265,10 @@ export class Level4Scene extends LevelScene {
     });
     // The voice from the laundromat: real.
     this.addTrigger(24, 32, 8, 5, () => {
-      if (!this.flags.metJanitor) this.say('From the laundromat, a man\'s whisper, so quiet you almost miss it: "Psst. Kid. Quietly. Over here."');
+      if (!this.flags.metJanitor && !this.flags.heardPsst) {
+        this.flags.heardPsst = true;
+        this.say('From the laundromat, a man\'s whisper, so quiet you almost miss it: "Psst. Kid. Quietly. Over here."');
+      }
     });
     this.onUpdate = () => {
       if (this.flags.sawListener || !this.listener.active) return;

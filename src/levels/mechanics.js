@@ -1,10 +1,10 @@
-import { TILE, PLAYER } from '../config.js?v=20261130081133';
-import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261130081133';
-import { Listener } from '../entities/Listener.js?v=20261130081133';
-import { Follower } from '../entities/Follower.js?v=20261130081133';
-import { makeText } from '../ui/widgets.js?v=20261130081133';
-import { Sound } from '../audio/Sound.js?v=20261130081133';
-import { haptic } from '../core/haptics.js?v=20261130081133';
+import { TILE, PLAYER } from '../config.js?v=20261130081425';
+import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261130081425';
+import { Listener } from '../entities/Listener.js?v=20261130081425';
+import { Follower } from '../entities/Follower.js?v=20261130081425';
+import { makeText } from '../ui/widgets.js?v=20261130081425';
+import { Sound } from '../audio/Sound.js?v=20261130081425';
+import { haptic } from '../core/haptics.js?v=20261130081425';
 
 // Optional mechanics for levels (Episode 2 onwards). Each is switched on
 // by the level calling the matching add*/enable* method in buildLevel().
@@ -124,16 +124,48 @@ const mechanics = {
   },
 
   // Change map tiles at runtime: list of [tx, ty, char].
-  setTiles(list) {
+  // opts.show: you see the stone move (an outline and dust at each tile,
+  // drawn above the dark).
+  setTiles(list, opts = {}) {
     list.forEach(([tx, ty, ch]) => {
       this.map.rows[ty][tx] = ch;
     });
+    if (opts.show) this.showShift(list);
     this.floorGfx.destroy();
     this.wallGfx.destroy();
     this.floorGfx = this.map.drawFloor(this, this.floorStyle, this.levelRooms()).setDepth(-1);
     this.wallGfx = this.map.draw(this).setDepth(0);
     this.world.add([this.floorGfx, this.wallGfx]);
     this.minimap.redraw();
+  },
+
+  showShift(list) {
+    const g = this.add.graphics();
+    this.world.add(g);
+    g.setDepth(505);
+    const o = { a: 0.9, t: 0 };
+    const dust = list.map(([tx, ty]) => Array.from({ length: 3 }, () => ({
+      x: (tx + Math.random()) * TILE, y: (ty + Math.random()) * TILE, vy: -6 - Math.random() * 8,
+    }))).flat();
+    this.tweens.add({
+      targets: o, a: 0, t: 1, duration: 1800, ease: 'Sine.easeIn',
+      onUpdate: () => {
+        g.clear();
+        const c = this.cameras.main;
+        const ox = c.scrollX - this.cam.x, oy = c.scrollY - this.cam.y;
+        list.forEach(([tx, ty, ch]) => {
+          g.lineStyle(1, 0xdcdcdc, o.a);
+          g.strokeRect(Math.round(tx * TILE + ox) + 0.5, Math.round(ty * TILE + oy) + 0.5, TILE - 1, TILE - 1);
+          if (ch === '#') {
+            g.fillStyle(0x9a9a9a, o.a * 0.35);
+            g.fillRect(Math.round(tx * TILE + ox), Math.round(ty * TILE + oy), TILE, TILE);
+          }
+        });
+        g.fillStyle(0xbdbdbd, o.a);
+        dust.forEach((d) => g.fillRect(Math.round(d.x + ox), Math.round(d.y + oy + d.vy * o.t * 3), 1, 1));
+      },
+      onComplete: () => g.destroy(),
+    });
   },
 
   // A sound at (x, y) that carries `radius` pixels. Returns true if the

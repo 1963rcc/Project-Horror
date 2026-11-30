@@ -6,6 +6,8 @@ export class Follower {
     this.x = x;
     this.y = y;
     this.gap = opts.gap || 16;   // pixels behind you along your trail
+    this.maxSpeed = opts.maxSpeed || 60;
+    this.stopped = false;   // stands still (lost your light)
     this.prefix = opts.prefix || 'eli';
     this.trail = [{ x, y }];
     this.stride = 0;
@@ -23,6 +25,7 @@ export class Follower {
 
   update(dt, player) {
     if (!this.active) return;
+    if (this.stopped) { this.walking = false; return; }
     const last = this.trail[this.trail.length - 1];
     if (Math.hypot(player.x - last.x, player.y - last.y) > 2) this.trail.push({ x: player.x, y: player.y });
     // Walk toward the trail point that is `gap` pixels behind the player.
@@ -39,7 +42,7 @@ export class Follower {
     const dx = target.x - this.x;
     const dy = target.y - this.y;
     const d = Math.hypot(dx, dy);
-    const step = Math.min(d, 60 * dt);
+    const step = Math.min(d, this.maxSpeed * dt);
     if (d > 0.5) {
       this.x += (dx / d) * step;
       this.y += (dy / d) * step;

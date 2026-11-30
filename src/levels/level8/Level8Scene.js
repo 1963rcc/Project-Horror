@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130081133';
-import { LEVEL8_MAP } from './map.js?v=20261130081133';
-import { Sound } from '../../audio/Sound.js?v=20261130081133';
-import { TILE } from '../../config.js?v=20261130081133';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130081425';
+import { LEVEL8_MAP } from './map.js?v=20261130081425';
+import { Sound } from '../../audio/Sound.js?v=20261130081425';
+import { TILE } from '../../config.js?v=20261130081425';
 
 // Episode 8: "Home"
 //
@@ -179,6 +179,34 @@ export class Level8Scene extends LevelScene {
     });
   }
 
+  // The escort: lose her and she stops, and whimpers, and it hears her.
+  updateMom(dt) {
+    const m = this.mom;
+    if (!m || this.flags.momOut || this.locked) return;
+    const d = Math.hypot(m.x - this.player.x, m.y - this.player.y);
+    if (!m.stopped && d > 64) {
+      m.stopped = true;
+      this.momWhimper = 0;
+      Sound.play('whisper', { volume: 0.5, length: 1 });
+      this.say(this.flags.momLostTold
+        ? 'Behind you, Mom has stopped in the dark. She\'s whimpering. Go back for her.'
+        : ['Behind you, in the dark, Mom has stopped. Your light left her.', 'She starts to whimper, louder and louder. It will hear her. Go back, and lead her slowly.']);
+      this.flags.momLostTold = true;
+    } else if (m.stopped) {
+      this.momWhimper -= dt;
+      if (this.momWhimper <= 0) {
+        this.momWhimper = 2.5;
+        Sound.play('whisper', { volume: 0.4, length: 0.8 });
+        this.makeNoise(m.x, m.y, 170, 0);
+      }
+      if (d < 22) {
+        m.stopped = false;
+        m.teleport(m.x, m.y);
+        Sound.play('breath', { volume: 0.4 });
+      }
+    }
+  }
+
   findMom() {
     if (this.flags.foundMom) {
       this.say('The tub is empty.');
@@ -190,8 +218,10 @@ export class Level8Scene extends LevelScene {
       'Mom is curled up in the dry bathtub, hands pressed over her ears, eyes squeezed shut.',
       'You touch her arm. She opens her eyes and looks straight through you, at the wall.',
       'She can\'t see you. She can\'t hear you. But when your flashlight crosses her face, she follows it. Like a moth.',
+      'She shuffles, slowly. If you hurry ahead, your light will leave her behind in the dark.',
     ], () => {
-      this.mom = this.addFollower({ prefix: 'mom', gap: 30 });
+      // She can only shuffle: faster than a creep, slower than a walk.
+      this.mom = this.addFollower({ prefix: 'mom', gap: 30, maxSpeed: 30 });
       this.mom.teleport(this.player.x, this.player.y + 8);
       this.setCheckpoint();
       this.updateGoal();
@@ -217,7 +247,12 @@ export class Level8Scene extends LevelScene {
       return;
     }
     if (this.flags.finale) return;
+    if (this.mom && (this.mom.stopped || Math.hypot(this.mom.x - this.player.x, this.mom.y - this.player.y) > 50)) {
+      this.say('Mom isn\'t with you. Go back and bring her to the door.');
+      return;
+    }
     this.flags.finale = true;
+    this.flags.momOut = true;
     this.lock(true);
     this.listeners.forEach((l) => (l.active = false));
     Sound.play('door');
@@ -248,7 +283,8 @@ export class Level8Scene extends LevelScene {
       Sound.play('whisper', { volume: 0.6 });
       if (!this.textBox.busy) this.say('From your bedroom, Mom\'s voice: "In here, sweetheart." From the bathroom, someone trying very hard not to cry.');
     });
-    this.onUpdate = () => {
+    this.onUpdate = (dt) => {
+      this.updateMom(dt);
       if (this.flags.sawListener || !this.listener.active) return;
       if (Math.hypot(this.listener.x - this.player.x, this.listener.y - this.player.y) < 70
         && this.map.hasLineOfSight(this.player.x, this.player.y, this.listener.x, this.listener.y)) {

@@ -37,7 +37,7 @@ const PLANS = {
   7: ['Votive candles', 'Altar', 'The bell', 'Chapel candles', 'Vestment table', 'Parish records', 'The bell'],
   8: ['Coat hooks', 'Front door', 'TV', 'Family photo', 'Mom?', 'Phone', 'Pinned letters', 'Your closet', 'Bathtub',
     'Mirror', 'Your bed', "Mom's bed", 'Front door'],
-  9: ['Chalk arrow', 'Chalk arrow', "Thomas's things", 'Chalk arrow', 'Crack in the plaster', 'Chalk arrow', 'Chalk arrow',
+  9: ['KNOCK', 'Chalk arrow', 'Chalk arrow', "Thomas's things", 'Chalk arrow', 'Crack in the plaster', 'Chalk arrow', 'Chalk arrow',
     'Crack in the plaster', 'Chalk arrow', 'Chalk arrow', 'A little boy'],
   10: ['Thomas', 'LURE'],
 };
@@ -295,6 +295,19 @@ async function shot(page, label) {
   let ending = false;
   for (const step of PLANS[EP]) {
     if (now() > MAX_MS) { record('timeout', {}); break; }
+    if (step === 'KNOCK') {
+      // Tap the nearest wall face beside the player.
+      const w = await ev(`const p = s.player; for (let r = 10; r < 40; r += 2) for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+        const x = p.x + dx * r, y = p.y + dy * r; if (s.map.isSolidAt(x, y)) return { x, y }; } return null;`);
+      if (w) {
+        const [sx, sy] = await toScreen(w.x, w.y);
+        await tap(sx, sy);
+        record('knock', w);
+        await page.waitForTimeout(2200);
+        await readText('knock');
+      }
+      continue;
+    }
     if (step === 'LURE') {
       // Episode 10: run down toward the foyer, then run back up, until it follows.
       for (let round = 0; round < 6 && !ending; round++) {

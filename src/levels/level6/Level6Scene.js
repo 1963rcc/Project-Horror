@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130081133';
-import { LEVEL6_MAP } from './map.js?v=20261130081133';
-import { Sound } from '../../audio/Sound.js?v=20261130081133';
-import { TILE } from '../../config.js?v=20261130081133';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130081425';
+import { LEVEL6_MAP } from './map.js?v=20261130081425';
+import { Sound } from '../../audio/Sound.js?v=20261130081425';
+import { TILE } from '../../config.js?v=20261130081425';
 
 // Episode 6: "The School"
 //
@@ -107,7 +107,8 @@ export class Level6Scene extends LevelScene {
       name: 'Chalkboard',
       solid: [18, 5],
       onInspect: (p) => {
-        if (p.used === 1) {
+        // Refills when you've run out: you'll need it.
+        if (this.stones === 0) {
           this.addStones(4, 'chalk');
           this.say([
             'Written on the board, a hundred times, in a child\'s writing: I WILL BE QUIET. I WILL BE QUIET.',
@@ -143,7 +144,10 @@ export class Level6Scene extends LevelScene {
         this.say([
           'The principal is standing behind the desk, perfectly still, staring at the wall.',
           'You ease the drawer open past her hip, a millimetre at a time. A key on a wooden tag: MUSIC.',
-        ], () => this.setObjective('Unlock the music room.', { tx: 30, ty: 21 }));
+        ], () => {
+          this.setObjective('Unlock the music room.', { tx: 30, ty: 21 });
+          this.guardMusicRoom();
+        });
       },
     });
 
@@ -164,6 +168,30 @@ export class Level6Scene extends LevelScene {
     this.doorProp = this.addProp({ x: 31 * TILE, y: 21 * TILE + 4, range: 30, name: 'Music room door', onInspect: () => this.tryMusicRoom() });
     this.prop(30, 22, 0, 2, 'piano', { name: 'Piano', solid: [18, 6], onInspect: () => this.usePiano() });
     [[27, 26], [33, 26]].forEach(([x, y]) => this.prop(x, y, 0, 0, 'schoolDesk', { name: 'Music stand', text: 'A music stand. Empty.' }));
+  }
+
+  // It goes to stand at the music room door, listening to the piano
+  // inside. You won't get past it: you have to draw it away.
+  guardMusicRoom() {
+    const l = this.listener;
+    if (!l || this.flags.guardSet) return;
+    this.flags.guardSet = true;
+    this.wait(2200, () => {
+      l.x = 31 * TILE;
+      l.y = 20.5 * TILE;
+      l.path = [];
+      l.state = 'wander';
+      l.linger = 9999;
+      Sound.play('distantStep', { volume: 0.7 });
+      Sound.play('distantStep', { volume: 0.6, delay: 0.5 });
+      this.say([
+        'Far down the corridor, footsteps stop outside the music room. Through the door, the piano gives one soft note.',
+        'It\'s standing there with its head against the door, listening. You\'ll have to draw it away.',
+        this.stones > 0
+          ? '(Throw a stick of chalk: tap the floor far away from you. It will go to the sound.)'
+          : '(You need something to throw. There\'s chalk on the board in Classroom 4B, top left. Then tap the floor far away from you.)',
+      ]);
+    });
   }
 
   tryMusicRoom() {

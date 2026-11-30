@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130081133';
-import { LEVEL7_MAP } from './map.js?v=20261130081133';
-import { Sound } from '../../audio/Sound.js?v=20261130081133';
-import { TILE } from '../../config.js?v=20261130081133';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130081425';
+import { LEVEL7_MAP } from './map.js?v=20261130081425';
+import { Sound } from '../../audio/Sound.js?v=20261130081425';
+import { TILE } from '../../config.js?v=20261130081425';
 
 // Episode 7: "The Church"
 //
@@ -170,7 +170,7 @@ export class Level7Scene extends LevelScene {
       const t = [];
       for (let x = 14; x < 19; x++) t.push([x, 32, '#']);
       t.push([10, 28, '#'], [10, 29, '#']);
-      this.setTiles(t);
+      this.setTiles(t, { show: true });
       // The way back is gone, so you can't restart there any more.
       this.setCheckpoint(17 * TILE, 10 * TILE);
       Sound.play('door', {});
@@ -179,7 +179,7 @@ export class Level7Scene extends LevelScene {
     });
     // B: the sacristy. The pillar gap you came through moves.
     this.addTrigger(28, 14, 5, 6, () => {
-      this.setTiles([[23, 14, '#'], [23, 15, '#'], [23, 21, '.'], [23, 22, '.']]);
+      this.setTiles([[23, 14, '#'], [23, 15, '#'], [23, 21, '.'], [23, 22, '.']], { show: true });
       Sound.play('creak', { volume: 0.9, length: 1.3 });
       this.say('Stone grinds on stone, somewhere out in the aisle. The church is moving.');
     });
@@ -189,7 +189,8 @@ export class Level7Scene extends LevelScene {
   shiftC() {
     const t = [];
     for (let y = 4; y < 8; y++) t.push([12, y, '#'], [13, y, '#'], [20, y, '.'], [21, y, '.']);
-    this.setTiles(t);
+    this.setTiles(t, { show: true });
+    this.shake(500, 0.006);
     this.setObjective('Cut the bell free and ring it. (The tower stairs have moved.)', { tx: 20, ty: 7 });
     Sound.play('creak', { volume: 1, length: 1.6 });
     this.flicker(0.8, 2);
