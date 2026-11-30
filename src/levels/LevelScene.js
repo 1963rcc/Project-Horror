@@ -307,7 +307,7 @@ export class LevelScene extends Phaser.Scene {
     this.currentRoom = null;
 
     // First-time hint in the control zone.
-    this.moveHint = add(makeText(this, W / 2, d.designH * 0.875 - safe.bottom / 2, 'drag here to move', 18, {
+    this.moveHint = add(makeText(this, W / 2, d.designH * 0.875 - safe.bottom / 2, 'touch here to move', 18, {
       color: '#5f5f5f',
     }).setOrigin(0.5));
   }

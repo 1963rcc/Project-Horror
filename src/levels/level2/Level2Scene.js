@@ -72,7 +72,7 @@ export class Level2Scene extends LevelScene {
           this.say([
             'Cold stone. Coal dust. You\'re in the cellar, and so is Eli.',
             'He picks up a nail and scratches into the floor: IT HAS MY VOICE. IT CAN\'T SEE. IT HEARS EVERYTHING.',
-            '(Drag gently to creep. The meter at the bottom left shows how loud you are. Walking fast is loud.)',
+            '(Push the stick gently to creep. The meter at the bottom left shows how loud you are. Walking fast is loud.)',
           ], () => {
             this.setObjective('Find a way out of the cellar.', { tx: 5, ty: 3 });
             this.listener.active = true;

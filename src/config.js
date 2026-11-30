@@ -34,30 +34,24 @@ export const CONTROLS = {
   // Sizes below are in SCREEN POINTS (CSS pixels) - the same physical size
   // on every phone, whatever the game scale or pixel ratio.
   deadZone: 6,            // drag less than this and he doesn't move
-  maxDrag: 72,            // drag distance for full speed (= droplet's reach)
+  maxDrag: 56,            // drag distance for full speed (= joystick radius)
   minSpeedFraction: 0.3,  // speed just past the dead zone (1 = full speed)
   inputSmoothing: 0.08,   // seconds for the drag to (nearly) catch up
 };
 
-// The droplet-shaped touch indicator. Sizes in screen points.
-export const INDICATOR = {
-  restRadius: 28,       // circle shown when not dragging
-  headRadius: 24,       // head size at full stretch
-  headTravel: 72,       // max distance of the head centre from the touch point
-  tipWidth: 3,          // rounded tail tip at full stretch
-  echoScale: 0.6,       // inner echo shape size
-  echoTipShare: 0.8,    // 1 = echo tip exactly on the outer tip
-  waist: 0.22,          // radians; how much the sides bow inward
+// The joystick: a ring where you touch, and a knob that follows your
+// finger. Sizes in screen points.
+export const JOYSTICK = {
+  baseRadius: 56,       // = CONTROLS.maxDrag: the knob's reach
+  knobRadius: 22,
   color: '255, 255, 255',
-  fillAlpha: 0.03,
-  strokeAlpha: 0.55,
-  echoAlpha: 0.12,
-  lineWidth: 1,
-  breatheMin: 0.85,     // overall opacity breathes between this and 1
-  breathePeriod: 4,     // seconds per breath
-  stretchTime: 0.12,    // seconds to follow the finger's distance (ease-out)
-  turnTime: 0.12,       // seconds to rotate to a new direction (ease-out)
-  fadeInMs: 150,        // on touch down
-  retractMs: 160,       // on release: tail eases back into a circle...
-  fadeOutMs: 250,       // ...then fades out
+  baseFill: 0.05,
+  baseStroke: 0.4,
+  knobFill: 0.22,
+  knobStroke: 0.75,
+  lineWidth: 1.5,
+  followTime: 0.04,     // seconds for the knob to catch the finger
+  fadeInMs: 120,
+  fadeOutMs: 220,
 };
+

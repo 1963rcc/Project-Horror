@@ -120,7 +120,7 @@ export class Level1Scene extends LevelScene {
                 this.flags.noiseTaught = true;
                 this.say([
                   'Your footsteps boom on the bare boards. In a house this quiet, it feels like shouting.',
-                  '(The meter bottom-left shows how loud you are. Drag a little to creep quietly; drag far to hurry, loudly.)',
+                  '(The meter bottom-left shows how loud you are. Push the stick a little to creep quietly; all the way to hurry, loudly.)',
                 ]);
               };
               // An early, small beat so the first minutes aren't empty.

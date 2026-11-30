@@ -1,5 +1,5 @@
 import { CONTROLS } from '../config.js?v=20261130081425';
-import { DropletIndicator } from './DropletIndicator.js?v=20261130081425';
+import { JoystickIndicator } from './JoystickIndicator.js';
 import { easeToward } from '../util/smooth.js?v=20261130081425';
 
 // Analog drag control in the bottom part of the screen.
@@ -8,8 +8,8 @@ import { easeToward } from '../util/smooth.js?v=20261130081425';
 // the finger gives the walking direction and how hard he walks.
 // After update(), read `target`: {x, y}, length 0..1 (fraction of top speed).
 //
-// All measurements here are in screen points (CSS pixels). The droplet
-// indicator is drawn by DropletIndicator on its own overlay canvas.
+// All measurements here are in screen points (CSS pixels). The joystick
+// is drawn by JoystickIndicator on its own overlay canvas.
 export class TouchControls {
   constructor(scene, view) {
     this.scene = scene;
@@ -23,7 +23,7 @@ export class TouchControls {
     this.drag = { x: 0, y: 0 };    // smoothed finger - origin
     this.target = { x: 0, y: 0 };
 
-    this.indicator = new DropletIndicator();
+    this.indicator = new JoystickIndicator();
 
     scene.input.on('pointerdown', this.onDown, this);
     scene.input.on('pointermove', this.onMove, this);
