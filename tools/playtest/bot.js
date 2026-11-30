@@ -182,6 +182,7 @@ async function shot(page, label) {
           if (held) { await touch('touchEnd'); held = false; }
           const r = await readText('event');
           if (r === 'ending') return 'ending';
+          lastProgress = Date.now();   // reading isn't being stuck
           continue;
         }
         const dx = target.x - st.x;
@@ -191,13 +192,14 @@ async function shot(page, label) {
         const remaining = d + (pts.length - i) * 16;
         if (remaining < best - 2) { best = remaining; lastProgress = Date.now(); }
         if (Date.now() - lastProgress > 5000) {
-          record('stuck', { at: [Math.round(st.x / 16), Math.round(st.y / 16)] });
+          const dbg = await ev(`return { tgt: s.controls.target, en: s.controls.enabled, pid: s.controls.pointerId, locked: s.locked, busy: s.textBox.busy, hidden: !!s.hiddenIn, v: [s.player.vx, s.player.vy] };`);
+          record('stuck', { at: [Math.round(st.x / 16), Math.round(st.y / 16)], to: [Math.round(target.x), Math.round(target.y)], me: [Math.round(st.x), Math.round(st.y)], dbg });
           if (held) await touch('touchEnd');
           return 'stuck';
         }
         // Creep when it's close; walk normally otherwise; run for the lure.
         const near = st.la && Math.hypot(st.lx - st.x, st.ly - st.y) < 120;
-        const mag = run ? 40 : near ? 7 : 18;   // joystick travel is 24pt
+        const mag = Math.min(run ? 40 : near ? 7 : 18, 4 + d * 0.5);   // joystick travel is 24pt; ease off near a waypoint
         const fx = ox + (dx / d) * mag;
         const fy = oy + (dy / d) * mag;
         if (!held) { await touch('touchStart', ox, oy); held = true; await page.waitForTimeout(40); }
