@@ -1,7 +1,7 @@
-import { makeText } from './widgets.js?v=20261130113220';
-import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261130113220';
-import { Sound } from '../audio/Sound.js?v=20261130113220';
-import { load } from '../core/storage.js?v=20261130113220';
+import { makeText } from './widgets.js?v=20261130113317';
+import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261130113317';
+import { Sound } from '../audio/Sound.js?v=20261130113317';
+import { load } from '../core/storage.js?v=20261130113317';
 
 // Sound captions: a short line for every sound that matters, so the game
 // can be played with the sound off (or by players who can't hear it).

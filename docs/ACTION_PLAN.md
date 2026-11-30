@@ -38,7 +38,7 @@ without quitting, then the blind playtester runs again.
 - [x] Report results.
 
 ## Next (from the second blind playtest)
-- [ ] Something tense in Episode 1 (11 minutes with no threat).
-- [ ] Clearer creature warnings: brighter ripples, edge-of-screen indicator when it's close.
-- [ ] Episode 3: less backtracking.
-- [ ] Voice / microphone prototype in Episode 1 (the award hook).
+- [x] Something tense in Episode 1: after the diary, something walks down the hall past the study (safe rehearsal).
+- [x] Clearer creature warnings: threat chevron at the edge of your light, pointing to it (red when hunting).
+- [x] Episode 3: less backtracking (spare phone wire in the gatekeeper's desk).
+- [ ] Voice / microphone prototype in Episode 1 (the award hook). Waiting on a go-ahead: it asks players for microphone access.

@@ -1,10 +1,10 @@
-import { TILE, PLAYER } from '../config.js?v=20261130113220';
-import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261130113220';
-import { Listener } from '../entities/Listener.js?v=20261130113220';
-import { Follower } from '../entities/Follower.js?v=20261130113220';
-import { makeText } from '../ui/widgets.js?v=20261130113220';
-import { Sound } from '../audio/Sound.js?v=20261130113220';
-import { haptic } from '../core/haptics.js?v=20261130113220';
+import { TILE, PLAYER } from '../config.js?v=20261130113317';
+import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261130113317';
+import { Listener } from '../entities/Listener.js?v=20261130113317';
+import { Follower } from '../entities/Follower.js?v=20261130113317';
+import { makeText } from '../ui/widgets.js?v=20261130113317';
+import { Sound } from '../audio/Sound.js?v=20261130113317';
+import { haptic } from '../core/haptics.js?v=20261130113317';
 
 // Optional mechanics for levels (Episode 2 onwards). Each is switched on
 // by the level calling the matching add*/enable* method in buildLevel().

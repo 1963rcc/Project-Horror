@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130113220';
-import { LEVEL3_MAP } from './map.js?v=20261130113220';
-import { Sound } from '../../audio/Sound.js?v=20261130113220';
-import { TILE } from '../../config.js?v=20261130113220';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130113317';
+import { LEVEL3_MAP } from './map.js?v=20261130113317';
+import { Sound } from '../../audio/Sound.js?v=20261130113317';
+import { TILE } from '../../config.js?v=20261130113317';
 
 // Episode 3: "The Grounds"
 //
@@ -159,7 +159,22 @@ export class Level3Scene extends LevelScene {
     this.world.add(this.gateDoor);
     this.doorProp = this.addProp({ x: 23 * TILE - 2, y: 5 * TILE, range: 30, name: 'Gatehouse door', onInspect: () => this.tryGate() });
     this.prop(30, 2, 0, -1, 'phone', { name: 'Gatehouse phone', onInspect: () => this.usePhone() });
-    this.prop(26, 2, 0, 1, 'desk', { name: 'Gatekeeper\'s desk', solid: [18, 7], text: ['A logbook. The last entry: "Mrs. H says do not let anyone in. Or out. Whatever they sound like."'] });
+    this.prop(26, 2, 0, 1, 'desk', {
+      name: 'Gatekeeper\'s desk',
+      solid: [18, 7],
+      onInspect: () => {
+        const lines = ['A logbook. The last entry: "Mrs. H says do not let anyone in. Or out. Whatever they sound like."'];
+        if (!this.hasItem('wire') && !this.flags.lineFixed) {
+          lines.push('In the drawer, under a torch with no batteries: a coil of grey phone wire.');
+          this.say(lines, () => {
+            this.giveItem('wire', 'phone wire');
+            if (this.flags.triedPhone) this.setObjective('Fix the phone line and call for help.', { tx: 30, ty: 2 });
+          });
+          return;
+        }
+        this.say(lines);
+      },
+    });
   }
 
   tryGate() {
@@ -230,8 +245,10 @@ export class Level3Scene extends LevelScene {
         this.say([
           'You lift the receiver. Nothing. Not even a hum.',
           'The line has been cut where it comes through the wall. You\'d need wire to splice it.',
+          'The gatekeeper must have kept spares somewhere. His desk?',
         ]);
-        this.setObjective('Find wire to fix the phone line.', { tx: 4, ty: 18 });
+        this.flags.triedPhone = true;
+        this.setObjective('Find wire to fix the phone line. Try the desk.', { tx: 26, ty: 2 });
         return;
       }
       this.flags.lineFixed = true;

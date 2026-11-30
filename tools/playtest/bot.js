@@ -26,7 +26,7 @@ const PLANS = {
     "Eli's phone", 'Music box', 'Nursery door', 'Crib', 'Rocking horse', 'Eli?'],
   2: ['Loose stones', 'Hole in the ceiling', 'Stairs up', 'Wine rack', 'Scratched notes', 'Tape recorder', 'Coal chute',
     'Boiler', 'Workbench', 'Coal chute', 'Coal heap (hide)', 'Tape recorder'],
-  3: ['Coal chute', 'Gatehouse door', 'Potting bench', "Gardener's note", 'Wire spool', 'Grave', 'Small grave', 'New stone',
+  3: ['Coal chute', 'Gatehouse door', 'Potting bench', "Gardener's note", 'Grave', 'Small grave', 'New stone',
     'Well', 'Thick bush (hide)', 'Stone angel', 'Gatehouse door', "Gatekeeper's desk", 'Gatehouse phone'],
   4: ['Phone booth', 'Exchange doors', 'Dangling phone', 'Display counter', 'Washing machine', 'Big dryer', 'Exchange doors',
     'Reception desk', 'Line breaker A', 'Cable crate', 'Line breaker B', "Operator's desk", 'Switchboard'],
