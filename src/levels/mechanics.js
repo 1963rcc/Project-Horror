@@ -1,10 +1,10 @@
-import { TILE, PLAYER } from '../config.js?v=20261130073949';
-import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261130073949';
-import { Listener } from '../entities/Listener.js?v=20261130073949';
-import { Follower } from '../entities/Follower.js?v=20261130073949';
-import { makeText } from '../ui/widgets.js?v=20261130073949';
-import { Sound } from '../audio/Sound.js?v=20261130073949';
-import { haptic } from '../core/haptics.js?v=20261130073949';
+import { TILE, PLAYER } from '../config.js?v=20261130075443';
+import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261130075443';
+import { Listener } from '../entities/Listener.js?v=20261130075443';
+import { Follower } from '../entities/Follower.js?v=20261130075443';
+import { makeText } from '../ui/widgets.js?v=20261130075443';
+import { Sound } from '../audio/Sound.js?v=20261130075443';
+import { haptic } from '../core/haptics.js?v=20261130075443';
 
 // Optional mechanics for levels (Episode 2 onwards). Each is switched on
 // by the level calling the matching add*/enable* method in buildLevel().
@@ -233,14 +233,15 @@ const mechanics = {
   // A ring at its feet when you can hear it walking: you can tell where
   // it is in the dark, with or without sound.
   footRipple(x, y, strength) {
-    const g = this.add.graphics().setDepth(505);
+    const g = this.add.graphics();
     this.world.add(g);
-    const o = { r: 2, a: 0.25 + 0.45 * strength };
+    g.setDepth(505);   // after adding, so the layer re-sorts: above the dark
+    const o = { r: 3, a: 0.5 + 0.45 * strength };
     this.tweens.add({
-      targets: o, r: 11, a: 0, duration: 650,
+      targets: o, r: 15, a: 0, duration: 750,
       onUpdate: () => {
         g.clear();
-        g.lineStyle(1, 0xb4b4b4, o.a);
+        g.lineStyle(1, 0xdcdcdc, o.a);
         const c = this.cameras.main;
         const sx = c.scrollX + Math.round(x - this.cam.x), sy = c.scrollY + Math.round(y - this.cam.y);
         g.strokeEllipse(sx, sy + 1, o.r * 2, o.r);
