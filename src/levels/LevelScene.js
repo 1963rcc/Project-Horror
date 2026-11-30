@@ -1,18 +1,19 @@
-import { CONTROLS, TILE } from '../config.js?v=20261130075443';
-import { getDisplay, useDesignUnits, DESIGN_WIDTH, WORLD_VIEW_WIDTH, relayoutIfPending } from '../core/display.js?v=20261130075443';
-import { TileMap } from '../world/TileMap.js?v=20261130075443';
-import { Player } from '../entities/Player.js?v=20261130075443';
-import { TouchControls } from '../input/TouchControls.js?v=20261130075443';
-import { FloatCamera } from '../world/FloatCamera.js?v=20261130075443';
-import { createTextures } from '../gfx/textures.js?v=20261130075443';
-import { buildPropTextures } from '../gfx/props.js?v=20261130075443';
-import { TextBox, smartQuotes } from '../ui/TextBox.js?v=20261130075443';
-import { Minimap } from '../ui/Minimap.js?v=20261130075443';
-import { makeButton, makeText, icons } from '../ui/widgets.js?v=20261130075443';
-import { Sound } from '../audio/Sound.js?v=20261130075443';
-import { haptic } from '../core/haptics.js?v=20261130075443';
-import { installMechanics } from './mechanics.js?v=20261130075443';
-import { markLevelComplete, load } from '../core/storage.js?v=20261130075443';
+import { CONTROLS, TILE } from '../config.js?v=20261130081133';
+import { getDisplay, useDesignUnits, DESIGN_WIDTH, WORLD_VIEW_WIDTH, relayoutIfPending } from '../core/display.js?v=20261130081133';
+import { TileMap } from '../world/TileMap.js?v=20261130081133';
+import { Player } from '../entities/Player.js?v=20261130081133';
+import { TouchControls } from '../input/TouchControls.js?v=20261130081133';
+import { FloatCamera } from '../world/FloatCamera.js?v=20261130081133';
+import { createTextures } from '../gfx/textures.js?v=20261130081133';
+import { buildPropTextures } from '../gfx/props.js?v=20261130081133';
+import { TextBox, smartQuotes } from '../ui/TextBox.js?v=20261130081133';
+import { Minimap } from '../ui/Minimap.js?v=20261130081133';
+import { Captions } from '../ui/Captions.js?v=20261130081133';
+import { makeButton, makeText, icons } from '../ui/widgets.js?v=20261130081133';
+import { Sound } from '../audio/Sound.js?v=20261130081133';
+import { haptic } from '../core/haptics.js?v=20261130081133';
+import { installMechanics } from './mechanics.js?v=20261130081133';
+import { markLevelComplete, load } from '../core/storage.js?v=20261130081133';
 
 // Draw order inside the world.
 export const DEPTH = { walls: 0, props: 100, player: 200, figures: 210, light: 500, flicker: 510, panel: 1000 };
@@ -233,6 +234,11 @@ export class LevelScene extends Phaser.Scene {
 
   flicker(strength = 0.7, times = 2) {
     Sound.play('flicker');
+    // Reduced flashes: a gentle dip instead of a strobe.
+    if (!load('effects', true)) {
+      strength = Math.min(strength, 0.35);
+      times = 1;
+    }
     const seq = [];
     for (let i = 0; i < times; i++) {
       seq.push({ alpha: strength, duration: 40 + Math.random() * 40 });
@@ -252,6 +258,7 @@ export class LevelScene extends Phaser.Scene {
   }
 
   shake(ms = 350, strength = 0.012) {
+    if (!load('effects', true)) return;
     this.cameras.main.shake(ms, strength);
   }
 
@@ -286,6 +293,7 @@ export class LevelScene extends Phaser.Scene {
     // The text box sits at the bottom of the play area, just above the
     // controls, so it never covers the goal, items or minimap.
     this.textBox = new TextBox(this, this.uiLayer, d.designH * 0.75 - 118 - 12);
+    this.captions = new Captions(this, this.uiLayer);
 
     // Name of the nearest thing you can inspect, shown above it.
     this.nameLabel = add(makeText(this, 0, 0, '', 17, {
@@ -615,6 +623,7 @@ export class LevelScene extends Phaser.Scene {
   // text is showing near it.
   updateHud() {
     const show = !this.blackout && !this.ending;
+    if (this.captions) this.captions.update(!!this.ending || this.paused);
     this.minimap.setVisible(show);
     [this.objective, this.inventory, this.batteryText, this.fuelText, this.noiseMeter, this.noiseLabel]
       .forEach((o) => o && o.setVisible(show));

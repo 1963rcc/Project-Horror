@@ -1,5 +1,5 @@
-import { PLAYER } from '../config.js?v=20261130075443';
-import { easeToward } from '../util/smooth.js?v=20261130075443';
+import { PLAYER } from '../config.js?v=20261130081133';
+import { easeToward } from '../util/smooth.js?v=20261130081133';
 
 // The player. Position and velocity are kept as fractional (sub-pixel)
 // numbers; they're only rounded when drawn (see draw()).

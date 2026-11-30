@@ -1,4 +1,4 @@
-import { load, save } from '../core/storage.js?v=20261130075443';
+import { load, save } from '../core/storage.js?v=20261130081133';
 
 // All game audio is synthesised here with the Web Audio API - no files.
 // Everything routes through one master gain, so mute is a single switch.
@@ -128,6 +128,10 @@ class SoundEngine {
   // ---------- one-shot sounds ----------
 
   play(name, opts = {}) {
+    // Captions hear every sound, even muted or before audio starts.
+    if (this.onPlay) {
+      try { this.onPlay(name, opts); } catch { /* captions never break sound */ }
+    }
     if (!this.ctx) return;
     const t = this.ctx.currentTime + (opts.delay || 0);
     const fn = SFX[name];

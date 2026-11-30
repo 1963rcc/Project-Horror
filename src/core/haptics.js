@@ -3,11 +3,14 @@
 // button in the game follows.
 //
 // style: 'light' (normal tap), 'soft' (locked / disabled), 'heavy' (scares)
+import { load } from './storage.js?v=20261130081133';
+
 const DURATION = { light: 12, soft: 6, heavy: 30 };
 
 let iosSwitch = null;
 
 export function haptic(style = 'light') {
+  if (!load('vibration', true)) return;
   try {
     if (typeof navigator.vibrate === 'function') {
       navigator.vibrate(DURATION[style] || 12);

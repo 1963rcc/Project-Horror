@@ -1,7 +1,7 @@
-import { getDisplay, useDesignUnits, DESIGN_WIDTH } from '../core/display.js?v=20261130075443';
-import { makeButton, makeText, makePanel, icons, FONT } from '../ui/widgets.js?v=20261130075443';
-import { Sound } from '../audio/Sound.js?v=20261130075443';
-import { load, save } from '../core/storage.js?v=20261130075443';
+import { getDisplay, useDesignUnits, DESIGN_WIDTH } from '../core/display.js?v=20261130081133';
+import { makeButton, makeText, makePanel, icons, FONT } from '../ui/widgets.js?v=20261130081133';
+import { Sound } from '../audio/Sound.js?v=20261130081133';
+import { load, save } from '../core/storage.js?v=20261130081133';
 
 export class HomeScene extends Phaser.Scene {
   constructor() {
@@ -73,22 +73,22 @@ export class HomeScene extends Phaser.Scene {
   openSettings() {
     makePanel(this, {
       title: 'Settings',
-      height: 300,
+      height: 560,
       build: (layer, cx, cy) => {
-        const row = (y, key, title, sub) => {
+        const row = (y, key, title, sub, def = false) => {
           layer.add(makeText(this, cx - 130, y - 14, title, 24).setOrigin(0, 0.5));
           layer.add(makeText(this, cx - 130, y + 12, sub, 15, { color: '#666666' }).setOrigin(0, 0));
           let toggle;
           const makeToggle = () => {
             if (toggle) toggle.destroy();
-            const on = load(key, false);
+            const on = load(key, def);
             toggle = makeButton(this, cx + 92, y - 10, {
               width: 76,
               height: 40,
               label: on ? 'On' : 'Off',
               fontSize: 20,
               onClick: () => {
-                save(key, !load(key, false));
+                save(key, !load(key, def));
                 makeToggle();
               },
             });
@@ -97,8 +97,11 @@ export class HomeScene extends Phaser.Scene {
           };
           makeToggle();
         };
-        row(cy - 42, 'testMode', 'Test mode', 'Unlock every episode.\nPlay them with the full story.');
-        row(cy + 52, 'devMode', 'Dev mode', 'Skip the story and the\nmonster. Roam freely.');
+        row(cy - 172, 'captions', 'Sound captions', 'Important sounds as words.', true);
+        row(cy - 86, 'vibration', 'Vibration', 'Haptic taps and jolts.', true);
+        row(cy, 'effects', 'Shake & flashes', 'Off: gentler effects.', true);
+        row(cy + 86, 'testMode', 'Test mode', 'Every episode, full story.');
+        row(cy + 172, 'devMode', 'Dev mode', 'No story or monster.');
       },
     });
   }
