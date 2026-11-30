@@ -1,10 +1,10 @@
-import { TILE, PLAYER } from '../config.js?v=20261130104118';
-import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261130104118';
-import { Listener } from '../entities/Listener.js?v=20261130104118';
-import { Follower } from '../entities/Follower.js?v=20261130104118';
-import { makeText } from '../ui/widgets.js?v=20261130104118';
-import { Sound } from '../audio/Sound.js?v=20261130104118';
-import { haptic } from '../core/haptics.js?v=20261130104118';
+import { TILE, PLAYER } from '../config.js?v=20261130113123';
+import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261130113123';
+import { Listener } from '../entities/Listener.js?v=20261130113123';
+import { Follower } from '../entities/Follower.js?v=20261130113123';
+import { makeText } from '../ui/widgets.js?v=20261130113123';
+import { Sound } from '../audio/Sound.js?v=20261130113123';
+import { haptic } from '../core/haptics.js?v=20261130113123';
 
 // Optional mechanics for levels (Episode 2 onwards). Each is switched on
 // by the level calling the matching add*/enable* method in buildLevel().
@@ -361,6 +361,7 @@ const mechanics = {
     }
 
     this.followers.forEach((f) => f.update(dt, p));
+    this.updateThreat(dt);
 
     // Sleepwalkers scream if you rush past them.
     this.sleepers.forEach((s) => {
@@ -386,6 +387,47 @@ const mechanics = {
       this.batteryText.setText(`battery ${pct}%`);
       this.batteryText.setColor(pct < 20 ? '#c06060' : '#9a9a9a');
     }
+  },
+
+  // A chevron at the edge of your light pointing toward it, when it's
+  // close but you can't see it. Brighter when nearer, and when hunting.
+  updateThreat(dt) {
+    if (!this.threatGfx) {
+      this.threatGfx = this.add.graphics();
+      this.uiLayer.add(this.threatGfx);
+      this.threatT = 0;
+    }
+    const g = this.threatGfx;
+    g.clear();
+    if (this.blackout || this.ending || this.paused) return;
+    this.threatT += dt;
+    const p = this.player;
+    const d = getDisplay();
+    const c = this.cameras.main;
+    const k = this.view.scale / d.ui;
+    const px = (p.sprite.x - c.scrollX) * k;
+    const py = (p.sprite.y - c.scrollY) * k;
+    this.listeners.forEach((l) => {
+      if (!l.active) return;
+      const dist = Math.hypot(l.x - p.x, l.y - p.y);
+      if (dist < 52 || dist > 150) return;
+      const ang = Math.atan2(l.y - p.y, l.x - p.x);
+      const R = 52 * k;   // just inside the edge of the light
+      const cx = px + Math.cos(ang) * R;
+      const cy = py + Math.sin(ang) * R;
+      const near = 1 - (dist - 52) / 98;
+      const pulse = 0.75 + 0.25 * Math.sin(this.threatT * (l.state === 'hunt' ? 9 : 4));
+      const a = Math.min(1, (0.25 + 0.6 * near) * (l.state === 'hunt' ? 1.3 : 1) * pulse);
+      const s = 9 + 4 * near;
+      const fx = Math.cos(ang), fy = Math.sin(ang);   // forward
+      const sx = -fy, sy = fx;                          // side
+      g.lineStyle(2, l.state === 'hunt' ? 0xd07070 : 0xdcdcdc, a);
+      g.beginPath();
+      g.moveTo(cx - fx * s * 0.5 + sx * s * 0.8, cy - fy * s * 0.5 + sy * s * 0.8);
+      g.lineTo(cx + fx * s * 0.5, cy + fy * s * 0.5);
+      g.lineTo(cx - fx * s * 0.5 - sx * s * 0.8, cy - fy * s * 0.5 - sy * s * 0.8);
+      g.strokePath();
+    });
   },
 
   // How big the light is (1 = full). The battery shrinks it.
