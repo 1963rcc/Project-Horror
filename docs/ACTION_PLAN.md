@@ -33,6 +33,12 @@ without quitting, then the blind playtester runs again.
 - [x] Room-name banner hidden during blackouts.
 
 ## 6. Verify
-- [ ] Bots on Episodes 1–10, one at a time.
-- [ ] Blind playtester again on Episodes 1–3 (with Episode 2 stone fix).
-- [ ] Report results.
+- [x] Bots on Episodes 1–10, one at a time (all complete; Ep9 4 catches, the rest 0–2).
+- [x] Blind playtester again on Episodes 1–3: all three finished, 4 catches total (was 16 and a block). Report: docs/critique/blind-playtest-2-ep1-3.md
+- [x] Report results.
+
+## Next (from the second blind playtest)
+- [ ] Something tense in Episode 1 (11 minutes with no threat).
+- [ ] Clearer creature warnings: brighter ripples, edge-of-screen indicator when it's close.
+- [ ] Episode 3: less backtracking.
+- [ ] Voice / microphone prototype in Episode 1 (the award hook).
