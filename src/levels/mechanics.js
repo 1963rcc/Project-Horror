@@ -234,7 +234,7 @@ const mechanics = {
         this.player.x = this.checkpoint.x;
         this.player.y = this.checkpoint.y;
         this.player.vx = this.player.vy = 0;
-        this.followers.forEach((f) => f.teleport(...this.followerSpot()));
+        this.followers.forEach((f) => { f.stopped = false; f.teleport(...this.followerSpot()); });
         // It goes far away and can't hear for a moment: a fair restart.
         this.listeners.forEach((l) => l.placeFar(this.player.x, this.player.y));
         if (this.battery) this.battery.level = Math.max(this.battery.level, 0.45);

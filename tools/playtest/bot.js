@@ -220,6 +220,7 @@ async function shot(page, label) {
       // Fall back to placing the bot next to it, and note that we had to.
       await ev(`const p = window.__botTarget; for (const [dx, dy] of [[0,14],[0,-14],[14,0],[-14,0]]) {
         if (!s.player.hitsWall(p.x + dx, p.y + dy)) { s.player.x = p.x + dx; s.player.y = p.y + dy; s.player.vx = s.player.vy = 0; break; } }
+        s.followers.forEach((f) => { f.stopped = false; f.teleport(s.player.x, s.player.y + 10); });
         s.cam.snapTo(s.player); s.drawPlayer();`);
       record('teleported', { name });
       await page.waitForTimeout(400);
