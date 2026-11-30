@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130081425';
-import { LEVEL6_MAP } from './map.js?v=20261130081425';
-import { Sound } from '../../audio/Sound.js?v=20261130081425';
-import { TILE } from '../../config.js?v=20261130081425';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130085235';
+import { LEVEL6_MAP } from './map.js?v=20261130085235';
+import { Sound } from '../../audio/Sound.js?v=20261130085235';
+import { TILE } from '../../config.js?v=20261130085235';
 
 // Episode 6: "The School"
 //
@@ -99,8 +99,8 @@ export class Level6Scene extends LevelScene {
 
     // Main corridor.
     this.prop(13, 18, 0, -3, 'lockers', { name: 'Lockers', solid: [16, 5], text: 'A locker hangs open. Inside, a phone, buzzing face-down. You leave it.' });
-    this.prop(27, 18, 0, -3, 'lockers', { name: 'Lockers (hide)', hideSpot: true, solid: [16, 5], hideText: 'You squeeze into a locker and pull the door almost shut. (Tap to come out.)' });
-    this.prop(5, 18, 0, -3, 'lockers', { name: 'Lockers (hide)', hideSpot: true, solid: [16, 5], hideText: 'You squeeze into a locker. Through the slats: darkness. (Tap to come out.)' });
+    this.prop(27, 18, 0, -3, 'lockers', { name: 'Lockers (hide)', hideSpot: true, solid: [16, 5], hideText: 'You squeeze into a locker and pull the door almost shut. (Tap anywhere, or push the stick, to come out.)' });
+    this.prop(5, 18, 0, -3, 'lockers', { name: 'Lockers (hide)', hideSpot: true, solid: [16, 5], hideText: 'You squeeze into a locker. Through the slats: darkness. (Tap anywhere, or push the stick, to come out.)' });
 
     // Classroom 4B: chalk.
     this.prop(6, 7, 0, -2, 'chalkboard', {
@@ -112,7 +112,7 @@ export class Level6Scene extends LevelScene {
           this.addStones(4, 'chalk');
           this.say([
             'Written on the board, a hundred times, in a child\'s writing: I WILL BE QUIET. I WILL BE QUIET.',
-            'You take four sticks of chalk from the tray. (Tap the floor away from you to throw one. The clatter draws it there.)',
+            'You take four sticks of chalk from the tray. (Press and hold the floor away from you to throw one. The clatter draws it there.)',
           ]);
         } else {
           this.say('I WILL BE QUIET. I WILL BE QUIET. I WILL BE QUIET.');
@@ -124,7 +124,7 @@ export class Level6Scene extends LevelScene {
     // Classroom 4C.
     this.prop(32, 7, 0, -2, 'chalkboard', { name: 'Chalkboard', solid: [18, 5], text: ['Today\'s date, and under it: "SPELLING TEST: QUIET. SILENT. HUSH. LISTEN."', 'Every word has been crossed out except the last.'] });
     [[30, 11], [34, 11], [30, 14], [34, 14]].forEach(([x, y]) => this.prop(x, y, 0, 0, 'schoolDesk', { solid: [8, 4] }));
-    this.prop(35, 15, 0, 0, 'crate', { name: 'Supply cupboard (hide)', hideSpot: true, solid: [12, 6], hideText: 'You fold yourself into the supply cupboard. It smells of glue. (Tap to come out.)' });
+    this.prop(35, 15, 0, 0, 'crate', { name: 'Supply cupboard (hide)', hideSpot: true, solid: [12, 6], hideText: 'You fold yourself into the supply cupboard. It smells of glue. (Tap anywhere, or push the stick, to come out.)' });
 
     // Library.
     this.prop(14, 8, 0, -2, 'bookshelf', { name: 'Bookshelf', solid: [18, 6], text: 'Every book about the Hale house has been checked out. All by the same borrower: M. HALE.' });
@@ -152,7 +152,7 @@ export class Level6Scene extends LevelScene {
     });
 
     // Gym.
-    this.prop(6, 28, 0, 0, 'crate', { name: 'Gym mats (hide)', hideSpot: true, solid: [12, 6], hideText: 'You slide under the stacked gym mats. (Tap to come out.)' });
+    this.prop(6, 28, 0, 0, 'crate', { name: 'Gym mats (hide)', hideSpot: true, solid: [12, 6], hideText: 'You slide under the stacked gym mats. (Tap anywhere, or push the stick, to come out.)' });
     this.addProp({
       ...this.px(12, 22, 0, -4), name: 'Scoreboard',
       text: 'The old scoreboard flickers. HOME 0. GUESTS 0. TIME: 00:00. It ticks anyway.',
@@ -188,8 +188,8 @@ export class Level6Scene extends LevelScene {
         'Far down the corridor, footsteps stop outside the music room. Through the door, the piano gives one soft note.',
         'It\'s standing there with its head against the door, listening. You\'ll have to draw it away.',
         this.stones > 0
-          ? '(Throw a stick of chalk: tap the floor far away from you. It will go to the sound.)'
-          : '(You need something to throw. There\'s chalk on the board in Classroom 4B, top left. Then tap the floor far away from you.)',
+          ? '(Throw a stick of chalk: press and hold the floor far away from you. It will go to the sound.)'
+          : '(You need something to throw. There\'s chalk on the board in Classroom 4B, top left. Then press and hold the floor far away from you.)',
       ]);
     });
   }

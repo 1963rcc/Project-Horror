@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130081425';
-import { LEVEL4_MAP } from './map.js?v=20261130081425';
-import { Sound } from '../../audio/Sound.js?v=20261130081425';
-import { TILE } from '../../config.js?v=20261130081425';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130085235';
+import { LEVEL4_MAP } from './map.js?v=20261130085235';
+import { Sound } from '../../audio/Sound.js?v=20261130085235';
+import { TILE } from '../../config.js?v=20261130085235';
 
 // Episode 4: "The Switchboard"
 //
@@ -130,13 +130,13 @@ export class Level4Scene extends LevelScene {
 
     // Lobby.
     this.prop(14, 18, 0, 0, 'desk', { name: 'Reception desk', solid: [18, 7], text: ['A visitor book. The last name signed, a week ago, in shaky capitals: M. HALE.', 'In the "Purpose of visit" column: TO LISTEN.'] });
-    this.prop(21, 25, 0, -2, 'bush', { name: 'Potted fern (hide)', hideSpot: true, hideText: 'You fold yourself behind the huge potted fern. (Tap to come out.)' });
+    this.prop(21, 25, 0, -2, 'bush', { name: 'Potted fern (hide)', hideSpot: true, hideText: 'You fold yourself behind the huge potted fern. (Tap anywhere, or push the stick, to come out.)' });
 
     // Line rooms.
     this.breakerA = this.prop(4, 9, 2, -2, 'breakerUp', { name: 'Line breaker A', onInspect: () => this.pullBreaker('A', this.breakerA) });
     this.breakerB = this.prop(31, 9, 0, -2, 'breakerUp', { name: 'Line breaker B', onInspect: () => this.pullBreaker('B', this.breakerB) });
     this.prop(8, 15, 0, 0, 'crate', { name: 'Cable crate', solid: [12, 6], text: 'Cable reels. One has been chewed through. The marks are human-sized.' });
-    this.prop(27, 15, 0, 0, 'crate', { name: 'Crate (hide behind)', hideSpot: true, solid: [12, 6], hideText: 'You crouch behind the cable crates. (Tap to come out.)' });
+    this.prop(27, 15, 0, 0, 'crate', { name: 'Crate (hide behind)', hideSpot: true, solid: [12, 6], hideText: 'You crouch behind the cable crates. (Tap anywhere, or push the stick, to come out.)' });
 
     // Operator floor.
     this.board = this.prop(18, 2, 0, -1, 'switchboard', { name: 'Switchboard', solid: [18, 7], onInspect: () => this.useMaster() });

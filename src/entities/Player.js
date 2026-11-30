@@ -1,5 +1,5 @@
-import { PLAYER } from '../config.js?v=20261130081425';
-import { easeToward } from '../util/smooth.js?v=20261130081425';
+import { PLAYER } from '../config.js?v=20261130085235';
+import { easeToward } from '../util/smooth.js?v=20261130085235';
 
 // The player. Position and velocity are kept as fractional (sub-pixel)
 // numbers; they're only rounded when drawn (see draw()).
@@ -57,7 +57,7 @@ export class Player {
   // sideways into the opening instead of stopping dead (doorways!).
   slideAround(dx, dy, dt) {
     if (!dx && !dy) return false;
-    for (let off = 1; off <= 6; off++) {
+    for (let off = 1; off <= 10; off++) {
       for (const side of [1, -1]) {
         const ox = dy ? off * side : 0;   // moving vertically: try left/right
         const oy = dx ? off * side : 0;   // moving horizontally: try up/down

@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130081425';
-import { LEVEL3_MAP } from './map.js?v=20261130081425';
-import { Sound } from '../../audio/Sound.js?v=20261130081425';
-import { TILE } from '../../config.js?v=20261130081425';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130085235';
+import { LEVEL3_MAP } from './map.js?v=20261130085235';
+import { Sound } from '../../audio/Sound.js?v=20261130085235';
+import { TILE } from '../../config.js?v=20261130085235';
 
 // Episode 3: "The Grounds"
 //
@@ -45,8 +45,8 @@ export class Level3Scene extends LevelScene {
   buildLevel() {
     this.eli = this.addFollower();
     this.placeProps();
-    this.listener = this.addListener(26, 17, [
-      [26, 17], [8, 4], [7, 15], [14, 28], [28, 28], [10, 4],
+    this.listener = this.addListener(14, 28, [
+      [14, 28], [8, 4], [7, 15], [28, 28], [10, 4], [29, 18],
     ], { wanderSpeed: 18, huntSpeed: 39 });
     // Places along the way that save your progress (when it's not close).
     [[12, 14, 6, 3], [17, 8, 2, 3], [20, 14, 4, 6], [4, 2, 9, 7]].forEach(([x, y, w, h]) => {
@@ -83,7 +83,7 @@ export class Level3Scene extends LevelScene {
 
   placeProps() {
     // Coal yard.
-    this.prop(4, 26, 4, -2, 'coal', { name: 'Coal heap (hide)', hideSpot: true, hideText: 'You flatten yourself into the coal heap. (Tap to come out.)' });
+    this.prop(4, 26, 4, -2, 'coal', { name: 'Coal heap (hide)', hideSpot: true, hideText: 'You flatten yourself into the coal heap. (Tap anywhere, or push the stick, to come out.)' });
     this.addProp({
       ...this.px(6, 31, 0, 4), name: 'Coal chute',
       text: 'The chute you climbed out of. Something has left long black handprints around its edge.',
@@ -117,12 +117,12 @@ export class Level3Scene extends LevelScene {
         });
       },
     });
-    this.prop(10, 18, 0, 0, 'bush', { name: 'Overgrown fern (hide)', hideSpot: true, hideText: 'You crouch deep in the overgrown ferns. (Tap to come out.)' });
+    this.prop(10, 18, 0, 0, 'bush', { name: 'Overgrown fern (hide)', hideSpot: true, hideText: 'You crouch deep in the overgrown ferns. (Tap anywhere, or push the stick, to come out.)' });
 
     // Well courtyard.
     this.well = this.prop(26, 15, 0, 0, 'well', { name: 'Well', solid: [16, 8], onInspect: () => this.useWell() });
-    this.prop(23, 20, 0, 0, 'bush', { name: 'Thick bush (hide)', hideSpot: true, hideText: 'You push into the middle of the bush. Thorns. Don\'t make a sound. (Tap to come out.)' });
-    this.prop(30, 20, -4, 0, 'bush', { name: 'Thick bush (hide)', hideSpot: true, hideText: 'You push into the middle of the bush. (Tap to come out.)' });
+    this.prop(23, 20, 0, 0, 'bush', { name: 'Thick bush (hide)', hideSpot: true, hideText: 'You push into the middle of the bush. Thorns. Don\'t make a sound. (Tap anywhere, or push the stick, to come out.)' });
+    this.prop(30, 20, -4, 0, 'bush', { name: 'Thick bush (hide)', hideSpot: true, hideText: 'You push into the middle of the bush. (Tap anywhere, or push the stick, to come out.)' });
     this.angel = this.prop(29, 14, 0, -2, 'statue', {
       name: 'Stone angel',
       text: ['A stone angel, its hands over its ears.'],
@@ -183,7 +183,7 @@ export class Level3Scene extends LevelScene {
     this.takeItem('gateKey');
     Sound.play('door');
     this.setCheckpoint(27 * TILE, 5 * TILE);
-    this.say('The padlock opens with a dry click. You slip inside.', () => {
+    this.say('The padlock opens with a dry click. The door swings in.', () => {
       this.setObjective('Call for help on the gatehouse phone.', { tx: 30, ty: 2 });
     });
   }
@@ -197,6 +197,13 @@ export class Level3Scene extends LevelScene {
     this.lock(true);
     this.say('You wind the handle. The chain rattles up out of the dark, link by link. Loud. So loud.', () => {
       for (let i = 0; i < 6; i++) Sound.play('clatter', { delay: i * 0.25 });
+      // It comes from far away, so there's time to hide (never from beside you).
+      const l = this.listener;
+      if (Math.hypot(l.x - this.player.x, l.y - this.player.y) < 160) {
+        l.placeFar(this.player.x, this.player.y);
+        l.deaf = 0;
+        l.wait = 0;
+      }
       this.makeNoise(this.well.x, this.well.y, 2000);
       this.shake(300, 0.006);
       this.wait(1700, () => {

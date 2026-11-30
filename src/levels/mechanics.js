@@ -1,10 +1,10 @@
-import { TILE, PLAYER } from '../config.js?v=20261130081425';
-import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261130081425';
-import { Listener } from '../entities/Listener.js?v=20261130081425';
-import { Follower } from '../entities/Follower.js?v=20261130081425';
-import { makeText } from '../ui/widgets.js?v=20261130081425';
-import { Sound } from '../audio/Sound.js?v=20261130081425';
-import { haptic } from '../core/haptics.js?v=20261130081425';
+import { TILE, PLAYER } from '../config.js?v=20261130085235';
+import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261130085235';
+import { Listener } from '../entities/Listener.js?v=20261130085235';
+import { Follower } from '../entities/Follower.js?v=20261130085235';
+import { makeText } from '../ui/widgets.js?v=20261130085235';
+import { Sound } from '../audio/Sound.js?v=20261130085235';
+import { haptic } from '../core/haptics.js?v=20261130085235';
 
 // Optional mechanics for levels (Episode 2 onwards). Each is switched on
 // by the level calling the matching add*/enable* method in buildLevel().
@@ -184,18 +184,17 @@ const mechanics = {
 
   hide(prop) {
     this.hiddenIn = prop;
+    this.hiddenAt = this.time.now;
     this.hideWasThreatened = false;
     this.hideSafeShown = false;
-    this.controls.setEnabled(false);
     this.player.vx = this.player.vy = 0;
     this.player.sprite.setAlpha(0.25);
-    this.say(prop.hideText || 'You squeeze in and hold your breath. (Tap to come out.)');
+    this.say(prop.hideText || 'You squeeze in and hold your breath. (Tap anywhere, or push the stick, to come out.)');
   },
 
   unhide() {
     this.hiddenIn = null;
     this.player.sprite.setAlpha(1);
-    this.controls.setEnabled(!this.locked);
   },
 
   // ---------- caught ----------
@@ -348,7 +347,7 @@ const mechanics = {
       if (close) this.hideWasThreatened = true;
       else if (this.hideWasThreatened && !this.hideSafeShown && !this.textBox.busy) {
         this.hideSafeShown = true;
-        this.say('Its footsteps fade away down the passage. It\'s safe to come out. (Tap to come out.)');
+        this.say('Its footsteps fade away down the passage. It\'s safe to come out. (Tap anywhere, or push the stick, to come out.)');
       }
     }
 
@@ -417,6 +416,12 @@ const mechanics = {
         return true;
       }
     }
+    return false;
+  },
+
+  // Throw a stone toward (wx, wy). Only on a deliberate press-and-hold.
+  throwAt(wx, wy) {
+    const p = this.player;
     if (this.stones > 0) {
       const ang = Math.atan2(wy - p.y, wx - p.x);
       const dist = Math.min(110, Math.hypot(wx - p.x, wy - p.y));

@@ -1,19 +1,19 @@
-import { CONTROLS, TILE } from '../config.js?v=20261130081425';
-import { getDisplay, useDesignUnits, DESIGN_WIDTH, WORLD_VIEW_WIDTH, relayoutIfPending } from '../core/display.js?v=20261130081425';
-import { TileMap } from '../world/TileMap.js?v=20261130081425';
-import { Player } from '../entities/Player.js?v=20261130081425';
-import { TouchControls } from '../input/TouchControls.js?v=20261130081425';
-import { FloatCamera } from '../world/FloatCamera.js?v=20261130081425';
-import { createTextures } from '../gfx/textures.js?v=20261130081425';
-import { buildPropTextures } from '../gfx/props.js?v=20261130081425';
-import { TextBox, smartQuotes } from '../ui/TextBox.js?v=20261130081425';
-import { Minimap } from '../ui/Minimap.js?v=20261130081425';
-import { Captions } from '../ui/Captions.js?v=20261130081425';
-import { makeButton, makeText, icons } from '../ui/widgets.js?v=20261130081425';
-import { Sound } from '../audio/Sound.js?v=20261130081425';
-import { haptic } from '../core/haptics.js?v=20261130081425';
-import { installMechanics } from './mechanics.js?v=20261130081425';
-import { markLevelComplete, load } from '../core/storage.js?v=20261130081425';
+import { CONTROLS, TILE } from '../config.js?v=20261130085235';
+import { getDisplay, useDesignUnits, DESIGN_WIDTH, WORLD_VIEW_WIDTH, relayoutIfPending } from '../core/display.js?v=20261130085235';
+import { TileMap } from '../world/TileMap.js?v=20261130085235';
+import { Player } from '../entities/Player.js?v=20261130085235';
+import { TouchControls } from '../input/TouchControls.js?v=20261130085235';
+import { FloatCamera } from '../world/FloatCamera.js?v=20261130085235';
+import { createTextures } from '../gfx/textures.js?v=20261130085235';
+import { buildPropTextures } from '../gfx/props.js?v=20261130085235';
+import { TextBox, smartQuotes } from '../ui/TextBox.js?v=20261130085235';
+import { Minimap } from '../ui/Minimap.js?v=20261130085235';
+import { Captions } from '../ui/Captions.js?v=20261130085235';
+import { makeButton, makeText, icons } from '../ui/widgets.js?v=20261130085235';
+import { Sound } from '../audio/Sound.js?v=20261130085235';
+import { haptic } from '../core/haptics.js?v=20261130085235';
+import { installMechanics } from './mechanics.js?v=20261130085235';
+import { markLevelComplete, load } from '../core/storage.js?v=20261130085235';
 
 // Draw order inside the world.
 export const DEPTH = { walls: 0, props: 100, player: 200, figures: 210, light: 500, flicker: 510, panel: 1000 };
@@ -487,8 +487,72 @@ export class LevelScene extends Phaser.Scene {
     if (this.locked) return;
     const wp = this.cameras.main.getWorldPoint(pointer.x, pointer.y);
     const prop = this.propAtTap(wp.x, wp.y);
-    if (prop) this.inspect(prop);
-    else this.tapMechanics(wp.x, wp.y);
+    if (prop) { this.inspect(prop); return; }
+    if (this.tapMechanics(wp.x, wp.y)) return;   // a knock
+    // Something there, but out of reach?
+    const far = this.props.find((q) => !q.hidden && Math.hypot(q.x - wp.x, q.y - wp.y) < 20);
+    if (far) { this.floatText(far.x, far.y - 10, 'too far'); return; }
+    // Press and hold the floor to throw (a quick tap never throws).
+    if (this.stones > 0) {
+      this.holdThrow = { id: pointer.id, t: this.time.now, sx: pointer.x, sy: pointer.y, wx: wp.x, wy: wp.y };
+      this.aimRing(wp.x, wp.y);
+    }
+  }
+
+  // Called every frame: finishes a press-and-hold throw.
+  updateHoldThrow() {
+    const h = this.holdThrow;
+    if (!h) return;
+    const ptr = this.input.manager.pointers.find((q) => q.id === h.id);
+    const moved = ptr ? Math.hypot(ptr.x - h.sx, ptr.y - h.sy) : 0;
+    if (!ptr || !ptr.isDown || moved > 24 || this.locked || this.textBox.busy) {
+      // Let go too soon: teach the gesture, once.
+      if (ptr && !ptr.isDown && !this.flags.holdTaught && !this.textBox.busy) {
+        this.flags.holdTaught = true;
+        this.floatText(h.wx, h.wy - 6, 'hold to throw');
+      }
+      this.holdThrow = null;
+      this.clearAim();
+      return;
+    }
+    if (this.time.now - h.t >= 320) {
+      this.holdThrow = null;
+      this.clearAim();
+      this.throwAt(h.wx, h.wy);
+    }
+  }
+
+  aimRing(x, y) {
+    this.clearAim();
+    const g = this.add.graphics();
+    this.world.add(g);
+    g.setDepth(506);
+    const c = this.cameras.main;
+    const sx = c.scrollX + Math.round(x - this.cam.x), sy = c.scrollY + Math.round(y - this.cam.y);
+    const o = { r: 9 };
+    this.aim = { g, tween: this.tweens.add({
+      targets: o, r: 2, duration: 320,
+      onUpdate: () => { g.clear(); g.lineStyle(1, 0xdcdcdc, 0.8); g.strokeCircle(sx, sy, o.r); },
+    }) };
+  }
+
+  clearAim() {
+    if (!this.aim) return;
+    this.aim.tween.stop();
+    this.aim.g.destroy();
+    this.aim = null;
+  }
+
+  // A little word that floats up and fades (world position).
+  floatText(x, y, text) {
+    const d = getDisplay();
+    const c = this.cameras.main;
+    const k = this.view.scale / d.ui;
+    const t = makeText(this, (x - c.scrollX) * k, (y - c.scrollY) * k, text, 15, {
+      color: '#cfcfcf', stroke: '#000000', strokeThickness: 4,
+    }).setOrigin(0.5);
+    this.uiLayer.add(t);
+    this.tweens.add({ targets: t, y: t.y - 18, alpha: 0, delay: 500, duration: 700, onComplete: () => t.destroy() });
   }
 
   // Nearby props, nearest first.
@@ -540,8 +604,14 @@ export class LevelScene extends Phaser.Scene {
     if (this.paused) return;
 
     this.controls.update(dt);
+    this.updateHoldThrow();
+    // Hidden: pushing the stick climbs out (after a moment, so the push
+    // that got you there doesn't).
+    const t0 = this.controls.target;
+    if (this.hiddenIn && !this.locked && !this.textBox.busy && this.time.now - this.hiddenAt > 600
+      && Math.hypot(t0.x, t0.y) > 0.4) this.unhide();
     const before = { x: this.player.x, y: this.player.y };
-    const target = this.locked ? { x: 0, y: 0 } : this.controls.target;
+    const target = this.locked || this.hiddenIn ? { x: 0, y: 0 } : this.controls.target;
     this.player.update(target, dt);
     this.updateMechanics(dt);
     this.cam.update(this.player, dt);

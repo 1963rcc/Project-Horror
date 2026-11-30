@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130081425';
-import { LEVEL1_MAP } from '../level1/map.js?v=20261130081425';
-import { Sound } from '../../audio/Sound.js?v=20261130081425';
-import { TILE } from '../../config.js?v=20261130081425';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130085235';
+import { LEVEL1_MAP } from '../level1/map.js?v=20261130085235';
+import { Sound } from '../../audio/Sound.js?v=20261130085235';
+import { TILE } from '../../config.js?v=20261130085235';
 
 // Episode 10: "The Song"
 //
@@ -102,6 +102,7 @@ export class Level10Scene extends LevelScene {
         'You unfold the sheet music from the school and lay it on the floor in front of him. He traces the notes with one finger, and nods.',
         'Downstairs, in the foyer, it\'s waiting. It wants your voice. So let it come and use it.',
         'For the first time in your life: make noise. Run. Knock on the walls. Throw things. Lead it up here. Just don\'t let it catch you.',
+        '(Tap a wall to knock. Press and hold the floor to throw a stone.)',
       ], () => {
         this.setObjective('Lead it to the nursery. Make noise. Don\'t get caught.', { tx: 17, ty: 36 });
         this.listener.active = true;

@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130081425';
-import { LEVEL2_MAP } from './map.js?v=20261130081425';
-import { Sound } from '../../audio/Sound.js?v=20261130081425';
-import { TILE } from '../../config.js?v=20261130081425';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130085235';
+import { LEVEL2_MAP } from './map.js?v=20261130085235';
+import { Sound } from '../../audio/Sound.js?v=20261130085235';
+import { TILE } from '../../config.js?v=20261130085235';
 
 // Episode 2: "The Cellar"
 //
@@ -93,7 +93,7 @@ export class Level2Scene extends LevelScene {
           this.addStones(3);
           this.say([
             'Chunks of brick from the collapse. You pocket three.',
-            '(Tap the floor away from you to throw one. The clatter will draw it there instead of to you.)',
+            '(Press and hold the floor away from you to throw one. The clatter will draw it there instead of to you.)',
           ]);
         } else {
           this.say('Nothing useful left. Just dust.');
@@ -122,11 +122,11 @@ export class Level2Scene extends LevelScene {
     // Wine cellar.
     this.prop(5, 11, 0, -1, 'wineRack', { name: 'Wine rack', solid: [16, 8], text: 'Dusty bottles. Every one has been wrapped in a sock.' });
     this.prop(9, 11, 0, -1, 'wineRack', { name: 'Wine rack', solid: [16, 8], text: 'One bottle is missing. Its sock is lying on the floor.' });
-    this.prop(4, 17, 0, -2, 'barrel', { name: 'Barrel (hide)', hideSpot: true, solid: [10, 6], hideText: 'You curl up inside the empty barrel and hold your breath. (Tap to come out.)' });
-    this.prop(11, 17, 0, -2, 'barrel', { name: 'Barrel (hide)', hideSpot: true, solid: [10, 6], hideText: 'You curl up inside the empty barrel and hold your breath. (Tap to come out.)' });
+    this.prop(4, 17, 0, -2, 'barrel', { name: 'Barrel (hide)', hideSpot: true, solid: [10, 6], hideText: 'You curl up inside the empty barrel and hold your breath. (Tap anywhere, or push the stick, to come out.)' });
+    this.prop(11, 17, 0, -2, 'barrel', { name: 'Barrel (hide)', hideSpot: true, solid: [10, 6], hideText: 'You curl up inside the empty barrel and hold your breath. (Tap anywhere, or push the stick, to come out.)' });
 
     // Coal room.
-    this.prop(24, 16, 0, -3, 'coal', { name: 'Coal heap (hide)', hideSpot: true, hideText: 'You burrow into the coal, slow, slow, until only your eyes are out. (Tap to come out.)' });
+    this.prop(24, 16, 0, -3, 'coal', { name: 'Coal heap (hide)', hideSpot: true, hideText: 'You burrow into the coal, slow, slow, until only your eyes are out. (Tap anywhere, or push the stick, to come out.)' });
     this.chute = this.prop(29, 9, 0, -3, 'chute', { name: 'Coal chute', onInspect: () => this.useChute() });
     this.prop(25, 9, 0, -1, 'crate', { name: 'Crate', solid: [12, 6], text: 'A crate of coal sacks. All empty. All folded flat, very neatly.' });
 
@@ -213,8 +213,8 @@ export class Level2Scene extends LevelScene {
           'Down the passage, something shifts its weight. It has gone to stand in the workshop doorway.',
           'It isn\'t wandering any more. It\'s waiting there, listening. You\'ll have to draw it away.',
           this.stones > 0
-            ? '(Throw a stone: tap the floor far away from you. It will go to the sound.)'
-            : '(You need something to throw. The loose stones where you fell, by the hole in the ceiling. Then tap the floor far away from you to throw one.)',
+            ? '(Throw a stone: press and hold the floor far away from you. It will go to the sound.)'
+            : '(You need something to throw. The loose stones where you fell, by the hole in the ceiling. Then press and hold the floor far away from you to throw one.)',
         ]));
       }
       return;
