@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130085257';
-import { LEVEL9_MAP, HEART, ARROWS } from './map.js?v=20261130085257';
-import { Sound } from '../../audio/Sound.js?v=20261130085257';
-import { TILE } from '../../config.js?v=20261130085257';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130104118';
+import { LEVEL9_MAP, HEART, ARROWS } from './map.js?v=20261130104118';
+import { Sound } from '../../audio/Sound.js?v=20261130104118';
+import { TILE } from '../../config.js?v=20261130104118';
 
 // Episode 9: "Inside the Walls"
 //
@@ -15,6 +15,8 @@ export class Level9Scene extends LevelScene {
   constructor() {
     super('Level9');
     this.levelNumber = 9;
+    // The warm plaster swallows sound: your steps carry less in here.
+    this.noiseScale = 0.75;
     this.floorStyle = 'boards';
   }
 
@@ -40,7 +42,7 @@ export class Level9Scene extends LevelScene {
     this.placeProps();
     this.listener = this.addListener(16, 10, [
       [16, 10], [6, 4], [28, 7], [28, 22], [9, 25], [22, 28], [5, 16], [25, 13],
-    ], { wanderSpeed: 21, huntSpeed: 43 });
+    ], { wanderSpeed: 19, huntSpeed: 38 });   // 80% of your speed: you can always get away
 
     if (this.devMode) {
       this.setObjective('Dev mode: roam freely.');
