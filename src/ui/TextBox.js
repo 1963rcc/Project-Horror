@@ -1,6 +1,6 @@
-import { DESIGN_WIDTH } from '../core/display.js?v=20261130113317';
-import { makeText } from './widgets.js?v=20261130113317';
-import { Sound } from '../audio/Sound.js?v=20261130113317';
+import { DESIGN_WIDTH } from '../core/display.js?v=20261130125439';
+import { makeText } from './widgets.js?v=20261130125439';
+import { Sound } from '../audio/Sound.js?v=20261130125439';
 
 // Typewriter text box at the top of the screen (never over the controls).
 // show(lines, onDone): types each line; a tap finishes the line or moves on.
@@ -73,6 +73,18 @@ export class TextBox {
       this.full = smartQuotes(line.text);
     } else {
       this.full = smartQuotes(line);
+    }
+    // Too long for the box (3 lines)? Show what fits, ending on a
+    // sentence where possible, and the rest on the next page.
+    const wrapped = this.text.getWrappedText(this.full);
+    if (wrapped.length > 3) {
+      const fits = wrapped.slice(0, 3).join(' ');
+      let cut = -1;
+      for (const m of fits.matchAll(/[.?!:\u201D)](?=\s)/g)) cut = m.index + 1;
+      if (cut < fits.length * 0.4) cut = fits.lastIndexOf(' ');
+      const rest = this.full.slice(cut).trim();
+      this.full = this.full.slice(0, cut).trim();
+      if (rest) this.batches[0].lines.unshift(rest);
     }
     this.shown = 0;
     this.typing = true;

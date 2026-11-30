@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130113317';
-import { LEVEL8_MAP } from './map.js?v=20261130113317';
-import { Sound } from '../../audio/Sound.js?v=20261130113317';
-import { TILE } from '../../config.js?v=20261130113317';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130125439';
+import { LEVEL8_MAP } from './map.js?v=20261130125439';
+import { Sound } from '../../audio/Sound.js?v=20261130125439';
+import { TILE } from '../../config.js?v=20261130125439';
 
 // Episode 8: "Home"
 //
@@ -98,7 +98,7 @@ export class Level8Scene extends LevelScene {
     // Dining room.
     this.prop(8, 18, 0, 3, 'table', { name: 'Dining table', solid: [24, 5], text: 'Nobody has eaten in here for days. Every chair has been turned to face the wall.' });
     // Laundry.
-    this.prop(25, 18, 0, 2, 'washer', { name: 'Washing machine (hide)', hideSpot: true, solid: [12, 8], hideText: 'You climb into the drum and pull the door to. It smells of your clothes. (Tap anywhere, or push the stick, to come out.)' });
+    this.prop(25, 18, 0, 2, 'washer', { name: 'Washing machine (hide)', hideSpot: true, solid: [12, 8], hideText: 'You climb into the drum and pull the door to. It smells of your clothes. (Push the stick to come out.)' });
     this.prop(28, 23, 0, -2, 'phone', {
       name: 'Phone',
       onInspect: (p) => this.say(p.used === 1
@@ -143,7 +143,7 @@ export class Level8Scene extends LevelScene {
 
     // Mom's room.
     this.prop(26, 2, 0, 4, 'bedSingle', { name: 'Mom\'s bed', solid: [12, 8], text: 'Mom\'s bed. The pillow is soaked. She\'s been crying with her hands over her ears.' });
-    this.prop(31, 5, 0, 0, 'wardrobe', { name: 'Wardrobe (hide)', hideSpot: true, solid: [12, 6], hideText: 'You step into Mom\'s wardrobe among her dresses. They smell like her. (Tap anywhere, or push the stick, to come out.)' });
+    this.prop(31, 5, 0, 0, 'wardrobe', { name: 'Wardrobe (hide)', hideSpot: true, solid: [12, 6], hideText: 'You step into Mom\'s wardrobe among her dresses. They smell like her. (Push the stick to come out.)' });
   }
 
   revealFake() {

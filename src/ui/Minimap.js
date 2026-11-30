@@ -1,13 +1,13 @@
-import { TILE } from '../config.js?v=20261130113317';
-import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261130113317';
-import { makeText, makeButton, icons } from './widgets.js?v=20261130113317';
+import { TILE } from '../config.js?v=20261130125439';
+import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261130125439';
+import { makeText, makeButton, icons } from './widgets.js?v=20261130125439';
 
 const REVEAL_RADIUS = 5;   // tiles around the player that get mapped
 const CELL = 2.6;          // design units per tile on the small map
 
 // Small map in the top-right corner. Fills in as you explore (only what
 // you've seen), shows you as a blinking dot and the current goal as a
-// pulsing ring once you've seen that spot. Tap it for a big map with
+// pulsing ring (faint until you've been there). Tap it for a big map with
 // room names.
 export class Minimap {
   constructor(scene, layer, map, rooms) {
@@ -26,7 +26,7 @@ export class Minimap {
 
     this.container = scene.add.container(this.x, this.y);
     const bg = scene.add.rectangle(-5, -5, w + 10, h + 10, 0x000000, 0.55).setOrigin(0);
-    bg.setStrokeStyle(1, 0x3a3a3a);
+    bg.setStrokeStyle(2, 0x4a4a4a);
     this.gfx = scene.add.graphics();
     this.dots = scene.add.graphics();
     this.container.add([bg, this.gfx, this.dots]);
@@ -109,10 +109,15 @@ export class Minimap {
     this.t += dt;
     const g = this.dots;
     g.clear();
-    if (this.goal && this.isSeen(this.goal.tx, this.goal.ty)) {
-      const r = 3 + 1.5 * Math.sin(this.t * 4);
-      g.lineStyle(1.2, 0xd8c98a, 1);
-      g.strokeCircle((this.goal.tx + 0.5) * CELL, (this.goal.ty + 0.5) * CELL, r);
+    // The goal: a pulsing ring (fainter if you haven't been there yet).
+    if (this.goal) {
+      const seen = this.isSeen(this.goal.tx, this.goal.ty);
+      const r = 5 + 2 * Math.sin(this.t * 4);
+      const gx = (this.goal.tx + 0.5) * CELL, gy = (this.goal.ty + 0.5) * CELL;
+      g.lineStyle(2, 0xd8c98a, seen ? 1 : 0.6);
+      g.strokeCircle(gx, gy, r);
+      g.fillStyle(0xd8c98a, seen ? 1 : 0.6);
+      g.fillCircle(gx, gy, 1.5);
     }
     if (Math.floor(this.t * 3) % 3 !== 0) {
       g.fillStyle(0xffffff, 1);
@@ -146,7 +151,7 @@ export class Minimap {
     const p = s.player;
     g.fillStyle(0xffffff, 1);
     g.fillCircle((p.x / TILE) * cell, (p.y / TILE) * cell, 4);
-    if (this.goal && this.isSeen(this.goal.tx, this.goal.ty)) {
+    if (this.goal) {
       g.lineStyle(2, 0xd8c98a, 1);
       g.strokeCircle((this.goal.tx + 0.5) * cell, (this.goal.ty + 0.5) * cell, 8);
     }

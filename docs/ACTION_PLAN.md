@@ -42,3 +42,13 @@ without quitting, then the blind playtester runs again.
 - [x] Clearer creature warnings: threat chevron at the edge of your light, pointing to it (red when hunting).
 - [x] Episode 3: less backtracking (spare phone wire in the gatekeeper's desk).
 - [ ] Voice / microphone prototype in Episode 1 (the award hook). Waiting on a go-ahead: it asks players for microphone access.
+
+## From the third blind playtest (docs/critique/blind-playtest-3-ep1-3.md)
+- [x] See it before it touches you: a faint shape beyond the light, a bigger red chevron (explained once), and direction arrows on footstep captions.
+- [x] A true silent creep (curved stick) and fairer catches: silent for 0.5s means it brushes past; after brushing past, it moves on.
+- [x] It stops and listens when you first see it (Ep2, Ep3).
+- [x] Objectives and markers: Ep2 tape objective after hiding; goal ring always on the minimap.
+- [x] Hiding: "safe" only when it's really gone; you and Eli drawn inside the spot.
+- [x] UI: text paging, objective wrap, room name moved, minimap fade and border, wider tap range, visible throw rings.
+- [x] Story: Ep3 says what the wire is for; Ep2 ending shows the climb out.
+- [ ] Ep2 is still the hardest (it patrols choke points). Watch catches in the next playtest; consider a gap in its patrol.

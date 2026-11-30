@@ -1,10 +1,10 @@
-import { TILE, PLAYER } from '../config.js?v=20261130113317';
-import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261130113317';
-import { Listener } from '../entities/Listener.js?v=20261130113317';
-import { Follower } from '../entities/Follower.js?v=20261130113317';
-import { makeText } from '../ui/widgets.js?v=20261130113317';
-import { Sound } from '../audio/Sound.js?v=20261130113317';
-import { haptic } from '../core/haptics.js?v=20261130113317';
+import { TILE, PLAYER } from '../config.js?v=20261130125439';
+import { getDisplay, DESIGN_WIDTH } from '../core/display.js?v=20261130125439';
+import { Listener } from '../entities/Listener.js?v=20261130125439';
+import { Follower } from '../entities/Follower.js?v=20261130125439';
+import { makeText } from '../ui/widgets.js?v=20261130125439';
+import { Sound } from '../audio/Sound.js?v=20261130125439';
+import { haptic } from '../core/haptics.js?v=20261130125439';
 
 // Optional mechanics for levels (Episode 2 onwards). Each is switched on
 // by the level calling the matching add*/enable* method in buildLevel().
@@ -18,9 +18,10 @@ import { haptic } from '../core/haptics.js?v=20261130113317';
 //   hideSpot: true on a prop                 inspect it to hide
 //   setCheckpoint(), setTiles(), makeNoise()
 //
-// Noise: walking fast is loud, creeping (a light drag) is almost silent.
+// Noise: a light push creeps in silence; more is quiet, then heard,
+// then loud. (The stick curve in TouchControls spreads these out.)
 
-const NOISE = { creep: 0.58, walk: 0.86 };   // speed fractions
+const NOISE = { silent: 0.42, creep: 0.62, walk: 0.88 };   // speed fractions
 const RADIUS = { creep: 14, walk: 58, run: 135 };
 const DEPTH_FIG = 210;
 
@@ -187,14 +188,26 @@ const mechanics = {
     this.hiddenAt = this.time.now;
     this.hideWasThreatened = false;
     this.hideSafeShown = false;
+    this.hideSafeFor = 0;
     this.player.vx = this.player.vy = 0;
-    this.player.sprite.setAlpha(0.25);
-    this.say(prop.hideText || 'You squeeze in and hold your breath. (Tap anywhere, or push the stick, to come out.)');
+    // You're drawn inside the hiding spot (and Eli squeezes in with you).
+    this.hideFrom = { x: this.player.x, y: this.player.y };
+    this.player.x = prop.x;
+    this.player.y = prop.y + 1;
+    this.player.sprite.setAlpha(0.3);
+    this.say(prop.hideText || 'You squeeze in and hold your breath. (Push the stick to come out.)');
   },
 
   unhide() {
     this.hiddenIn = null;
+    if (this.hideFrom) {
+      this.player.x = this.hideFrom.x;
+      this.player.y = this.hideFrom.y;
+      this.hideFrom = null;
+      this.followers.forEach((f) => f.teleport(...this.followerSpot()));
+    }
     this.player.sprite.setAlpha(1);
+    if (this.onUnhide) this.onUnhide();
   },
 
   // ---------- caught ----------
@@ -292,7 +305,7 @@ const mechanics = {
     if (!this.hiddenIn && !this.locked) {
       if (speed > NOISE.walk) radius = RADIUS.run;
       else if (speed > NOISE.creep) radius = RADIUS.walk;
-      else if (speed > 0.06) radius = RADIUS.creep;
+      else if (speed > NOISE.silent) radius = RADIUS.creep;
     }
     if (radius && this.quietZones.some((z) => p.x >= z.x && p.x < z.x + z.w && p.y >= z.y && p.y < z.y + z.h)) {
       radius *= 0.25;
@@ -316,9 +329,12 @@ const mechanics = {
         // It can't see. If you've been still and silent, it doesn't
         // know you're there: it brushes past you.
         const silentFor = (this.time.now - (this.lastNoiseAt || -1e9)) / 1000;
-        if (silentFor > 1.2) {
+        if (silentFor > 0.5) {
           if (!this.brushedPast) {
             this.brushedPast = true;
+            // It moves on, and doesn't hear you for a moment as it goes.
+            l.deaf = Math.max(l.deaf, 2);
+            l.linger = 0;
             haptic('soft');
             this.flicker(0.6, 1);
             if (!this.textBox.busy) {
@@ -340,14 +356,15 @@ const mechanics = {
       if (!this.listeners.some((l) => Math.hypot(l.x - p.x, l.y - p.y) < 20)) this.brushedPast = false;
     }
 
-    // While you hide: once it's gone, say so, so you know it's safe.
+    // While you hide: once it's really gone, say so, so you know it's safe.
     if (this.hiddenIn) {
       const close = this.listeners.some((l) => l.active
-        && (Math.hypot(l.x - p.x, l.y - p.y) < 110 || (l.state === 'hunt' && Math.hypot(l.x - p.x, l.y - p.y) < 180)));
-      if (close) this.hideWasThreatened = true;
-      else if (this.hideWasThreatened && !this.hideSafeShown && !this.textBox.busy) {
+        && (Math.hypot(l.x - p.x, l.y - p.y) < 170 || (l.state === 'hunt' && Math.hypot(l.x - p.x, l.y - p.y) < 220)));
+      if (close) { this.hideWasThreatened = true; this.hideSafeFor = 0; }
+      else this.hideSafeFor = (this.hideSafeFor || 0) + dt;
+      if (!close && this.hideSafeFor > 1.5 && this.hideWasThreatened && !this.hideSafeShown && !this.textBox.busy) {
         this.hideSafeShown = true;
-        this.say('Its footsteps fade away down the passage. It\'s safe to come out. (Tap anywhere, or push the stick, to come out.)');
+        this.say('Its footsteps fade away down the passage. It\'s safe to come out. (Push the stick to come out.)');
       }
     }
 
@@ -362,6 +379,7 @@ const mechanics = {
 
     this.followers.forEach((f) => f.update(dt, p));
     this.updateThreat(dt);
+    this.updateShadows();
 
     // Sleepwalkers scream if you rush past them.
     this.sleepers.forEach((s) => {
@@ -417,17 +435,48 @@ const mechanics = {
       const cy = py + Math.sin(ang) * R;
       const near = 1 - (dist - 52) / 98;
       const pulse = 0.75 + 0.25 * Math.sin(this.threatT * (l.state === 'hunt' ? 9 : 4));
-      const a = Math.min(1, (0.25 + 0.6 * near) * (l.state === 'hunt' ? 1.3 : 1) * pulse);
-      const s = 9 + 4 * near;
+      const a = Math.min(1, (0.4 + 0.6 * near) * (l.state === 'hunt' ? 1.3 : 1) * pulse);
+      const s = 12 + 5 * near;
+      if (!this.flags.threatTold && !this.textBox.busy && !this.locked) {
+        this.flags.threatTold = true;
+        this.say('(The red mark at the edge of your light points to it. The brighter it is, the closer.)');
+      }
       const fx = Math.cos(ang), fy = Math.sin(ang);   // forward
       const sx = -fy, sy = fx;                          // side
-      g.lineStyle(2, l.state === 'hunt' ? 0xd07070 : 0xdcdcdc, a);
+      g.lineStyle(3, l.state === 'hunt' ? 0xe05050 : 0xc07a6a, a);
       g.beginPath();
       g.moveTo(cx - fx * s * 0.5 + sx * s * 0.8, cy - fy * s * 0.5 + sy * s * 0.8);
       g.lineTo(cx + fx * s * 0.5, cy + fy * s * 0.5);
       g.lineTo(cx - fx * s * 0.5 - sx * s * 0.8, cy - fy * s * 0.5 - sy * s * 0.8);
       g.strokePath();
     });
+  },
+
+  // Its shape, faint, beyond your light: when it's in sight (not through
+  // walls) and close, you can just make it out in the dark.
+  updateShadows() {
+    if (!this.shadowImgs) this.shadowImgs = new Map();
+    const p = this.player;
+    const c = this.cameras.main;
+    this.listeners.forEach((l) => {
+      if (!l.sprite) return;   // scripted stand-ins have no body
+      let img = this.shadowImgs.get(l);
+      if (!img) {
+        img = this.add.image(0, 0, 'listener').setOrigin(0.5, 0.85).setTintFill(0x8a8a8a).setAlpha(0);
+        this.world.add(img);
+        img.setDepth(504);
+        this.shadowImgs.set(l, img);
+      }
+      const dist = Math.hypot(l.x - p.x, l.y - p.y);
+      const show = l.active && !this.blackout && dist < 140 && dist > 30
+        && this.map.hasLineOfSight(p.x, p.y, l.x, l.y);
+      const target = show ? 0.1 + 0.25 * (1 - dist / 140) : 0;
+      img.setAlpha(img.alpha + (target - img.alpha) * 0.15);
+      img.setVisible(img.alpha > 0.01);
+      img.setPosition(c.scrollX + Math.round(l.x - this.cam.x), c.scrollY + Math.round(l.y - this.cam.y));
+    });
+    // Gone (a scripted walker that left): no shadow either.
+    this.shadowImgs.forEach((img, l) => { if (!this.listeners.includes(l)) img.setVisible(false); });
   },
 
   // How big the light is (1 = full). The battery shrinks it.
@@ -440,7 +489,10 @@ const mechanics = {
     const c = this.cameras.main;
     const args = [this.cam.x, this.cam.y, c.scrollX, c.scrollY];
     this.listeners.forEach((l) => l.draw(...args));
-    this.followers.forEach((f) => f.draw(...args));
+    this.followers.forEach((f) => {
+      f.draw(...args);
+      if (this.hiddenIn) f.sprite.setVisible(false);
+    });
   },
 
   // ---------- taps ----------
@@ -494,19 +546,24 @@ const mechanics = {
   },
 
   // A little expanding ring where a sound was made.
+  // Drawn above the dark, so you see where a throw lands.
   knockRipple(x, y) {
-    const g = this.add.graphics().setDepth(DEPTH_FIG + 1);
+    const g = this.add.graphics();
     this.world.add(g);
-    const o = { r: 2, a: 0.9 };
+    g.setDepth(505);
+    const o = { r: 2, a: 1 };
     this.tweens.add({
       targets: o,
-      r: 18,
+      r: 22,
       a: 0,
-      duration: 700,
+      duration: 900,
       onUpdate: () => {
         g.clear();
-        g.lineStyle(1, 0xcfcfcf, o.a);
-        g.strokeCircle(x, y, o.r);
+        const c = this.cameras.main;
+        const sx = c.scrollX + Math.round(x - this.cam.x), sy = c.scrollY + Math.round(y - this.cam.y);
+        g.lineStyle(1, 0xe0e0e0, o.a);
+        g.strokeCircle(sx, sy, o.r);
+        g.strokeCircle(sx, sy, o.r * 0.5);
       },
       onComplete: () => g.destroy(),
     });

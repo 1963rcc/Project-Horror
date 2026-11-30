@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130113317';
-import { LEVEL7_MAP } from './map.js?v=20261130113317';
-import { Sound } from '../../audio/Sound.js?v=20261130113317';
-import { TILE } from '../../config.js?v=20261130113317';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130125439';
+import { LEVEL7_MAP } from './map.js?v=20261130125439';
+import { Sound } from '../../audio/Sound.js?v=20261130125439';
+import { TILE } from '../../config.js?v=20261130125439';
 
 // Episode 7: "The Church"
 //
@@ -87,8 +87,8 @@ export class Level7Scene extends LevelScene {
       text: ['The altar cloth is embroidered with one word, over and over: HUSH.', 'The candles on it are lit. All of them. Nobody has been up here in days.'],
     });
     this.prop(12, 33, 4, 0, 'candles', { name: 'Votive candles', text: 'Rows of candles, each one with a name on a slip of paper. The newest one has yours.' });
-    this.prop(26, 12, 0, 0, 'confessional', { name: 'Confessional (hide)', hideSpot: true, solid: [14, 6], hideText: 'You slip into the confessional and pull the curtain. On the other side of the grille, someone is breathing. (Tap anywhere, or push the stick, to come out.)' });
-    this.prop(8, 30, 0, 0, 'confessional', { name: 'Confessional (hide)', hideSpot: true, solid: [14, 6], hideText: 'You slip into the confessional. It smells of old wax. (Tap anywhere, or push the stick, to come out.)' });
+    this.prop(26, 12, 0, 0, 'confessional', { name: 'Confessional (hide)', hideSpot: true, solid: [14, 6], hideText: 'You slip into the confessional and pull the curtain. On the other side of the grille, someone is breathing. (Push the stick to come out.)' });
+    this.prop(8, 30, 0, 0, 'confessional', { name: 'Confessional (hide)', hideSpot: true, solid: [14, 6], hideText: 'You slip into the confessional. It smells of old wax. (Push the stick to come out.)' });
 
     // Lady chapel.
     this.prop(3, 22, 4, 2, 'candles', {

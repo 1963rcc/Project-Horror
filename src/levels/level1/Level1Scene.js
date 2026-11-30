@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130113317';
-import { LEVEL1_MAP } from './map.js?v=20261130113317';
-import { Sound } from '../../audio/Sound.js?v=20261130113317';
-import { TILE } from '../../config.js?v=20261130113317';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130125439';
+import { LEVEL1_MAP } from './map.js?v=20261130125439';
+import { Sound } from '../../audio/Sound.js?v=20261130125439';
+import { TILE } from '../../config.js?v=20261130125439';
 
 // Episode 1: "The Hale House"
 //
@@ -121,7 +121,7 @@ export class Level1Scene extends LevelScene {
                 this.flags.noiseTaught = true;
                 this.say([
                   'Your footsteps boom on the bare boards. In a house this quiet, it feels like shouting.',
-                  '(The meter bottom-left shows how loud you are. Push the stick a little to creep quietly; all the way to hurry, loudly.)',
+                  '(The meter bottom-left shows how loud you are. Push the stick just a little to creep in silence. Further is louder; all the way is LOUD.)',
                 ]);
               };
               // An early, small beat so the first minutes aren't empty.
@@ -512,7 +512,7 @@ export class Level1Scene extends LevelScene {
     this.world.add(img);
     // It walks to where an imaginary listener would: a fake for the threat chevron.
     this.walker = { img, x: img.x, y: img.y, stepT: 0, pause: 0, stoppedOnce: false, l: null };
-    this.walker.l = { active: true, state: 'wander', get x() { return img.x; }, get y() { return img.y; },
+    this.walker.l = { active: true, state: 'wander', sprite: img, get x() { return img.x; }, get y() { return img.y; },
       touches: () => false, update() {}, draw() {}, hear: () => false, placeFar() {} };
     this.listeners.push(this.walker.l);
     Sound.play('distantStep', { volume: 0.5 });

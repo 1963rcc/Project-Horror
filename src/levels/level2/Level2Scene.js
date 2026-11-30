@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130113317';
-import { LEVEL2_MAP } from './map.js?v=20261130113317';
-import { Sound } from '../../audio/Sound.js?v=20261130113317';
-import { TILE } from '../../config.js?v=20261130113317';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130125439';
+import { LEVEL2_MAP } from './map.js?v=20261130125439';
+import { Sound } from '../../audio/Sound.js?v=20261130125439';
+import { TILE } from '../../config.js?v=20261130125439';
 
 // Episode 2: "The Cellar"
 //
@@ -96,7 +96,7 @@ export class Level2Scene extends LevelScene {
             '(Press and hold the floor away from you to throw one. The clatter will draw it there instead of to you.)',
           ]);
         } else {
-          this.say('Nothing useful left. Just dust.');
+          this.say('Just dust and grit. (Come back when you\'ve thrown the stones you have.)');
         }
       },
     });
@@ -122,11 +122,11 @@ export class Level2Scene extends LevelScene {
     // Wine cellar.
     this.prop(5, 11, 0, -1, 'wineRack', { name: 'Wine rack', solid: [16, 8], text: 'Dusty bottles. Every one has been wrapped in a sock.' });
     this.prop(9, 11, 0, -1, 'wineRack', { name: 'Wine rack', solid: [16, 8], text: 'One bottle is missing. Its sock is lying on the floor.' });
-    this.prop(4, 17, 0, -2, 'barrel', { name: 'Barrel (hide)', hideSpot: true, solid: [10, 6], hideText: 'You curl up inside the empty barrel and hold your breath. (Tap anywhere, or push the stick, to come out.)' });
-    this.prop(11, 17, 0, -2, 'barrel', { name: 'Barrel (hide)', hideSpot: true, solid: [10, 6], hideText: 'You curl up inside the empty barrel and hold your breath. (Tap anywhere, or push the stick, to come out.)' });
+    this.prop(4, 17, 0, -2, 'barrel', { name: 'Barrel (hide)', hideSpot: true, solid: [10, 6], hideText: 'You curl up inside the empty barrel and hold your breath. (Push the stick to come out.)' });
+    this.prop(11, 17, 0, -2, 'barrel', { name: 'Barrel (hide)', hideSpot: true, solid: [10, 6], hideText: 'You curl up inside the empty barrel and hold your breath. (Push the stick to come out.)' });
 
     // Coal room.
-    this.prop(24, 16, 0, -3, 'coal', { name: 'Coal heap (hide)', hideSpot: true, hideText: 'You burrow into the coal, slow, slow, until only your eyes are out. (Tap anywhere, or push the stick, to come out.)' });
+    this.prop(24, 16, 0, -3, 'coal', { name: 'Coal heap (hide)', hideSpot: true, hideText: 'You burrow into the coal, slow, slow, until only your eyes are out. (Push the stick to come out.)' });
     this.chute = this.prop(29, 9, 0, -3, 'chute', { name: 'Coal chute', onInspect: () => this.useChute() });
     this.prop(25, 9, 0, -1, 'crate', { name: 'Crate', solid: [12, 6], text: 'A crate of coal sacks. All empty. All folded flat, very neatly.' });
 
@@ -238,6 +238,11 @@ export class Level2Scene extends LevelScene {
         ], () => {
           this.lock(false);
           this.setObjective('Hide. Then listen to Margaret\'s tape.', { tx: 8, ty: 21 });
+          // Once you come out of hiding, the goal is just the tape.
+          this.onUnhide = () => {
+            this.onUnhide = null;
+            this.setObjective('Listen to Margaret\'s tape. The recorder is in her corner, south-west.', { tx: 8, ty: 21 });
+          };
           this.wait(6000, () => {
             if (!this.textBox.busy) this.say('Eli tugs your sleeve and writes in the coal dust: HER TAPE. WE HAVE TO KNOW.');
           });
@@ -276,7 +281,10 @@ export class Level2Scene extends LevelScene {
           this.heavyScare();
           this.blackout = true;
           this.dimmer.setAlpha(1);
-          this.wait(1000, () => this.endLevel());
+          this.wait(1000, () => this.say([
+            'In the dark, Eli finds your hand and pulls you to the chute.',
+            'You climb out into the cold night air. Behind you, something below starts to hum your name.',
+          ], () => this.endLevel()));
         });
       });
     });
@@ -299,6 +307,8 @@ export class Level2Scene extends LevelScene {
       if (Math.hypot(this.listener.x - this.player.x, this.listener.y - this.player.y) < 70
         && this.map.hasLineOfSight(this.player.x, this.player.y, this.listener.x, this.listener.y)) {
         this.flags.sawListener = true;
+        // It stops and listens: a moment to see it before it moves.
+        this.listener.wait = Math.max(this.listener.wait, 2.5);
         Sound.play('breath', { volume: 0.8 });
         this.say(['Something tall is standing in the dark, head tilted. Listening.', 'Don\'t run. Don\'t make a sound.']);
       }

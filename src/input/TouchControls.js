@@ -1,6 +1,6 @@
-import { CONTROLS } from '../config.js?v=20261130113317';
-import { JoystickIndicator } from './JoystickIndicator.js?v=20261130113317';
-import { easeToward } from '../util/smooth.js?v=20261130113317';
+import { CONTROLS } from '../config.js?v=20261130125439';
+import { JoystickIndicator } from './JoystickIndicator.js?v=20261130125439';
+import { easeToward } from '../util/smooth.js?v=20261130125439';
 
 // Analog drag control in the bottom part of the screen.
 //
@@ -101,7 +101,8 @@ export class TouchControls {
     } else {
       // Unit direction x strength, so diagonals are never faster.
       const t = (len - CONTROLS.deadZone) / (maxReach - CONTROLS.deadZone);
-      const strength = CONTROLS.minSpeedFraction + (1 - CONTROLS.minSpeedFraction) * Math.min(1, t);
+      // Curved, so the gentle half of the stick is a slow, silent creep.
+      const strength = CONTROLS.minSpeedFraction + (1 - CONTROLS.minSpeedFraction) * Math.min(1, t) ** CONTROLS.curve;
       this.target = { x: (this.drag.x / len) * strength, y: (this.drag.y / len) * strength };
     }
 

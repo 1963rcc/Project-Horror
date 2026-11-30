@@ -1,26 +1,26 @@
-import { CONTROLS, TILE } from '../config.js?v=20261130113317';
-import { getDisplay, useDesignUnits, DESIGN_WIDTH, WORLD_VIEW_WIDTH, relayoutIfPending } from '../core/display.js?v=20261130113317';
-import { TileMap } from '../world/TileMap.js?v=20261130113317';
-import { Player } from '../entities/Player.js?v=20261130113317';
-import { TouchControls } from '../input/TouchControls.js?v=20261130113317';
-import { FloatCamera } from '../world/FloatCamera.js?v=20261130113317';
-import { createTextures } from '../gfx/textures.js?v=20261130113317';
-import { buildPropTextures } from '../gfx/props.js?v=20261130113317';
-import { TextBox, smartQuotes } from '../ui/TextBox.js?v=20261130113317';
-import { Minimap } from '../ui/Minimap.js?v=20261130113317';
-import { Captions } from '../ui/Captions.js?v=20261130113317';
-import { makeButton, makeText, icons } from '../ui/widgets.js?v=20261130113317';
-import { Sound } from '../audio/Sound.js?v=20261130113317';
-import { haptic } from '../core/haptics.js?v=20261130113317';
-import { installMechanics } from './mechanics.js?v=20261130113317';
-import { markLevelComplete, load } from '../core/storage.js?v=20261130113317';
+import { CONTROLS, TILE } from '../config.js?v=20261130125439';
+import { getDisplay, useDesignUnits, DESIGN_WIDTH, WORLD_VIEW_WIDTH, relayoutIfPending } from '../core/display.js?v=20261130125439';
+import { TileMap } from '../world/TileMap.js?v=20261130125439';
+import { Player } from '../entities/Player.js?v=20261130125439';
+import { TouchControls } from '../input/TouchControls.js?v=20261130125439';
+import { FloatCamera } from '../world/FloatCamera.js?v=20261130125439';
+import { createTextures } from '../gfx/textures.js?v=20261130125439';
+import { buildPropTextures } from '../gfx/props.js?v=20261130125439';
+import { TextBox, smartQuotes } from '../ui/TextBox.js?v=20261130125439';
+import { Minimap } from '../ui/Minimap.js?v=20261130125439';
+import { Captions } from '../ui/Captions.js?v=20261130125439';
+import { makeButton, makeText, icons } from '../ui/widgets.js?v=20261130125439';
+import { Sound } from '../audio/Sound.js?v=20261130125439';
+import { haptic } from '../core/haptics.js?v=20261130125439';
+import { installMechanics } from './mechanics.js?v=20261130125439';
+import { markLevelComplete, load } from '../core/storage.js?v=20261130125439';
 
 // Draw order inside the world.
 export const DEPTH = { walls: 0, props: 100, player: 200, figures: 210, light: 500, flicker: 510, panel: 1000 };
 
 // Flashlight: radii in world pixels (stepped 8-bit falloff).
 const LIGHT = { clear: 46, mid: 58, dim: 70, edge: 84 };
-const INSPECT_RANGE = 26;   // how close you must be to inspect something
+const INSPECT_RANGE = 34;   // how close you must be to inspect something
 const STEP_DISTANCE = 13;   // world px walked per footstep sound
 
 // Shared machinery for every level: the maze, player, camera, touch
@@ -277,7 +277,7 @@ export class LevelScene extends Phaser.Scene {
     }));
 
     this.objective = add(makeText(this, safe.left + 18, safe.top + 20, '', 16, {
-      color: '#8a8a8a', fontStyle: 'italic', wordWrap: { width: W - safe.left - safe.right - 110 },
+      color: '#8a8a8a', fontStyle: 'italic', wordWrap: { width: W - safe.left - safe.right - 140, useAdvancedWrap: true },
     }));
     this.inventory = add(makeText(this, safe.left + 18, safe.top + 44, '', 15, {
       color: '#9a9a9a', wordWrap: { width: W - safe.left - safe.right - 140 },
@@ -301,7 +301,7 @@ export class LevelScene extends Phaser.Scene {
     }).setOrigin(0.5, 1).setVisible(false));
 
     // Room name caption, just above the controls.
-    this.roomCaption = add(makeText(this, (W - 110) / 2, safe.top + 122, '', 22, {
+    this.roomCaption = add(makeText(this, W / 2, d.designH * 0.75 - 40, '', 22, {
       color: '#cfcfcf', stroke: '#000000', strokeThickness: 4,
     }).setOrigin(0.5).setAlpha(0));
     this.currentRoom = null;
@@ -318,7 +318,7 @@ export class LevelScene extends Phaser.Scene {
   }
 
   // text: the goal line. target: optional {tx, ty} tile, marked on the
-  // map once you've seen that spot.
+  // map (faintly until you've been there).
   setObjective(text, target = null) {
     this.minimap.setGoal(target);
     // Making progress saves where you'll restart if you're caught
@@ -490,7 +490,7 @@ export class LevelScene extends Phaser.Scene {
     if (prop) { this.inspect(prop); return; }
     if (this.tapMechanics(wp.x, wp.y)) return;   // a knock
     // Something there, but out of reach?
-    const far = this.props.find((q) => !q.hidden && Math.hypot(q.x - wp.x, q.y - wp.y) < 20);
+    const far = this.props.find((q) => !q.hidden && Math.hypot(q.x - wp.x, q.y - wp.y) < 28);
     if (far) { this.floatText(far.x, far.y - 10, 'too far'); return; }
     // Press and hold the floor to throw (a quick tap never throws).
     if (this.stones > 0) {
@@ -632,8 +632,9 @@ export class LevelScene extends Phaser.Scene {
     }
 
     // Story triggers.
+    // (Not while hidden: you're drawn inside the hiding spot, not standing there.)
     this.triggers.forEach((t) => {
-      if (t.done) return;
+      if (t.done || this.hiddenIn) return;
       const p = this.player;
       if (p.x >= t.x && p.x < t.x + t.w && p.y >= t.y && p.y < t.y + t.h) {
         t.done = true;
@@ -712,7 +713,7 @@ export class LevelScene extends Phaser.Scene {
       const p = this.player;
       const hidden = under(p.sprite.x, p.sprite.y) || this.props.some((q) => {
         return Math.hypot(q.x - p.x, q.y - p.y) < 90 && under(q.x, q.y);
-      });
+      }) || this.listeners.some((l) => l.active && Math.hypot(l.x - p.x, l.y - p.y) < 150 && under(l.x, l.y));
       const target = hidden ? 0.18 : 1;
       const a = m.container.alpha;
       m.container.setAlpha(a + (target - a) * 0.2);

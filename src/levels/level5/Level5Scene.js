@@ -1,9 +1,9 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130113317';
-import { LEVEL5_MAP } from './map.js?v=20261130113317';
-import { Sound } from '../../audio/Sound.js?v=20261130113317';
-import { TILE } from '../../config.js?v=20261130113317';
-import { makeText } from '../../ui/widgets.js?v=20261130113317';
-import { getDisplay, DESIGN_WIDTH } from '../../core/display.js?v=20261130113317';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130125439';
+import { LEVEL5_MAP } from './map.js?v=20261130125439';
+import { Sound } from '../../audio/Sound.js?v=20261130125439';
+import { TILE } from '../../config.js?v=20261130125439';
+import { makeText } from '../../ui/widgets.js?v=20261130125439';
+import { getDisplay, DESIGN_WIDTH } from '../../core/display.js?v=20261130125439';
 
 // Episode 5: "Margaret's Radio"
 //
@@ -146,8 +146,8 @@ export class Level5Scene extends LevelScene {
     });
 
     // Junkyard cover.
-    this.prop(13, 25, 0, 0, 'carWreck', { name: 'Car wreck (hide)', hideSpot: true, solid: [20, 7], hideText: 'You slide into the back seat of the wreck and stay very still. (Tap anywhere, or push the stick, to come out.)' });
-    this.prop(24, 29, 0, 0, 'carWreck', { name: 'Car wreck (hide)', hideSpot: true, solid: [20, 7], hideText: 'You slide under the wreck. Oil drips on your neck. (Tap anywhere, or push the stick, to come out.)' });
+    this.prop(13, 25, 0, 0, 'carWreck', { name: 'Car wreck (hide)', hideSpot: true, solid: [20, 7], hideText: 'You slide into the back seat of the wreck and stay very still. (Push the stick to come out.)' });
+    this.prop(24, 29, 0, 0, 'carWreck', { name: 'Car wreck (hide)', hideSpot: true, solid: [20, 7], hideText: 'You slide under the wreck. Oil drips on your neck. (Push the stick to come out.)' });
     this.prop(8, 24, 0, 0, 'tires', { name: 'Tire stack', solid: [12, 6], text: 'Tires, stacked in a ring. Inside the ring: a nest of torn-up telephone directories.' });
     this.prop(29, 23, 0, 0, 'tires', { name: 'Tire stack', solid: [12, 6], text: 'Someone has painted on the tires: IT CAN\'T HEAR THE STATIC FROM ITSELF.' });
     this.mast = this.prop(18, 3, 0, 0, 'mast', { name: 'Radio mast', solid: [8, 8], text: 'Margaret\'s radio mast, made from a TV aerial and a ladder. It hums.' });

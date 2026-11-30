@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130113317';
-import { LEVEL3_MAP } from './map.js?v=20261130113317';
-import { Sound } from '../../audio/Sound.js?v=20261130113317';
-import { TILE } from '../../config.js?v=20261130113317';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130125439';
+import { LEVEL3_MAP } from './map.js?v=20261130125439';
+import { Sound } from '../../audio/Sound.js?v=20261130125439';
+import { TILE } from '../../config.js?v=20261130125439';
 
 // Episode 3: "The Grounds"
 //
@@ -83,7 +83,7 @@ export class Level3Scene extends LevelScene {
 
   placeProps() {
     // Coal yard.
-    this.prop(4, 26, 4, -2, 'coal', { name: 'Coal heap (hide)', hideSpot: true, hideText: 'You flatten yourself into the coal heap. (Tap anywhere, or push the stick, to come out.)' });
+    this.prop(4, 26, 4, -2, 'coal', { name: 'Coal heap (hide)', hideSpot: true, hideText: 'You flatten yourself into the coal heap. (Push the stick to come out.)' });
     this.addProp({
       ...this.px(6, 31, 0, 4), name: 'Coal chute',
       text: 'The chute you climbed out of. Something has left long black handprints around its edge.',
@@ -117,12 +117,12 @@ export class Level3Scene extends LevelScene {
         });
       },
     });
-    this.prop(10, 18, 0, 0, 'bush', { name: 'Overgrown fern (hide)', hideSpot: true, hideText: 'You crouch deep in the overgrown ferns. (Tap anywhere, or push the stick, to come out.)' });
+    this.prop(10, 18, 0, 0, 'bush', { name: 'Overgrown fern (hide)', hideSpot: true, hideText: 'You crouch deep in the overgrown ferns. (Push the stick to come out.)' });
 
     // Well courtyard.
     this.well = this.prop(26, 15, 0, 0, 'well', { name: 'Well', solid: [16, 8], onInspect: () => this.useWell() });
-    this.prop(23, 20, 0, 0, 'bush', { name: 'Thick bush (hide)', hideSpot: true, hideText: 'You push into the middle of the bush. Thorns. Don\'t make a sound. (Tap anywhere, or push the stick, to come out.)' });
-    this.prop(30, 20, -4, 0, 'bush', { name: 'Thick bush (hide)', hideSpot: true, hideText: 'You push into the middle of the bush. (Tap anywhere, or push the stick, to come out.)' });
+    this.prop(23, 20, 0, 0, 'bush', { name: 'Thick bush (hide)', hideSpot: true, hideText: 'You push into the middle of the bush. Thorns. Don\'t make a sound. (Push the stick to come out.)' });
+    this.prop(30, 20, -4, 0, 'bush', { name: 'Thick bush (hide)', hideSpot: true, hideText: 'You push into the middle of the bush. (Push the stick to come out.)' });
     this.angel = this.prop(29, 14, 0, -2, 'statue', {
       name: 'Stone angel',
       text: ['A stone angel, its hands over its ears.'],
@@ -253,7 +253,10 @@ export class Level3Scene extends LevelScene {
       }
       this.flags.lineFixed = true;
       this.takeItem('wire');
-      this.say('You twist the copper wire across the cut ends with shaking fingers. The receiver hums.', () => this.usePhone());
+      this.say([
+        'You lift the receiver. Dead. The line has been cut where it comes through the wall: that\'s what the wire is for.',
+        'You twist the wire across the cut ends with shaking fingers. The receiver hums.',
+      ], () => this.usePhone());
       return;
     }
     // The call. The cliffhanger.
@@ -302,6 +305,8 @@ export class Level3Scene extends LevelScene {
       if (Math.hypot(this.listener.x - this.player.x, this.listener.y - this.player.y) < 70
         && this.map.hasLineOfSight(this.player.x, this.player.y, this.listener.x, this.listener.y)) {
         this.flags.sawListener = true;
+        // It stops and listens: a moment to see it before it moves.
+        this.listener.wait = Math.max(this.listener.wait, 2.5);
         Sound.play('breath', { volume: 0.8 });
         this.say('It\'s out here with you, tall against the hedges. Its head turns at every sound.');
       }

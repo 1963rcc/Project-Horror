@@ -1,7 +1,7 @@
-import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130113317';
-import { LEVEL6_MAP } from './map.js?v=20261130113317';
-import { Sound } from '../../audio/Sound.js?v=20261130113317';
-import { TILE } from '../../config.js?v=20261130113317';
+import { LevelScene, DEPTH } from '../LevelScene.js?v=20261130125439';
+import { LEVEL6_MAP } from './map.js?v=20261130125439';
+import { Sound } from '../../audio/Sound.js?v=20261130125439';
+import { TILE } from '../../config.js?v=20261130125439';
 
 // Episode 6: "The School"
 //
@@ -99,8 +99,8 @@ export class Level6Scene extends LevelScene {
 
     // Main corridor.
     this.prop(13, 18, 0, -3, 'lockers', { name: 'Lockers', solid: [16, 5], text: 'A locker hangs open. Inside, a phone, buzzing face-down. You leave it.' });
-    this.prop(27, 18, 0, -3, 'lockers', { name: 'Lockers (hide)', hideSpot: true, solid: [16, 5], hideText: 'You squeeze into a locker and pull the door almost shut. (Tap anywhere, or push the stick, to come out.)' });
-    this.prop(5, 18, 0, -3, 'lockers', { name: 'Lockers (hide)', hideSpot: true, solid: [16, 5], hideText: 'You squeeze into a locker. Through the slats: darkness. (Tap anywhere, or push the stick, to come out.)' });
+    this.prop(27, 18, 0, -3, 'lockers', { name: 'Lockers (hide)', hideSpot: true, solid: [16, 5], hideText: 'You squeeze into a locker and pull the door almost shut. (Push the stick to come out.)' });
+    this.prop(5, 18, 0, -3, 'lockers', { name: 'Lockers (hide)', hideSpot: true, solid: [16, 5], hideText: 'You squeeze into a locker. Through the slats: darkness. (Push the stick to come out.)' });
 
     // Classroom 4B: chalk.
     this.prop(6, 7, 0, -2, 'chalkboard', {
@@ -124,7 +124,7 @@ export class Level6Scene extends LevelScene {
     // Classroom 4C.
     this.prop(32, 7, 0, -2, 'chalkboard', { name: 'Chalkboard', solid: [18, 5], text: ['Today\'s date, and under it: "SPELLING TEST: QUIET. SILENT. HUSH. LISTEN."', 'Every word has been crossed out except the last.'] });
     [[30, 11], [34, 11], [30, 14], [34, 14]].forEach(([x, y]) => this.prop(x, y, 0, 0, 'schoolDesk', { solid: [8, 4] }));
-    this.prop(35, 15, 0, 0, 'crate', { name: 'Supply cupboard (hide)', hideSpot: true, solid: [12, 6], hideText: 'You fold yourself into the supply cupboard. It smells of glue. (Tap anywhere, or push the stick, to come out.)' });
+    this.prop(35, 15, 0, 0, 'crate', { name: 'Supply cupboard (hide)', hideSpot: true, solid: [12, 6], hideText: 'You fold yourself into the supply cupboard. It smells of glue. (Push the stick to come out.)' });
 
     // Library.
     this.prop(14, 8, 0, -2, 'bookshelf', { name: 'Bookshelf', solid: [18, 6], text: 'Every book about the Hale house has been checked out. All by the same borrower: M. HALE.' });
@@ -152,7 +152,7 @@ export class Level6Scene extends LevelScene {
     });
 
     // Gym.
-    this.prop(6, 28, 0, 0, 'crate', { name: 'Gym mats (hide)', hideSpot: true, solid: [12, 6], hideText: 'You slide under the stacked gym mats. (Tap anywhere, or push the stick, to come out.)' });
+    this.prop(6, 28, 0, 0, 'crate', { name: 'Gym mats (hide)', hideSpot: true, solid: [12, 6], hideText: 'You slide under the stacked gym mats. (Push the stick to come out.)' });
     this.addProp({
       ...this.px(12, 22, 0, -4), name: 'Scoreboard',
       text: 'The old scoreboard flickers. HOME 0. GUESTS 0. TIME: 00:00. It ticks anyway.',

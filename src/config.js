@@ -36,6 +36,7 @@ export const CONTROLS = {
   deadZone: 3,            // drag less than this and he doesn't move
   maxDrag: 24,            // drag for full speed (= knob travel: ring radius - knob radius)
   minSpeedFraction: 0.3,  // speed just past the dead zone (1 = full speed)
+  curve: 1.5,             // >1: more of the stick is slow (silent creep, then quiet)
   inputSmoothing: 0.08,   // seconds for the drag to (nearly) catch up
 };
 

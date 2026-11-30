@@ -1,11 +1,18 @@
-import { TILE } from '../config.js?v=20261130113317';
-import { Sound } from '../audio/Sound.js?v=20261130113317';
+import { TILE } from '../config.js?v=20261130125439';
+import { Sound } from '../audio/Sound.js?v=20261130125439';
 
 // The Listener. It can't see. It wanders between patrol points, and when
 // it hears a noise loud enough to reach it, it walks to where the noise
 // was. If it touches you, you're caught.
 //
 // opts: { patrol: [{x, y}, ...] (pixels), wanderSpeed, huntSpeed }
+// Which way something is from you, in screen terms (for captions).
+function dirWord(dx, dy) {
+  const a = Math.atan2(dy, dx) * 180 / Math.PI;   // 0 = right, 90 = down
+  const words = ['right', 'down-right', 'down', 'down-left', 'left', 'up-left', 'up', 'up-right'];
+  return words[((Math.round(a / 45) % 8) + 8) % 8];
+}
+
 export class Listener {
   constructor(scene, map, x, y, opts = {}) {
     this.scene = scene;
@@ -168,7 +175,7 @@ export class Listener {
     if (this.stepTimer <= 0 && this.path.length && dist < range) {
       this.stepTimer = this.state === 'hunt' ? 0.45 : 0.8;
       if (this.scene.footRipple) this.scene.footRipple(this.x, this.y, 1 - dist / range);
-      Sound.play('distantStep', { volume: Math.max(0.2, 1.2 - dist / 130) });
+      Sound.play('distantStep', { volume: Math.max(0.2, 1.2 - dist / 130), dir: dirWord(this.x - player.x, this.y - player.y) });
     }
   }
 
